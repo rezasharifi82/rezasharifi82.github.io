@@ -17,6 +17,7 @@
 
   /* Typography */
   --font-name: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-callig: "Dancing Script", "Newsreader", cursive;
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
 
@@ -810,6 +811,32 @@ dialog.detail-modal::backdrop {
 .section[id],
 .hero-wrap[id] {
   scroll-margin-top: 84px;
+}
+
+/* Jokes */
+.joke-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--rust);
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow);
+  max-width: var(--measure);
+}
+
+.joke-text {
+  font-family: var(--font-callig);
+  font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--navy);
+  margin: 0 0 var(--space-1);
+}
+
+.joke-tag {
+  font-family: var(--font-mono);
+  font-size: var(--size-meta);
+  color: var(--rust);
 }
 
 .exp-title {
