@@ -92,12 +92,15 @@
 </head>
 <body>
   <nav class="site-nav" aria-label="Main">
-    <a class="wordmark" href="index.html">Mohammadreza Sharifi</a>
-    <a href="index.html#news">News</a>
-    <a href="publications.html" aria-current="page">Publications</a>
-    <a href="blog/index.html">Writing</a>
-    <a href="about.html">About</a>
-    <a href="assets/cv.pdf">CV</a>
+    <div class="nav-inner">
+      <a class="wordmark" href="index.html">Mohammadreza Sharifi</a>
+      <a href="index.html#news">News</a>
+      <a href="publications.html" aria-current="page">Publications</a>
+      <a href="blog/index.html">Blog</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="assets/cv.pdf">CV</a>
+    </div>
   </nav>
 
   <main class="container">
@@ -106,11 +109,19 @@
       <p class="page-intro">Most of these papers started as production problems — a CRM that disagreed with a Kubernetes cluster, an agent with too much freedom, a training set nobody could afford. Grouped by year, newest first. BibTeX copies to your clipboard; abstracts fold open.</p>
     </header>
 
-    <section class="section" aria-labelledby="year-2026">
+    <div class="pub-filters" role="group" aria-label="Filter publications by topic">
+      <button type="button" class="pub-filter-btn" data-tag="all" aria-pressed="true">All (5)</button>
+      <button type="button" class="pub-filter-btn" data-tag="data-selection" aria-pressed="false">#data-selection</button>
+      <button type="button" class="pub-filter-btn" data-tag="llm-agents" aria-pressed="false">#llm-agents</button>
+      <button type="button" class="pub-filter-btn" data-tag="deep-rl" aria-pressed="false">#deep-rl</button>
+      <button type="button" class="pub-filter-btn" data-tag="entity-resolution" aria-pressed="false">#entity-resolution</button>
+    </div>
+
+    <section class="section" data-year-section aria-labelledby="year-2026">
       <div class="eyebrow" id="year-2026">2026</div>
       <div class="section-body">
         <ul class="pub-list">
-          <li class="pub-entry pub-entry-dated">
+          <li class="pub-entry pub-entry-dated" data-tags="data-selection efficiency spectral">
             <div class="pub-year-col">2026</div>
             <div class="pub-content">
               <h2 class="pub-title">Efficient Training of Deep Networks using Guided Spectral Data Selection: A Step Toward Learning What You Need</h2>
@@ -141,11 +152,10 @@
             </div>
           </li>
 
-          <li class="pub-entry pub-entry-dated">
+          <li class="pub-entry pub-entry-dated" data-tags="llm-agents governance mcp">
             <div class="pub-year-col">Oct 2026</div>
             <div class="pub-content">
               <h2 class="pub-title">COC-IA: Governing LLM Agents Through Context Operational Control</h2>
-              <!-- VERIFY: DOI pending -->
               <p class="pub-authors"><strong>Mohammadreza Sharifi</strong>, et al.</p>
               <p class="pub-venue">First National Conference of the Iranian Artificial Intelligence Association, October 2026</p>
               <div class="pub-links">
@@ -167,7 +177,7 @@
             </div>
           </li>
 
-          <li class="pub-entry pub-entry-dated">
+          <li class="pub-entry pub-entry-dated" data-tags="deep-rl networking equivariance">
             <div class="pub-year-col">Oct 2026</div>
             <div class="pub-content">
               <h2 class="pub-title">Gateways Are a Set, Not a Vector: Permutation-Equivariant Reinforcement Learning for SLA-Differentiated Overlay Traffic Engineering</h2>
@@ -196,11 +206,11 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="year-2025">
+    <section class="section" data-year-section aria-labelledby="year-2025">
       <div class="eyebrow" id="year-2025">2025</div>
       <div class="section-body">
         <ul class="pub-list">
-          <li class="pub-entry pub-entry-dated">
+          <li class="pub-entry pub-entry-dated" data-tags="entity-resolution production hybrid-nlp">
             <div class="pub-year-col">Oct 2025</div>
             <div class="pub-content">
               <h2 class="pub-title">Transformer-Gather, Fuzzy-Reconsider: A Scalable Hybrid Framework for Entity Resolution</h2>
@@ -232,11 +242,11 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="year-2024">
+    <section class="section" data-year-section aria-labelledby="year-2024">
       <div class="eyebrow" id="year-2024">2024</div>
       <div class="section-body">
         <ul class="pub-list">
-          <li class="pub-entry pub-entry-dated">
+          <li class="pub-entry pub-entry-dated" data-tags="data-selection efficiency spectral">
             <div class="pub-year-col">Dec 2024</div>
             <div class="pub-content">
               <h2 class="pub-title">Optimizing Data Curation through Spectral Analysis and Joint Batch Selection (SALN)</h2>
