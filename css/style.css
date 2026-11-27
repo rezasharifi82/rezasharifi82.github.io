@@ -16,8 +16,8 @@
   --nav-bg: rgba(250, 247, 241, 0.86);
 
   /* Typography */
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
 
   /* Scale */
   --size-hero:    clamp(2.65rem, 6.5vw, 4.5rem);
@@ -82,9 +82,9 @@ body {
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: var(--size-body);
-  font-weight: 400;
-  line-height: 1.65;
+  font-size: 1.03rem;
+  font-weight: 300;
+  line-height: 1.7;
   overflow-x: hidden;
   min-height: 100vh;
   display: flex;
@@ -804,95 +804,9 @@ dialog.detail-modal::backdrop {
   font-size: var(--size-meta);
 }
 
-/* Vertical / Horizontal Section Tabs */
-.section-tabs {
-  position: sticky;
-  top: 57px;
-  z-index: 90;
-  background-color: var(--nav-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--hairline);
-  padding: 8px var(--space-2);
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.section-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.section-tabs a {
-  flex-shrink: 0;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--slate);
-  padding: 5px 11px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background-image: none;
-  transition: color var(--dur-micro) ease,
-              background-color var(--dur-micro) ease,
-              border-color var(--dur-micro) ease;
-}
-
-.section-tabs a:hover,
-.section-tabs a:focus-visible {
-  color: var(--rust);
-  background-size: 0;
-  border-color: var(--hairline);
-}
-
-.section-tabs a.is-active {
-  color: var(--navy);
-  background-color: var(--card-bg);
-  border-color: var(--hairline);
-  font-weight: 500;
-}
-
-@media (min-width: 1380px) {
-  .section-tabs {
-    position: fixed;
-    top: 96px;
-    left: max(16px, calc(50% - 720px));
-    width: 142px;
-    flex-direction: column;
-    gap: 2px;
-    padding: 10px 0;
-    background: transparent;
-    backdrop-filter: none;
-    border-bottom: 0;
-    border-left: 1px solid var(--hairline);
-    overflow-x: visible;
-  }
-
-  .section-tabs a {
-    border-radius: 0;
-    border: 0;
-    border-left: 2px solid transparent;
-    margin-left: -1px;
-    padding: 6px 12px;
-  }
-
-  .section-tabs a:hover,
-  .section-tabs a:focus-visible {
-    border-color: transparent;
-    border-left-color: var(--rust);
-  }
-
-  .section-tabs a.is-active {
-    background-color: transparent;
-    border-color: transparent;
-    border-left-color: var(--navy);
-    color: var(--navy);
-  }
-}
-
 .section[id],
 .hero-wrap[id] {
-  scroll-margin-top: 108px;
+  scroll-margin-top: 84px;
 }
 
 .exp-title {
