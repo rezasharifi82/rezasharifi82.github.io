@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!--
+title:      Governing LLM Agents: COC-IA
+date:       2026-12-11
+tags:       llm-agents, governance, mcp
+teaser:     An agent that debugs real servers needs fewer permissions, not more context — a protocol and a risk-aware policy for both.
+status:     published
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Governing LLM Agents: COC-IA — Mohammadreza Sharifi</title>
+  <meta name="description" content="A context operational control protocol and a risk-aware action policy for LLM agents that diagnose customers' shared-hosting servers.">
+  <meta name="author" content="Mohammadreza Sharifi">
+  <link rel="canonical" href="https://rezasharifi82.github.io/blog/posts/2026-12-11-governing-llm-agents.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta property="og:site_name" content="Mohammadreza Sharifi">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="og:title" content="Governing LLM Agents: COC-IA — Mohammadreza Sharifi">
+  <meta property="og:description" content="A context operational control protocol and a risk-aware action policy for LLM agents that diagnose customers' shared-hosting servers.">
+  <meta property="og:url" content="https://rezasharifi82.github.io/blog/posts/2026-12-11-governing-llm-agents.html">
+  <meta property="og:image" content="https://rezasharifi82.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@maresha82">
+  <meta name="twitter:creator" content="@maresha82">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main">
+    <a class="wordmark" href="../../index.html">Mohammadreza Sharifi</a>
+    <a href="../../index.html#news">News</a>
+    <a href="../../publications.html">Publications</a>
+    <a href="../index.html" aria-current="page">Writing</a>
+    <a href="../../about.html">About</a>
+    <a href="../../assets/cv.pdf">CV</a>
+  </nav>
+
+  <main class="reading">
+    <article class="post">
+      <header class="post-header">
+        <h1>Governing LLM Agents: COC-IA</h1>
+        <p class="dateline">Dec 2026 · 7 min read · <span class="tags">#llm-agents</span> <span class="tags">#governance</span> <span class="tags">#mcp</span></p>
+      </header>
+
+      <p class="lede">The agents we built at GreenWeb diagnose customers' problems
+      on shared hosting servers — servers that hold other people's sites on the
+      same machine. That single fact shaped the entire research agenda of the
+      COC-IA paper: when your agent's playground is somebody else's production
+      box, capability is not the scarce resource. Control is.</p>
+
+      <p>The intuition to unlearn is that an agent fails when it lacks access or
+      lacks context. In practice, our failure modes ran the other way. An agent
+      with broad tool access and a long context window could, in one unlucky
+      chain of steps, read a neighbor tenant's data, restart the wrong service,
+      or "fix" a customer's issue by changing someone else's configuration. None
+      of these require malice or even a strange prompt — just an ordinary
+      reasoning mistake, executed with privileges nobody had reviewed.</p>
+
+      <h2>Context operational control</h2>
+
+      <p>COC-IA — Context Operational Control — flips the default. Instead of
+      granting the agent the world and hoping the prompt keeps it polite, the
+      protocol defines, per action, <em>which context the agent is allowed to
+      touch</em>: which files, which services, which tenants, which of its own
+      memory. The governance layer sits between the agent and its MCP tools, so
+      every tool call carries an explicitly scoped context envelope. Scope
+      violations are not prompt-injection surprises; they are protocol errors,
+      the same category as a bad API call.</p>
+
+      <p>Scoping per action, rather than per session, turned out to be the
+      crucial granularity. A session-level grant is a one-time decision made
+      before anyone knows what the problem is. An action-level grant can follow
+      the diagnosis: while the agent is only <em>reading</em> logs, its write
+      surface is zero; the moment it proposes a change, the envelope tightens to
+      exactly the service it can justify.</p>
+
+      <h2>The risk-aware action policy</h2>
+
+      <p>Control layers can strangle an agent until it is useless — that's the
+      obvious failure of any governance design, and probably the reason most
+      production agents still run loose. Our second component is a
+      reinforcement-learned, risk-aware action policy that decides <em>how
+      aggressively</em> the agent should proceed: full autonomy for low-risk,
+      reversible steps; human-in-the-loop checkpoints for actions whose failure
+      modes are expensive. The policy learns the trade-off from run data instead
+      of from a hand-written sensitivity table, because our first hand-written
+      table was wrong in both directions — too permissive on storage operations
+      and too timid on DNS ones.</p>
+
+      <!-- CONFIRM BEFORE PUBLISHING: the multimodal capture sentence below is
+      from the CV bullet ("extended with multimodal agent capture"). Add one
+      concrete example (e.g. screenshots of a customer's control panel) if you
+      want it public; otherwise delete the sentence. -->
+      <p>On top of the protocol we extended the agent with multimodal capture —
+      the agent's own screenshots and terminal states become part of the
+      auditable record — which made the governance layer's job tractable: you
+      cannot bound what an agent did if you cannot reconstruct what it saw.</p>
+
+      <h2>Did it work?</h2>
+
+      <p>The operational outcome, per the paper and the deployment: technicians'
+      debugging time went down, and the dangerous-tail incidents — the ones that
+      page someone at night — became structurally impossible rather than
+      merely rare. That distinction is the one I'd defend in any argument about
+      agent safety: "we monitored it closely" and "the action was unreachable"
+      are different universes of assurance. COC-IA was presented at the First
+      National Conference of the Iranian Artificial Intelligence Association in
+      October 2026; the proceedings DOI will be linked from
+      <a href="../../publications.html">the publications page</a> once indexed.</p>
+
+      <h2>Why I think governance is a research problem, not a compliance one</h2>
+
+      <p>Most writing about agent safety treats control as paperwork: define a
+      policy, audit against it, hope. Working inside an SRE department teaches
+      the opposite — governance is a live <em>systems</em> problem with latency
+      budgets, failure modes, and a learning component, and it rewards the same
+      rigor we apply to models. The action policy is literally RL. The protocol
+      has invariants worth verifying. None of this is paperwork.</p>
+
+      <aside class="footnote">COC-IA: "Governing LLM Agents Through Context
+      Operational Control," First National Conference of the Iranian Artificial
+      Intelligence Association, October 2026. Developed during two and a half
+      years as AI Automation Engineer (MLOps) in GreenWeb's SRE department.
+      BibTeX is on <a href="../../publications.html">the publications page</a>.</aside>
+
+      <footer class="post-footer">
+        <a class="back" href="../index.html">&larr; All posts</a>
+        <span class="post-nav">
+          <a class="prev" href="2026-12-04-learning-what-you-need.html">&larr; Learning What You Need</a>
+        </span>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="copyright-year">2026</span> Mohammadreza Sharifi</p>
+    <p class="colophon">Built by hand — no template. Set in Newsreader and IBM Plex Mono.</p>
+    <p class="footer-links">
+      <a href="https://x.com/maresha82" rel="noopener">X<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://github.com/rezasharifi82" rel="noopener">GitHub<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://www.linkedin.com/in/maresha82" rel="noopener">LinkedIn<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener">Scholar<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://orcid.org/0009-0003-8059-4792" rel="noopener">ORCID<span class="ext-arrow" aria-hidden="true">↗</span></a>
+    </p>
+  </footer>
+  <script src="../../js/main.js" defer></script>
+</body>
+</html>

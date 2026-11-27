@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!--
+title:      Gateways Are a Set, Not a Vector
+date:       2026-11-27
+tags:       deep-rl, networking, equivariance
+teaser:     Why the gateway-selection policy should ignore gateway order — and what changed when it did.
+status:     published
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gateways Are a Set, Not a Vector — Mohammadreza Sharifi</title>
+  <meta name="description" content="Why the gateway-selection policy should ignore gateway order — and what changed when it did.">
+  <meta name="author" content="Mohammadreza Sharifi">
+  <link rel="canonical" href="https://rezasharifi82.github.io/blog/posts/2026-11-27-gateways-are-a-set.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta property="og:site_name" content="Mohammadreza Sharifi">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-11-27">
+  <meta property="og:title" content="Gateways Are a Set, Not a Vector — Mohammadreza Sharifi">
+  <meta property="og:description" content="Why the gateway-selection policy should ignore gateway order — and what changed when it did.">
+  <meta property="og:url" content="https://rezasharifi82.github.io/blog/posts/2026-11-27-gateways-are-a-set.html">
+  <meta property="og:image" content="https://rezasharifi82.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@maresha82">
+  <meta name="twitter:creator" content="@maresha82">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main">
+    <a class="wordmark" href="../../index.html">Mohammadreza Sharifi</a>
+    <a href="../../index.html#news">News</a>
+    <a href="../../publications.html">Publications</a>
+    <a href="../index.html" aria-current="page">Writing</a>
+    <a href="../../about.html">About</a>
+    <a href="../../assets/cv.pdf">CV</a>
+  </nav>
+
+  <main class="reading">
+    <article class="post">
+      <header class="post-header">
+        <h1>Gateways Are a Set, Not a Vector</h1>
+        <p class="dateline">Nov 2026 · 7 min read · <span class="tags">#deep-rl</span> <span class="tags">#networking</span> <span class="tags">#equivariance</span></p>
+      </header>
+
+      <p class="lede">The title of my ICCKE 2026 paper sounds like a quip, but it
+      was the bug. Our reinforcement-learning policy for gateway selection treated
+      a symmetric set of gateways as an ordered list — and paid for that mistake
+      in sample efficiency, every single episode.</p>
+
+      <p>GreenWeb runs a WireGuard overlay cluster. Layer-3 traffic from customers'
+      servers can leave through several gateway machines, and the gateways differ:
+      some are cheaper, some are faster at peak hours, and each customer's SLA
+      says which trade-offs are acceptable. "Which gateway should carry this
+      flow?" is therefore a sequential decision problem with a learned component,
+      which is why we trained a deep-RL policy on it instead of writing a
+      hand-tuned rule.</p>
+
+      <h2>Where the vector comes from</h2>
+
+      <p>The obvious way to feed N gateways into a neural network is to flatten
+      their features into a fixed-length vector: bandwidth of gateway 1, latency
+      of gateway 1, … bandwidth of gateway N, latency of gateway N. That is
+      exactly what our first policy did. The problem is what "gateway 1" means.
+      There is no gateway 1. The ordering we used was an artifact of how
+      <code>kubectl</code> listed the pods that morning. Permute the list and the
+      same cluster becomes a different input vector, mapped — absurdly — to
+      outputs that are supposed to be identical.</p>
+
+      <figure>
+        <img src="../../assets/blog/gateways-are-a-set/fig-1.png" alt="Diagram contrasting a dense policy over ordered gateway features with a permutation-equivariant policy over the gateway set." width="2300" height="1120" loading="lazy">
+        <figcaption>Figure 1 — the input layer is where the symmetry breaks. Left:
+        a dense policy over ordered features must re-learn the same answer for
+        every ordering. Right: a permutation-equivariant policy shares weights
+        across the set. (Illustration, drawn for this post; the paper's figures
+        are in the proceedings.)</figcaption>
+      </figure>
+
+      <p>The standard fix has a name: permutation equivariance. Build the policy
+      so that permuting the gateway inputs permutes the corresponding outputs and
+      leaves the decision invariant. For our action space — pick a gateway per
+      flow, subject to that flow's SLA — the architecture enforces the symmetry
+      that the environment actually has. The network stops wasting capacity
+      memorizing orderings that carry no information, and every permutation of a
+      training situation becomes free extra data.</p>
+
+      <!-- CONFIRM BEFORE PUBLISHING: replace the following paragraph's
+      qualitative claim with the paper's actual reported improvement if you
+      want numbers here. -->
+      <p>The consequence that matters operationally: the policy generalizes when
+      the cluster changes. Add a gateway, lose a gateway, reorder the discovery
+      output — the policy's job is defined over the <em>set</em> of available
+      gateways, so none of those events look like a new problem. For an SRE
+      department, that difference is the whole argument. A policy that must be
+      retrained after every cluster topology change is a liability with a GPU
+      bill.</p>
+
+      <h2>SLA-awareness lives in the reward, not the architecture</h2>
+
+      <p>People sometimes assume "SLA-differentiated" means a separate policy per
+      service tier. We kept one policy and let the SLA enter through the reward:
+      violating a stricter tier costs proportionally more. The equivariant
+      architecture and the SLA-aware objective are orthogonal, and keeping them
+      orthogonal made ablations legible — we could attribute improvements to the
+      symmetry fix rather than to a tangle of changes.</p>
+
+      <p>If you take one design lesson from this paper, make it this one: when a
+      symmetry exists in your problem, put it in the architecture, and put your
+      business constraints in the reward. Neither belongs in the data
+      augmentation pipeline.</p>
+
+      <h2>What I'd do differently</h2>
+
+      <p>We found the symmetry issue by staring at a learning curve that plateaued
+      exactly when the number of gateways grew. An equivariance sanity check —
+      feed the policy the same cluster under K random permutations, assert the
+      decisions match — would have caught it in week one, not month three. It's
+      now a permanent unit test in the training pipeline, and it costs nothing.</p>
+
+      <aside class="footnote">Paper: "Gateways Are a Set, Not a Vector:
+      Permutation-Equivariant Reinforcement Learning for SLA-Differentiated
+      Overlay Traffic Engineering," with K. Norouzi, at IEEE ICCKE 2026.
+      The entity-resolution prequel, <a href="https://doi.org/10.1109/ICCKE68588.2025.11273830" rel="noopener">Transformer-Gather,
+      Fuzzy-Reconsider (ICCKE 2025)<span class="ext-arrow" aria-hidden="true">↗</span></a>, covers the other half of the same
+      production system.</aside>
+
+      <footer class="post-footer">
+        <a class="back" href="../index.html">&larr; All posts</a>
+        <span class="post-nav">
+          <a class="next" href="2026-12-04-learning-what-you-need.html">Learning What You Need &rarr;</a>
+        </span>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="copyright-year">2026</span> Mohammadreza Sharifi</p>
+    <p class="colophon">Built by hand — no template. Set in Newsreader and IBM Plex Mono.</p>
+    <p class="footer-links">
+      <a href="https://x.com/maresha82" rel="noopener">X<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://github.com/rezasharifi82" rel="noopener">GitHub<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://www.linkedin.com/in/maresha82" rel="noopener">LinkedIn<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener">Scholar<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://orcid.org/0009-0003-8059-4792" rel="noopener">ORCID<span class="ext-arrow" aria-hidden="true">↗</span></a>
+    </p>
+  </footer>
+  <script src="../../js/main.js" defer></script>
+</body>
+</html>

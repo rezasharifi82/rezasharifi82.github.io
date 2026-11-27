@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<!--
+title:      Learning What You Need: SALN to GSTDS
+date:       2026-12-04
+tags:       data-selection, efficiency, spectral
+teaser:     Two papers, three years, one question: can a model learn exactly what it needs from far less?
+status:     published
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning What You Need: SALN to GSTDS — Mohammadreza Sharifi</title>
+  <meta name="description" content="Two papers, three years, one question: can a model learn exactly what it needs from far less? SALN (MLKD 2024) and GSTDS (DMKD 2026) compared.">
+  <meta name="author" content="Mohammadreza Sharifi">
+  <link rel="canonical" href="https://rezasharifi82.github.io/blog/posts/2026-12-04-learning-what-you-need.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta property="og:site_name" content="Mohammadreza Sharifi">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-04">
+  <meta property="og:title" content="Learning What You Need: SALN to GSTDS — Mohammadreza Sharifi">
+  <meta property="og:description" content="Two papers, three years, one question: can a model learn exactly what it needs from far less? SALN (MLKD 2024) and GSTDS (DMKD 2026) compared.">
+  <meta property="og:url" content="https://rezasharifi82.github.io/blog/posts/2026-12-04-learning-what-you-need.html">
+  <meta property="og:image" content="https://rezasharifi82.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@maresha82">
+  <meta name="twitter:creator" content="@maresha82">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <nav class="site-nav" aria-label="Main">
+    <a class="wordmark" href="../../index.html">Mohammadreza Sharifi</a>
+    <a href="../../index.html#news">News</a>
+    <a href="../../publications.html">Publications</a>
+    <a href="../index.html" aria-current="page">Writing</a>
+    <a href="../../about.html">About</a>
+    <a href="../../assets/cv.pdf">CV</a>
+  </nav>
+
+  <main class="reading">
+    <article class="post">
+      <header class="post-header">
+        <h1>Learning What You Need: SALN to GSTDS</h1>
+        <p class="dateline">Dec 2026 · 8 min read · <span class="tags">#data-selection</span> <span class="tags">#efficiency</span> <span class="tags">#spectral</span></p>
+      </header>
+
+      <p class="lede">The DMKD paper that just came out — GSTDS, with my advisor
+      Ahad Harati — did not start as a journal project. It started as a complaint
+      about my own GPU bill in 2023, became a conference paper called SALN in
+      2024, and only then grew into the general algorithm the journal version
+      describes. This post is the map between the two.</p>
+
+      <p>The question both papers ask is the same: when you train a deep network
+      on a batch of data, most of the gradient is redundant. Some points teach
+      the model something; most repeat what it already knows; a few actively
+      hurt. If you could tell the three apart — cheaply, per batch — you could
+      train on a fraction of the data and lose nothing. The catch is that
+      "tell the three apart" is itself a hard problem, and any selection
+      machinery you add has to cost less than the compute it saves.</p>
+
+      <h2>SALN (MLKD 2024): select within the batch, select batches jointly</h2>
+
+      <p>SALN made two bets. First, selection should happen <em>within</em> each
+      batch rather than across the whole dataset — scoring a global pool of
+      millions of points is expensive and stale by the time training has moved
+      on. Second, batches should be selected <em>jointly</em>: if two batches
+      carry the same spectral signature, training on both buys almost nothing.
+      A spectral-analysis heuristic scores the informative points, and the
+      reported results were up to 8× shorter training time and up to 5% higher
+      accuracy against standard training — and faster than DeepMind's JEST on
+      the same footing.</p>
+
+      <figure>
+        <img src="../../assets/blog/learning-what-you-need/fig-1.png" alt="Illustrative scatter of training points where a spectral score selects an informative subset." width="2100" height="1160" loading="lazy">
+        <figcaption>Figure 1 — an illustration, not a result: a spectral score
+        keeps the points whose structure carries signal and drops the redundant
+        mass. The paper's real curves are on CIFAR-10, Oxford-IIIT Pet and
+        Oxford-Flowers.</figcaption>
+      </figure>
+
+      <h2>GSTDS (DMKD 2026): a reference model does the scoring</h2>
+
+      <p>The journal version's step forward is a cleaner answer to "who scores
+      the points?" SALN's heuristic was self-contained; GSTDS outsources the
+      judgment to an off-the-shelf pre-trained reference model, which scores
+      every incoming batch through a Fiedler-vector-based spectral criterion.
+      Under a preset filtering ratio, the dropped portion of each batch never
+      reaches the gradient. Because the reference model is trained once and
+      reused, the per-batch cost is small — and unlike a self-scored criterion,
+      it doesn't drift as the training model changes underneath it.</p>
+
+      <p>The headline numbers from the paper: up to 4× compute reduction without
+      performance loss, stronger accuracy than alternatives when compute is
+      genuinely limited, and consistent wins over both standard training and
+      JEST across three benchmark families. The full evaluation — CIFAR-10,
+      Oxford-IIIT Pet, Oxford-Flowers — is in <a href="https://doi.org/10.1007/s10618-026-01215-w" rel="noopener">the
+      journal paper<span class="ext-arrow" aria-hidden="true">↗</span></a>, and the code is public at
+      <a href="https://github.com/rezasharifi82/GSTDS" rel="noopener">github.com/rezasharifi82/GSTDS<span class="ext-arrow" aria-hidden="true">↗</span></a>.</p>
+
+      <h2>What changed in my thinking between the two</h2>
+
+      <p>Three things, in order of how hard they were to accept:</p>
+
+      <p><strong>An imperfect judge you can afford beats a perfect one you
+      can't.</strong> My first instinct was to make the scorer ever more
+      accurate. The experiments kept saying the scorer only needs to be good
+      enough and <em>cheap</em> — selection runs every batch, so its cost multiplies
+      by the whole run.</p>
+
+      <p><strong>Ratios are a feature, not a compromise.</strong> A preset
+      filtering ratio sounds like a hyperparameter someone will tune forever.
+      In practice it became the control knob that made runs comparable: fix
+      the ratio, sweep everything else, and the compute savings are
+      interpretable.</p>
+
+      <p><strong>Spectral structure was the durable idea.</strong> Architectures
+      and scorers came and went between SALN and GSTDS; the eigenstructure of
+      the batch stayed informative throughout. Both papers are really the same
+      observation at two price points.</p>
+
+      <h2>Where this line goes next</h2>
+
+      <p>The obvious extension is reference models that are themselves trained
+      on-shift — scoring data for a domain the reference never saw. The humbler
+      one is calibration: knowing when the Fiedler criterion is <em>uncertain</em>,
+      and falling back to full batches on those steps. I'm interested in both;
+      if you're working on either, that's a conversation I'd like to have.</p>
+
+      <aside class="footnote">SALN: "Optimizing Data Curation through Spectral
+      Analysis and Joint Batch Selection," MLKD 2024, Amirkabir University of
+      Technology (<a href="https://arxiv.org/abs/2412.17069" rel="noopener">arXiv:2412.17069<span class="ext-arrow" aria-hidden="true">↗</span></a>).
+      GSTDS: "Efficient Training of Deep Networks using Guided Spectral Data
+      Selection," <a href="https://doi.org/10.1007/s10618-026-01215-w" rel="noopener">Data
+      Mining and Knowledge Discovery 40(4), 2026<span class="ext-arrow" aria-hidden="true">↗</span></a>, with Ahad Harati.</aside>
+
+      <footer class="post-footer">
+        <a class="back" href="../index.html">&larr; All posts</a>
+        <span class="post-nav">
+          <a class="prev" href="2026-11-27-gateways-are-a-set.html">&larr; Gateways Are a Set</a>
+          <a class="next" href="2026-12-11-governing-llm-agents.html">Governing LLM Agents &rarr;</a>
+        </span>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="copyright-year">2026</span> Mohammadreza Sharifi</p>
+    <p class="colophon">Built by hand — no template. Set in Newsreader and IBM Plex Mono.</p>
+    <p class="footer-links">
+      <a href="https://x.com/maresha82" rel="noopener">X<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://github.com/rezasharifi82" rel="noopener">GitHub<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://www.linkedin.com/in/maresha82" rel="noopener">LinkedIn<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener">Scholar<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://orcid.org/0009-0003-8059-4792" rel="noopener">ORCID<span class="ext-arrow" aria-hidden="true">↗</span></a>
+    </p>
+  </footer>
+  <script src="../../js/main.js" defer></script>
+</body>
+</html>
