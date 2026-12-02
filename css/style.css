@@ -1721,3 +1721,150 @@ dialog.lightbox::backdrop {
 .breadcrumbs [aria-current="page"] {
   color: var(--ink);
 }
+
+/* Navbar calligraphic mark */
+.site-nav .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nav-mark {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--navy);
+}
+
+/* White-to-Navy Calligraphic Logo Coloring Loader */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  background: var(--paper);
+  transition: opacity 0.38s ease, visibility 0.38s ease;
+}
+
+.page-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.page-loader svg {
+  width: 96px;
+  height: 96px;
+  filter: drop-shadow(0 4px 14px rgba(23, 43, 69, 0.08));
+}
+
+.page-loader .loader-base {
+  fill: #ffffff;
+}
+
+.page-loader .loader-fill {
+  fill: #172b45;
+}
+
+[data-theme="dark"] .page-loader .loader-base {
+  fill: rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="dark"] .page-loader .loader-fill {
+  fill: #f1ebdd;
+}
+
+.loader-stroke-mask {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: loaderColorSweep 1.05s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+}
+
+@keyframes loaderColorSweep {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.page-loader-label {
+  font-family: var(--font-name);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: var(--slate);
+  opacity: 0.85;
+}
+
+/* Identity showcase card on main page */
+.identity-showcase {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  background: var(--card-bg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+
+.identity-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 160px;
+  background: #f1ebdd;
+  border: 1px solid rgba(23, 43, 69, 0.14);
+  border-radius: var(--radius);
+}
+
+.identity-stage svg {
+  width: 120px;
+  height: 120px;
+}
+
+.identity-stage .stage-base {
+  fill: #ffffff;
+}
+
+.identity-stage .stage-fill {
+  fill: #172b45;
+}
+
+.identity-stage.is-playing .stage-stroke-mask {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: loaderColorSweep 1.4s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+}
+
+.identity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .identity-showcase {
+    grid-template-columns: 1fr;
+  }
+  .identity-stage {
+    width: 128px;
+    height: 128px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader {
+    display: none !important;
+  }
+  .loader-stroke-mask,
+  .identity-stage .stage-stroke-mask {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
