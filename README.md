@@ -18,7 +18,7 @@
 
 ## Visual Identity & Loading Animation
 
-The site uses an original minimalist calligraphic mark — **The Quiet Gesture** — constructed as a single continuous angled-nib stroke in **Deep Navy (`#172B45`)** and **Antique Ivory (`#F1EBDD`)**. The symbol is abstract and intentionally separate from the typographic wordmark **Mohammadreza Sharifi**.
+The site uses an original minimalist calligraphic **MS** monogram — constructed with broad-nib thick/thin stroke contrast in **Deep Navy (`#172B45`)** and **Antique Ivory (`#F1EBDD`)**, paired with the typographic wordmark **Mohammadreza Sharifi**.
 
 | Primary Mark (Navy on Ivory) | Transparent Vector Mark | White-to-Navy Loading Animation | Social Preview (`1200×630`) |
 | :---: | :---: | :---: | :---: |
