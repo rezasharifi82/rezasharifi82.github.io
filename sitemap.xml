@@ -1,51 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rezasharifi82.github.io/</loc>
+    <loc>https://mrsharifi.me/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://mrsharifi.me/news.html</loc>
     <lastmod>2026-11-28</lastmod>
   </url>
   <url>
-    <loc>https://rezasharifi82.github.io/news.html</loc>
+    <loc>https://mrsharifi.me/publications.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://mrsharifi.me/papers/netbird-rl.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://mrsharifi.me/blog/index.html</loc>
     <lastmod>2026-11-28</lastmod>
   </url>
   <url>
-    <loc>https://rezasharifi82.github.io/publications.html</loc>
+    <loc>https://mrsharifi.me/gallery.html</loc>
     <lastmod>2026-11-28</lastmod>
   </url>
   <url>
-    <loc>https://rezasharifi82.github.io/blog/index.html</loc>
+    <loc>https://mrsharifi.me/jokes.html</loc>
     <lastmod>2026-11-28</lastmod>
   </url>
   <url>
-    <loc>https://rezasharifi82.github.io/gallery.html</loc>
+    <loc>https://mrsharifi.me/hobbies.html</loc>
     <lastmod>2026-11-28</lastmod>
   </url>
   <url>
-    <loc>https://rezasharifi82.github.io/jokes.html</loc>
+    <loc>https://mrsharifi.me/social.html</loc>
     <lastmod>2026-11-28</lastmod>
   </url>
   <url>
-    <loc>https://rezasharifi82.github.io/hobbies.html</loc>
+    <loc>https://mrsharifi.me/about.html</loc>
     <lastmod>2026-11-28</lastmod>
   </url>
   <url>
-    <loc>https://rezasharifi82.github.io/social.html</loc>
-    <lastmod>2026-11-28</lastmod>
-  </url>
-  <url>
-    <loc>https://rezasharifi82.github.io/about.html</loc>
-    <lastmod>2026-11-28</lastmod>
-  </url>
-  <url>
-    <loc>https://rezasharifi82.github.io/blog/posts/2026-12-11-governing-llm-agents.html</loc>
+    <loc>https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html</loc>
     <lastmod>2026-12-11</lastmod>
   </url>
   <url>
-    <loc>https://rezasharifi82.github.io/blog/posts/2026-12-04-learning-what-you-need.html</loc>
+    <loc>https://mrsharifi.me/blog/posts/2026-12-04-learning-what-you-need.html</loc>
     <lastmod>2026-12-04</lastmod>
   </url>
   <url>
-    <loc>https://rezasharifi82.github.io/blog/posts/2026-11-27-gateways-are-a-set.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <loc>https://mrsharifi.me/blog/posts/2026-11-27-gateways-are-a-set.html</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
 </urlset>

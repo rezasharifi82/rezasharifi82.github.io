@@ -1,0 +1,21 @@
+# Mohammadreza Sharifi
+
+> Personal academic and engineering website of Mohammadreza Sharifi, M.Sc. student in Computer Science at the University of Padova (B.Sc. Ferdowsi University of Mashhad). Research focuses on spectral data selection, entity resolution, permutation-equivariant reinforcement learning, and LLM-agent governance.
+
+## Key Pages
+- [Home](https://mrsharifi.me/)
+- [About](https://mrsharifi.me/about.html)
+- [Publications](https://mrsharifi.me/publications.html)
+- [News](https://mrsharifi.me/news.html)
+- [Blog](https://mrsharifi.me/blog/index.html)
+- [CV (PDF)](https://mrsharifi.me/assets/cv.pdf)
+
+## Featured Research & Notes
+- [Gateways Are a Set, Not a Vector — Paper & Slides (IEEE ICCKE 2026)](https://mrsharifi.me/papers/netbird-rl.html)
+- [Gateways Are a Set, Not a Vector — Blog Post](https://mrsharifi.me/blog/posts/2026-11-27-gateways-are-a-set.html)
+- [Learning What You Need: SALN to GSTDS](https://mrsharifi.me/blog/posts/2026-12-04-learning-what-you-need.html)
+- [Governing LLM Agents: COC-IA](https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html)
+
+## Feeds & Discovery
+- [Sitemap](https://mrsharifi.me/sitemap.xml)
+- [RSS Feed](https://mrsharifi.me/rss.xml)

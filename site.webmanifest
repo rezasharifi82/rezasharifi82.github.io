@@ -1,0 +1,21 @@
+{
+  "name": "Mohammadreza Sharifi",
+  "short_name": "M. Sharifi",
+  "description": "Personal academic website of Mohammadreza Sharifi — ML Systems, Spectral Data Selection, Entity Resolution, and LLM-Agent Governance.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F1",
+  "theme_color": "#16324F",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

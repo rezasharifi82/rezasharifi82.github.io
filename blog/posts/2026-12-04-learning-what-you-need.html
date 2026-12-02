@@ -13,25 +13,82 @@ status:     published
   <title>Learning What You Need: SALN to GSTDS — Mohammadreza Sharifi</title>
   <meta name="description" content="Two papers, three years, one question: can a model learn exactly what it needs from far less? SALN (MLKD 2024) and GSTDS (DMKD 2026) compared.">
   <meta name="author" content="Mohammadreza Sharifi">
-  <link rel="canonical" href="https://rezasharifi82.github.io/blog/posts/2026-12-04-learning-what-you-need.html">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mrsharifi.me/blog/posts/2026-12-04-learning-what-you-need.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
   <meta property="og:site_name" content="Mohammadreza Sharifi">
+  <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
   <meta property="article:published_time" content="2026-12-04">
   <meta property="og:title" content="Learning What You Need: SALN to GSTDS — Mohammadreza Sharifi">
   <meta property="og:description" content="Two papers, three years, one question: can a model learn exactly what it needs from far less? SALN (MLKD 2024) and GSTDS (DMKD 2026) compared.">
-  <meta property="og:url" content="https://rezasharifi82.github.io/blog/posts/2026-12-04-learning-what-you-need.html">
-  <meta property="og:image" content="https://rezasharifi82.github.io/assets/og-image.png">
+  <meta property="og:url" content="https://mrsharifi.me/blog/posts/2026-12-04-learning-what-you-need.html">
+  <meta property="og:image" content="https://mrsharifi.me/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@maresha82">
   <meta name="twitter:creator" content="@maresha82">
+  <meta name="twitter:title" content="Learning What You Need: SALN to GSTDS — Mohammadreza Sharifi">
+  <meta name="twitter:description" content="Two papers, three years, one question: can a model learn exactly what it needs from far less? SALN (MLKD 2024) and GSTDS (DMKD 2026) compared.">
+  <meta name="twitter:image" content="https://mrsharifi.me/assets/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Learning What You Need: SALN to GSTDS",
+      "description": "Two papers, three years, one question: can a model learn exactly what it needs from far less? SALN (MLKD 2024) and GSTDS (DMKD 2026) compared.",
+      "image": "https://mrsharifi.me/assets/blog/learning-what-you-need/fig-1.png",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammadreza Sharifi",
+        "url": "https://mrsharifi.me/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Mohammadreza Sharifi",
+        "url": "https://mrsharifi.me/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mrsharifi.me/blog/posts/2026-12-04-learning-what-you-need.html"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mrsharifi.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://mrsharifi.me/blog/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Learning What You Need: SALN to GSTDS",
+          "item": "https://mrsharifi.me/blog/posts/2026-12-04-learning-what-you-need.html"
+        }
+      ]
+    }
+  ]
+  </script>
 </head>
 <body>
   <nav class="site-nav" aria-label="Main">
@@ -49,7 +106,14 @@ status:     published
     </div>
   </nav>
 
-  <main class="reading">
+  <main id="main-content" class="reading">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../index.html">Blog</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Learning What You Need: SALN to GSTDS</span>
+    </nav>
     <article class="post">
       <header class="post-header">
         <h1>Learning What You Need: SALN to GSTDS</h1>
@@ -105,9 +169,9 @@ status:     published
       performance loss, stronger accuracy than alternatives when compute is
       genuinely limited, and consistent wins over both standard training and
       JEST across three benchmark families. The full evaluation — CIFAR-10,
-      Oxford-IIIT Pet, Oxford-Flowers — is in <a href="https://doi.org/10.1007/s10618-026-01215-w" rel="noopener">the
+      Oxford-IIIT Pet, Oxford-Flowers — is in <a href="https://doi.org/10.1007/s10618-026-01215-w" rel="noopener noreferrer">the
       journal paper<span class="ext-arrow" aria-hidden="true">↗</span></a>, and the code is public at
-      <a href="https://github.com/rezasharifi82/GSTDS" rel="noopener">github.com/rezasharifi82/GSTDS<span class="ext-arrow" aria-hidden="true">↗</span></a>.</p>
+      <a href="https://github.com/rezasharifi82/GSTDS" rel="noopener noreferrer">github.com/rezasharifi82/GSTDS<span class="ext-arrow" aria-hidden="true">↗</span></a>.</p>
 
       <h2>What changed in my thinking between the two</h2>
 
@@ -140,9 +204,9 @@ status:     published
 
       <aside class="footnote">SALN: "Optimizing Data Curation through Spectral
       Analysis and Joint Batch Selection," MLKD 2024, Amirkabir University of
-      Technology (<a href="https://arxiv.org/abs/2412.17069" rel="noopener">arXiv:2412.17069<span class="ext-arrow" aria-hidden="true">↗</span></a>).
+      Technology (<a href="https://arxiv.org/abs/2412.17069" rel="noopener noreferrer">arXiv:2412.17069<span class="ext-arrow" aria-hidden="true">↗</span></a>).
       GSTDS: "Efficient Training of Deep Networks using Guided Spectral Data
-      Selection," <a href="https://doi.org/10.1007/s10618-026-01215-w" rel="noopener">Data
+      Selection," <a href="https://doi.org/10.1007/s10618-026-01215-w" rel="noopener noreferrer">Data
       Mining and Knowledge Discovery 40(4), 2026<span class="ext-arrow" aria-hidden="true">↗</span></a>, with Ahad Harati.</aside>
 
       <footer class="post-footer">
@@ -159,11 +223,11 @@ status:     published
     <p>© <span id="copyright-year">2026</span> Mohammadreza Sharifi</p>
     <p class="colophon">Built by hand — no template. Set in Newsreader and IBM Plex Mono.</p>
     <p class="footer-links">
-      <a href="https://x.com/maresha82" rel="noopener">X<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://github.com/rezasharifi82" rel="noopener">GitHub<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://www.linkedin.com/in/maresha82" rel="noopener">LinkedIn<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener">Scholar<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://orcid.org/0009-0003-8059-4792" rel="noopener">ORCID<span class="ext-arrow" aria-hidden="true">↗</span></a>
+      <a href="https://x.com/maresha82" rel="noopener noreferrer">X<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://github.com/rezasharifi82" rel="noopener noreferrer">GitHub<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://www.linkedin.com/in/maresha82" rel="noopener noreferrer">LinkedIn<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener noreferrer">Scholar<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://orcid.org/0009-0003-8059-4792" rel="noopener noreferrer">ORCID<span class="ext-arrow" aria-hidden="true">↗</span></a>
     </p>
   </footer>
   <script src="../../js/main.js" defer></script>

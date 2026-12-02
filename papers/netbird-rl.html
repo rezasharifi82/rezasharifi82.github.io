@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gateways Are a Set, Not a Vector — Paper &amp; Notes | Mohammadreza Sharifi</title>
+  <meta name="description" content="Paper PDF, ICCKE 2026 presentation slides, abstract, and research notes for Gateways Are a Set, Not a Vector: Permutation-Equivariant RL for SLA-Differentiated Overlay Traffic Engineering.">
+  <meta name="author" content="Mohammadreza Sharifi">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mrsharifi.me/papers/netbird-rl.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta property="og:site_name" content="Mohammadreza Sharifi">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-10-01">
+  <meta property="og:title" content="Gateways Are a Set, Not a Vector — Paper &amp; Notes">
+  <meta property="og:description" content="Paper PDF, ICCKE 2026 presentation slides, abstract, and research notes on permutation-equivariant RL for WireGuard overlay traffic engineering.">
+  <meta property="og:url" content="https://mrsharifi.me/papers/netbird-rl.html">
+  <meta property="og:image" content="https://mrsharifi.me/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@maresha82">
+  <meta name="twitter:creator" content="@maresha82">
+  <meta name="twitter:title" content="Gateways Are a Set, Not a Vector — Paper &amp; Notes">
+  <meta name="twitter:description" content="Paper PDF, ICCKE 2026 presentation slides, abstract, and research notes on permutation-equivariant RL for WireGuard overlay traffic engineering.">
+  <meta name="twitter:image" content="https://mrsharifi.me/assets/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "headline": "Gateways Are a Set, Not a Vector: Permutation-Equivariant Reinforcement Learning for SLA-Differentiated Overlay Traffic Engineering",
+      "author": [
+        {"@type": "Person", "name": "Mohammadreza Sharifi", "url": "https://mrsharifi.me/"},
+        {"@type": "Person", "name": "Koroush Norouzi"},
+        {"@type": "Person", "name": "Hossein Nikdel"}
+      ],
+      "isPartOf": {
+        "@type": "Event",
+        "name": "International Conference on Computer and Knowledge Engineering (IEEE ICCKE 2026)"
+      },
+      "datePublished": "2026-10",
+      "description": "Permutation-invariant Markov decision process formulation and PPO-Invariant (DeepSets) policy for SLA-differentiated WireGuard overlay traffic engineering.",
+      "url": "https://mrsharifi.me/papers/netbird-rl.html",
+      "encoding": [
+        {
+          "@type": "MediaObject",
+          "name": "Conference Paper PDF",
+          "encodingFormat": "application/pdf",
+          "contentUrl": "https://mrsharifi.me/assets/papers/netbird-rl/short_conf_paper.pdf"
+        },
+        {
+          "@type": "MediaObject",
+          "name": "Conference Presentation Slides PDF",
+          "encodingFormat": "application/pdf",
+          "contentUrl": "https://mrsharifi.me/assets/papers/netbird-rl/presentation.pdf"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mrsharifi.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Publications",
+          "item": "https://mrsharifi.me/publications.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Gateways Are a Set, Not a Vector",
+          "item": "https://mrsharifi.me/papers/netbird-rl.html"
+        }
+      ]
+    }
+  ]
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav class="site-nav" aria-label="Main">
+    <div class="nav-inner">
+      <a class="wordmark" href="../index.html">Mohammadreza Sharifi</a>
+      <a href="../news.html">News</a>
+      <a href="../publications.html" aria-current="page">Publications</a>
+      <a href="../blog/index.html">Blog</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../jokes.html">Jokes</a>
+      <a href="../hobbies.html">Hobbies</a>
+      <a href="../social.html">Social</a>
+      <a href="../about.html">About</a>
+      <a href="../assets/cv.pdf">CV</a>
+    </div>
+  </nav>
+
+  <main id="main-content" class="reading">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../publications.html">Publications</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Gateways Are a Set, Not a Vector</span>
+    </nav>
+
+    <article class="post">
+      <header class="post-header">
+        <h1>Gateways Are a Set, Not a Vector: Permutation-Equivariant Reinforcement Learning for SLA-Differentiated Overlay Traffic Engineering</h1>
+        <p class="dateline">IEEE ICCKE 2026 · <strong>Mohammadreza Sharifi</strong>, Koroush Norouzi, Hossein Nikdel</p>
+        <div class="pub-links" style="margin-top: 1rem;">
+          <a href="../assets/papers/netbird-rl/short_conf_paper.pdf" target="_blank" rel="noopener noreferrer">Paper PDF (1.4 MB)<span class="ext-arrow" aria-hidden="true">↗</span></a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="../assets/papers/netbird-rl/presentation.pdf" target="_blank" rel="noopener noreferrer">Presentation Slides PDF (3.8 MB)<span class="ext-arrow" aria-hidden="true">↗</span></a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a href="../blog/posts/2026-11-27-gateways-are-a-set.html">Blog Companion</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <button type="button" class="copy-bibtex" data-bibtex-key="gateways-2026">BibTeX</button>
+        </div>
+        <div class="pub-tags" style="margin-top: 0.75rem;">
+          <span>#deep-rl</span>
+          <span>#networking</span>
+          <span>#equivariance</span>
+          <span>#wireguard</span>
+          <span>#traffic-engineering</span>
+        </div>
+      </header>
+
+      <section aria-labelledby="sec-abstract">
+        <h2 id="sec-abstract">Abstract</h2>
+        <p class="lede">Multi-tenant overlay networks carry two very different kinds of traffic over one pool of ingress gateways: small, latency-critical requests bound by strict service-level agreements (SLAs), and large, latency-tolerant bulk transfers.</p>
+        <p>Production schedulers such as Weighted Cost Multipathing (WCMP) split traffic by capacity alone and are therefore blind to per-class latency budgets, heterogeneous gateway delay, and gateway failure. A second, less obvious obstacle is representational inconsistency: a gateway pool has no canonical ordering, while standard reinforcement-learning policies consume it as a fixed, indexed vector. Consequently, the policy must relearn the same routing rule whenever the gateways are relabeled, even though their underlying semantics remain unchanged.</p>
+        <p>To address these concerns, we formulate SLA-differentiated gateway traffic engineering as a permutation-invariant Markov decision process and solve it using Proximal Policy Optimization with a DeepSets-based encoder (<code>PPO-Invariant</code>). Evaluated across 16 gateways under realistic non-preemptive priority queuing, our permutation-invariant policy virtually eliminates VIP SLA violations, dropping them from <strong>7.75%</strong> under WCMP to <strong>0.0069%</strong>. Conversely, an equivalent non-invariant baseline yields no statistically significant improvement over WCMP. Mechanistic analysis reveals that <code>PPO-Invariant</code> achieves these gains by dynamically suppressing traffic to high-latency gateways, though this advantage requires gateways to maintain at least standard priority-queueing treatment for VIP flows.</p>
+      </section>
+
+      <section aria-labelledby="sec-notes">
+        <h2 id="sec-notes">Research Notes &amp; Core Contributions</h2>
+        <ul>
+          <li><strong>Formalization:</strong> Defines SLA-differentiated overlay traffic engineering across heterogeneous WireGuard gateways as a permutation-invariant MDP with a multi-objective reward balancing aggregate throughput against per-class SLA adherence.</li>
+          <li><strong>Architecture (<code>PPO-Invariant</code>):</strong> Uses a DeepSets-style encoder over unordered gateway feature sets so that permuting gateway indices permutes action probabilities equivariantly, eliminating wasted capacity on arbitrary ordering.</li>
+          <li><strong>Theory:</strong> Derives a sample-complexity bound independent of gateway pool size <em>N</em> and characterizes the generalization gap favoring invariant policies over standard indexed-vector baselines under symmetric state distributions.</li>
+          <li><strong>Empirical Findings:</strong> Across 16 heterogeneous gateways with non-preemptive priority queuing, <code>PPO-Invariant</code> reduces VIP SLA violations from 7.75% (WCMP) to 0.0069%, while dynamically routing around high-latency gateways and handling topology churn without retraining.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="sec-materials">
+        <h2 id="sec-materials">Paper &amp; Presentation Files</h2>
+        <p>Both the conference manuscript and the ICCKE 2026 slide deck are hosted directly below for offline reading or inline inspection.</p>
+
+        <div class="card-grid card-grid-2" style="margin-bottom: 1.5rem;">
+          <div class="exp-card">
+            <h3 class="exp-title">Conference Paper (PDF)</h3>
+            <p class="exp-org">short_conf_paper.pdf · IEEEtran format · 1.4 MB</p>
+            <p><a href="../assets/papers/netbird-rl/short_conf_paper.pdf" download>Download Paper PDF</a> · <a href="../assets/papers/netbird-rl/short_conf_paper.pdf" target="_blank" rel="noopener noreferrer">Open in new tab<span class="ext-arrow" aria-hidden="true">↗</span></a></p>
+          </div>
+          <div class="exp-card">
+            <h3 class="exp-title">ICCKE 2026 Presentation (PDF)</h3>
+            <p class="exp-org">presentation.pdf · 16:9 Beamer slides · 3.8 MB</p>
+            <p><a href="../assets/papers/netbird-rl/presentation.pdf" download>Download Slides PDF</a> · <a href="../assets/papers/netbird-rl/presentation.pdf" target="_blank" rel="noopener noreferrer">Open in new tab<span class="ext-arrow" aria-hidden="true">↗</span></a></p>
+          </div>
+        </div>
+
+        <details class="pub-abstract">
+          <summary>Preview Conference Paper PDF inline</summary>
+          <div class="abstract-panel">
+            <div class="abstract-inner">
+              <iframe src="../assets/papers/netbird-rl/short_conf_paper.pdf" title="Gateways Are a Set, Not a Vector — Conference Paper PDF" width="100%" height="640" loading="lazy" style="border: 1px solid var(--border, #d8d4cc); border-radius: 6px;"></iframe>
+            </div>
+          </div>
+        </details>
+
+        <details class="pub-abstract" style="margin-top: 0.75rem;">
+          <summary>Preview Presentation Slides PDF inline</summary>
+          <div class="abstract-panel">
+            <div class="abstract-inner">
+              <iframe src="../assets/papers/netbird-rl/presentation.pdf" title="Gateways Are a Set, Not a Vector — Presentation Slides PDF" width="100%" height="520" loading="lazy" style="border: 1px solid var(--border, #d8d4cc); border-radius: 6px;"></iframe>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <footer class="post-footer" style="margin-top: 2.5rem;">
+        <p><a href="../publications.html">&larr; Back to all publications</a> · <a href="../blog/posts/2026-11-27-gateways-are-a-set.html">Read the engineering blog post &rarr;</a></p>
+      </footer>
+    </article>
+  </main>
+
+  <script type="text/x-bibtex" data-key="gateways-2026">
+@inproceedings{sharifi2026gateways,
+  author    = {Sharifi, Mohammadreza and Norouzi, Koroush and Nikdel, Hossein},
+  title     = {Gateways Are a Set, Not a Vector: Permutation-Equivariant Reinforcement Learning for SLA-Differentiated Overlay Traffic Engineering},
+  booktitle = {International Conference on Computer and Knowledge Engineering (IEEE ICCKE)},
+  year      = {2026},
+  month     = {oct}
+}
+  </script>
+
+  <footer class="site-footer">
+    <p>© <span id="copyright-year">2026</span> Mohammadreza Sharifi</p>
+    <p class="colophon">Built by hand — no template. Set in Newsreader and IBM Plex Mono.</p>
+    <p class="footer-links">
+      <a href="https://x.com/maresha82" rel="noopener noreferrer">X<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://github.com/rezasharifi82" rel="noopener noreferrer">GitHub<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://www.linkedin.com/in/maresha82" rel="noopener noreferrer">LinkedIn<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener noreferrer">Scholar<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://orcid.org/0009-0003-8059-4792" rel="noopener noreferrer">ORCID<span class="ext-arrow" aria-hidden="true">↗</span></a>
+    </p>
+  </footer>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

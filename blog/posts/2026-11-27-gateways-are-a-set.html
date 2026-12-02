@@ -13,25 +13,82 @@ status:     published
   <title>Gateways Are a Set, Not a Vector — Mohammadreza Sharifi</title>
   <meta name="description" content="Why the gateway-selection policy should ignore gateway order — and what changed when it did.">
   <meta name="author" content="Mohammadreza Sharifi">
-  <link rel="canonical" href="https://rezasharifi82.github.io/blog/posts/2026-11-27-gateways-are-a-set.html">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://mrsharifi.me/blog/posts/2026-11-27-gateways-are-a-set.html">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../site.webmanifest">
   <meta property="og:site_name" content="Mohammadreza Sharifi">
+  <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
   <meta property="article:published_time" content="2026-11-27">
   <meta property="og:title" content="Gateways Are a Set, Not a Vector — Mohammadreza Sharifi">
   <meta property="og:description" content="Why the gateway-selection policy should ignore gateway order — and what changed when it did.">
-  <meta property="og:url" content="https://rezasharifi82.github.io/blog/posts/2026-11-27-gateways-are-a-set.html">
-  <meta property="og:image" content="https://rezasharifi82.github.io/assets/og-image.png">
+  <meta property="og:url" content="https://mrsharifi.me/blog/posts/2026-11-27-gateways-are-a-set.html">
+  <meta property="og:image" content="https://mrsharifi.me/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@maresha82">
   <meta name="twitter:creator" content="@maresha82">
+  <meta name="twitter:title" content="Gateways Are a Set, Not a Vector — Mohammadreza Sharifi">
+  <meta name="twitter:description" content="Why the gateway-selection policy should ignore gateway order — and what changed when it did.">
+  <meta name="twitter:image" content="https://mrsharifi.me/assets/og-image.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">
+  [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Gateways Are a Set, Not a Vector",
+      "description": "Why the gateway-selection policy should ignore gateway order \u2014 and what changed when it did.",
+      "image": "https://mrsharifi.me/assets/blog/gateways-are-a-set/fig-1.png",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
+      "author": {
+        "@type": "Person",
+        "name": "Mohammadreza Sharifi",
+        "url": "https://mrsharifi.me/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Mohammadreza Sharifi",
+        "url": "https://mrsharifi.me/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mrsharifi.me/blog/posts/2026-11-27-gateways-are-a-set.html"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mrsharifi.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://mrsharifi.me/blog/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Gateways Are a Set, Not a Vector",
+          "item": "https://mrsharifi.me/blog/posts/2026-11-27-gateways-are-a-set.html"
+        }
+      ]
+    }
+  ]
+  </script>
 </head>
 <body>
   <nav class="site-nav" aria-label="Main">
@@ -49,7 +106,14 @@ status:     published
     </div>
   </nav>
 
-  <main class="reading">
+  <main id="main-content" class="reading">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href="../index.html">Blog</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span aria-current="page">Gateways Are a Set, Not a Vector</span>
+    </nav>
     <article class="post">
       <header class="post-header">
         <h1>Gateways Are a Set, Not a Vector</h1>
@@ -130,10 +194,12 @@ status:     published
       decisions match — would have caught it in week one, not month three. It's
       now a permanent unit test in the training pipeline, and it costs nothing.</p>
 
-      <aside class="footnote">Paper: "Gateways Are a Set, Not a Vector:
+      <aside class="footnote">Paper: <a href="../../papers/netbird-rl.html">"Gateways Are a Set, Not a Vector:
       Permutation-Equivariant Reinforcement Learning for SLA-Differentiated
-      Overlay Traffic Engineering," with K. Norouzi, at IEEE ICCKE 2026.
-      The entity-resolution prequel, <a href="https://doi.org/10.1109/ICCKE68588.2025.11273830" rel="noopener">Transformer-Gather,
+      Overlay Traffic Engineering"</a> (with Koroush Norouzi and Hossein Nikdel, IEEE ICCKE 2026) —
+      <a href="../../assets/papers/netbird-rl/short_conf_paper.pdf" target="_blank" rel="noopener noreferrer">Paper PDF<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="../../assets/papers/netbird-rl/presentation.pdf" target="_blank" rel="noopener noreferrer">Slides PDF<span class="ext-arrow" aria-hidden="true">↗</span></a>.
+      The entity-resolution prequel, <a href="https://doi.org/10.1109/ICCKE68588.2025.11273830" rel="noopener noreferrer">Transformer-Gather,
       Fuzzy-Reconsider (ICCKE 2025)<span class="ext-arrow" aria-hidden="true">↗</span></a>, covers the other half of the same
       production system.</aside>
 
@@ -150,11 +216,11 @@ status:     published
     <p>© <span id="copyright-year">2026</span> Mohammadreza Sharifi</p>
     <p class="colophon">Built by hand — no template. Set in Newsreader and IBM Plex Mono.</p>
     <p class="footer-links">
-      <a href="https://x.com/maresha82" rel="noopener">X<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://github.com/rezasharifi82" rel="noopener">GitHub<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://www.linkedin.com/in/maresha82" rel="noopener">LinkedIn<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener">Scholar<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://orcid.org/0009-0003-8059-4792" rel="noopener">ORCID<span class="ext-arrow" aria-hidden="true">↗</span></a>
+      <a href="https://x.com/maresha82" rel="noopener noreferrer">X<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://github.com/rezasharifi82" rel="noopener noreferrer">GitHub<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://www.linkedin.com/in/maresha82" rel="noopener noreferrer">LinkedIn<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener noreferrer">Scholar<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
+      <a href="https://orcid.org/0009-0003-8059-4792" rel="noopener noreferrer">ORCID<span class="ext-arrow" aria-hidden="true">↗</span></a>
     </p>
   </footer>
   <script src="../../js/main.js" defer></script>
