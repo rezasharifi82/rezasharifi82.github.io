@@ -1763,39 +1763,29 @@ dialog.lightbox::backdrop {
 }
 
 .page-loader .loader-base {
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 13;
-  stroke-linecap: square;
-  stroke-linejoin: bevel;
+  fill: #ffffff;
 }
 
 .page-loader .loader-fill {
-  fill: none;
-  stroke: #172b45;
-  stroke-width: 13;
-  stroke-linecap: square;
-  stroke-linejoin: bevel;
+  fill: #172b45;
 }
 
 [data-theme="dark"] .page-loader .loader-base {
-  stroke: rgba(255, 255, 255, 0.18);
+  fill: rgba(255, 255, 255, 0.18);
 }
 
 [data-theme="dark"] .page-loader .loader-fill {
-  stroke: #f1ebdd;
+  fill: #f1ebdd;
 }
 
-.loader-draw-m {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: loaderColorSweep 0.6s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+.loader-sweep-rect {
+  animation: loaderWidthSweep 1.05s cubic-bezier(0.35, 0.05, 0.25, 1) forwards;
 }
 
-.loader-draw-s {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: loaderColorSweep 0.45s cubic-bezier(0.32, 0.05, 0.25, 1) 0.45s forwards;
+@keyframes loaderWidthSweep {
+  to {
+    width: 200px;
+  }
 }
 
 @keyframes loaderColorSweep {
@@ -1841,31 +1831,15 @@ dialog.lightbox::backdrop {
 }
 
 .identity-stage .stage-base {
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 13;
-  stroke-linecap: square;
-  stroke-linejoin: bevel;
+  fill: #ffffff;
 }
 
 .identity-stage .stage-fill {
-  fill: none;
-  stroke: #172b45;
-  stroke-width: 13;
-  stroke-linecap: square;
-  stroke-linejoin: bevel;
+  fill: #172b45;
 }
 
-.identity-stage.is-playing .stage-draw-m {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: loaderColorSweep 0.75s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
-}
-
-.identity-stage.is-playing .stage-draw-s {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: loaderColorSweep 0.6s cubic-bezier(0.32, 0.05, 0.25, 1) 0.55s forwards;
+.identity-stage.is-playing .stage-sweep-rect {
+  animation: loaderWidthSweep 1.35s cubic-bezier(0.35, 0.05, 0.25, 1) forwards;
 }
 
 .identity-actions {
@@ -1890,11 +1864,9 @@ dialog.lightbox::backdrop {
   .page-loader {
     display: none !important;
   }
-  .loader-draw-m,
-  .loader-draw-s,
-  .identity-stage .stage-draw-m,
-  .identity-stage .stage-draw-s {
+  .loader-sweep-rect,
+  .identity-stage .stage-sweep-rect {
     animation: none !important;
-    stroke-dashoffset: 0 !important;
+    width: 200px !important;
   }
 }

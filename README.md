@@ -18,7 +18,7 @@
 
 ## Visual Identity & Loading Animation
 
-The site uses a precision-gridded **Architectural MS Monogram** in **Deep Navy (`#172B45`)** and **Antique Ivory (`#F1EBDD`)**, paired with the typographic wordmark **Mohammadreza Sharifi**.
+The site uses an **Editorial Serif &amp; Italic MS Monogram** (sculpted Cormorant Garamond serif *M* paired with a calligraphic italic *S*) in **Deep Navy (`#172B45`)** and **Antique Ivory (`#F1EBDD`)**, paired with the typographic wordmark **Mohammadreza Sharifi**.
 
 | Primary Mark (Navy on Ivory) | Transparent Vector Mark | White-to-Navy Loading Animation | Social Preview (`1200×630`) |
 | :---: | :---: | :---: | :---: |
