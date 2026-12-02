@@ -1763,25 +1763,39 @@ dialog.lightbox::backdrop {
 }
 
 .page-loader .loader-base {
-  fill: #ffffff;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 13;
+  stroke-linecap: square;
+  stroke-linejoin: bevel;
 }
 
 .page-loader .loader-fill {
-  fill: #172b45;
+  fill: none;
+  stroke: #172b45;
+  stroke-width: 13;
+  stroke-linecap: square;
+  stroke-linejoin: bevel;
 }
 
 [data-theme="dark"] .page-loader .loader-base {
-  fill: rgba(255, 255, 255, 0.16);
+  stroke: rgba(255, 255, 255, 0.18);
 }
 
 [data-theme="dark"] .page-loader .loader-fill {
-  fill: #f1ebdd;
+  stroke: #f1ebdd;
 }
 
-.loader-stroke-mask {
+.loader-draw-m {
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  animation: loaderColorSweep 1.05s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+  animation: loaderColorSweep 0.6s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+}
+
+.loader-draw-s {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: loaderColorSweep 0.45s cubic-bezier(0.32, 0.05, 0.25, 1) 0.45s forwards;
 }
 
 @keyframes loaderColorSweep {
@@ -1827,17 +1841,31 @@ dialog.lightbox::backdrop {
 }
 
 .identity-stage .stage-base {
-  fill: #ffffff;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 13;
+  stroke-linecap: square;
+  stroke-linejoin: bevel;
 }
 
 .identity-stage .stage-fill {
-  fill: #172b45;
+  fill: none;
+  stroke: #172b45;
+  stroke-width: 13;
+  stroke-linecap: square;
+  stroke-linejoin: bevel;
 }
 
-.identity-stage.is-playing .stage-stroke-mask {
+.identity-stage.is-playing .stage-draw-m {
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  animation: loaderColorSweep 1.4s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+  animation: loaderColorSweep 0.75s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+}
+
+.identity-stage.is-playing .stage-draw-s {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: loaderColorSweep 0.6s cubic-bezier(0.32, 0.05, 0.25, 1) 0.55s forwards;
 }
 
 .identity-actions {
@@ -1862,8 +1890,10 @@ dialog.lightbox::backdrop {
   .page-loader {
     display: none !important;
   }
-  .loader-stroke-mask,
-  .identity-stage .stage-stroke-mask {
+  .loader-draw-m,
+  .loader-draw-s,
+  .identity-stage .stage-draw-m,
+  .identity-stage .stage-draw-s {
     animation: none !important;
     stroke-dashoffset: 0 !important;
   }
