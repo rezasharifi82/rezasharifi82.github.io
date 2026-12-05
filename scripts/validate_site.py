@@ -90,7 +90,7 @@ def main() -> int:
                 err(f"sitemap.xml lists a noindex URL: {loc}")
         # every indexable page must be listed
         for f in HTML_FILES:
-            if f == "404.html":
+            if f == "404.html" or 'http-equiv="refresh"' in html_text[f]:
                 continue
             u = ORIGIN + url_of(f)
             if u not in sm_locs:
@@ -160,9 +160,15 @@ def main() -> int:
                 err(f"Duplicate <title> '{t_val}' in {f} and {titles[t_val]}")
             titles[t_val] = f
 
+        stub = 'http-equiv="refresh"' in c
         if is404:
             if 'content="noindex"' not in c:
                 err("404.html should have meta robots noindex")
+        elif stub:
+            if 'content="noindex"' not in c:
+                err(f"Redirect stub {f} should be noindex")
+            if 'http-equiv="refresh"' not in c:
+                err(f"Redirect stub {f} should carry a meta refresh")
         else:
             if "max-image-preview:large" not in c:
                 err(f"{f} should set robots max-image-preview:large")

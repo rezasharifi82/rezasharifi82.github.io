@@ -1,237 +1,74 @@
 <!DOCTYPE html>
-<!--
-title:      Governing LLM Agents: COC-IA
-date:       2026-12-11
-tags:       llm-agents, governance, mcp
-teaser:     An agent that debugs real servers needs fewer permissions, not more context — a protocol and a risk-aware policy for both.
-status:     published
--->
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Governing LLM Agents: COC-IA — Mohammadreza Sharifi</title>
-  <meta name="description" content="A context operational control protocol and a risk-aware action policy for LLM agents that diagnose customers' shared-hosting servers.">
-  <meta name="author" content="Mohammadreza Sharifi">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-  <link rel="canonical" href="https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html">
-  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-  <link rel="manifest" href="../../site.webmanifest">
-  <meta property="og:site_name" content="Mohammadreza Sharifi">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:type" content="article">
-  <meta property="article:published_time" content="2026-12-11">
-  <meta property="og:title" content="Governing LLM Agents: COC-IA — Mohammadreza Sharifi">
-  <meta property="og:description" content="A context operational control protocol and a risk-aware action policy for LLM agents that diagnose customers' shared-hosting servers.">
-  <meta property="og:url" content="https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html">
-  <meta property="og:image" content="https://mrsharifi.me/assets/og-image.png">
-  <meta property="og:image:alt" content="Mohammadreza Sharifi">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@maresha82">
-  <meta name="twitter:creator" content="@maresha82">
-  <meta name="twitter:title" content="Governing LLM Agents: COC-IA — Mohammadreza Sharifi">
-  <meta name="twitter:description" content="A context operational control protocol and a risk-aware action policy for LLM agents that diagnose customers' shared-hosting servers.">
-  <meta name="twitter:image" content="https://mrsharifi.me/assets/og-image.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/style.css">
-  <script type="application/ld+json">
-  [
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "Governing LLM Agents: COC-IA",
-      "description": "A context operational control protocol and a risk-aware action policy for LLM agents that diagnose customers' shared-hosting servers.",
-      "image": "https://mrsharifi.me/assets/blog/governing-llm-agents/fig-1.jpg",
-      "datePublished": "2026-12-11",
-      "dateModified": "2026-12-11",
-      "author": {
-        "@type": "Person",
-        "name": "Mohammadreza Sharifi",
-        "url": "https://mrsharifi.me/"
-      },
-      "publisher": {
-        "@type": "Person",
-        "name": "Mohammadreza Sharifi",
-        "url": "https://mrsharifi.me/"
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html"
-      }
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://mrsharifi.me/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Blog",
-          "item": "https://mrsharifi.me/blog/index.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Governing LLM Agents: COC-IA",
-          "item": "https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html"
-        }
-      ]
-    }
-  ]
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governing LLM Agents: COC-IA — Mohammadreza Sharifi</title>
+<meta name="description" content="An agent that debugs real servers needs fewer permissions, not more context — a protocol and a risk-aware policy for both.">
+<meta name="author" content="Mohammadreza Sharifi">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#172B45">
+<link rel="canonical" href="https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plexmono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/print.css" media="print">
+<link rel="alternate" type="application/rss+xml" title="Mohammadreza Sharifi — RSS" href="https://mrsharifi.me/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mohammadreza Sharifi">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Governing LLM Agents: COC-IA — Mohammadreza Sharifi">
+<meta property="og:description" content="An agent that debugs real servers needs fewer permissions, not more context — a protocol and a risk-aware policy for both.">
+<meta property="og:url" content="https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html">
+<meta property="og:image" content="https://mrsharifi.me/assets/og/governing-llm-agents.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Governing LLM Agents: COC-IA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@maresha82">
+<meta name="twitter:creator" content="@maresha82">
+<meta name="twitter:title" content="Governing LLM Agents: COC-IA — Mohammadreza Sharifi">
+<meta name="twitter:description" content="An agent that debugs real servers needs fewer permissions, not more context — a protocol and a risk-aware policy for both.">
+<meta name="twitter:image" content="https://mrsharifi.me/assets/og/governing-llm-agents.jpg">
 
-  <meta name="theme-color" content="#172B45">
-  <link rel="alternate" type="application/rss+xml" title="Mohammadreza Sharifi — RSS" href="https://mrsharifi.me/rss.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mrsharifi.me/#person","name":"Mohammadreza Sharifi","alternateName":"Reza Sharifi","url":"https://mrsharifi.me/","jobTitle":"M.Sc. Student in Computer Science","description":"ML systems researcher: spectral data selection, entity resolution, permutation-equivariant RL, LLM-agent governance.","email":"mailto:sharifi.mohammadreza2002@gmail.com","affiliation":{"@type":"CollegeOrUniversity","name":"University of Padova"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Ferdowsi University of Mashhad"},{"@type":"Organization","name":"GreenWeb / IranServer"}],"knowsLanguage":["en","fa"],"sameAs":["https://scholar.google.com/citations?user=R2dc3msAAAAJ","https://orcid.org/0009-0003-8059-4792","https://github.com/rezasharifi82","https://www.linkedin.com/in/maresha82","https://x.com/maresha82","https://t.me/maresha82"]},{"@type":"WebSite","@id":"https://mrsharifi.me/#website","url":"https://mrsharifi.me/","name":"Mohammadreza Sharifi","publisher":{"@id":"https://mrsharifi.me/#person"},"inLanguage":"en"},{"@type":"BlogPosting","@id":"https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html#post","headline":"Governing LLM Agents: COC-IA","description":"An agent that debugs real servers needs fewer permissions, not more context — a protocol and a risk-aware policy for both.","image":"https://mrsharifi.me/assets/og/governing-llm-agents.jpg","datePublished":"2026-12-11","dateModified":"2026-12-11","author":{"@type":"Person","name":"Mohammadreza Sharifi","url":"https://mrsharifi.me/"},"publisher":{"@id":"https://mrsharifi.me/#person"},"isPartOf":{"@type":"Blog","@id":"https://mrsharifi.me/blog/index.html#blog"},"keywords":["llm-agents","governance","mcp"],"mainEntityOfPage":{"@type":"WebPage","@id":"https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrsharifi.me/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://mrsharifi.me/blog/index.html"},{"@type":"ListItem","position":3,"name":"Governing LLM Agents: COC-IA","item":"https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html"}]}]}</script>
 </head>
 <body>
-  <nav class="site-nav" aria-label="Main">
-    <div class="nav-inner">
-      <a class="wordmark" href="../../index.html">Mohammadreza Sharifi</a>
-      <a href="../../news.html">News</a>
-      <a href="../../publications.html">Publications</a>
-      <a href="../../blog/index.html" aria-current="page">Blog</a>
-      <a href="../../gallery.html">Gallery</a>
-      <a href="../../jokes.html">Jokes</a>
-      <a href="../../hobbies.html">Hobbies</a>
-      <a href="../../social.html">Social</a>
-      <a href="../../about.html">About</a>
-      <a href="../../cv.html">CV</a>
-    </div>
-  </nav>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><img class="brand-mark" src="/assets/logo-symbol.svg" alt="" width="24" height="24" aria-hidden="true"><span>Mohammadreza Sharifi</span></a><nav class="nav-links" aria-label="Primary"><a href="/publications.html">Publications</a><a href="/blog/index.html" aria-current="page">Writing</a><a href="/about.html">About</a><a href="/cv.html">CV</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg><span>Theme</span></button></nav></div></header>
 
-  <main id="main-content" class="reading">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="../../index.html">Home</a>
-      <span class="sep" aria-hidden="true">/</span>
-      <a href="../index.html">Blog</a>
-      <span class="sep" aria-hidden="true">/</span>
-      <span aria-current="page">Governing LLM Agents: COC-IA</span>
-    </nav>
-    <article class="post">
-      <header class="post-header">
-        <h1>Governing LLM Agents: COC-IA</h1>
-        <p class="dateline">Dec 2026 · 7 min read · <span class="tags">#llm-agents</span> <span class="tags">#governance</span> <span class="tags">#mcp</span></p>
-      </header>
+<main id="main" class="reading">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><a href="/blog/index.html">Writing</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Governing LLM Agents: COC-IA</span></nav>
+  <article class="prose">
+    <header class="article-header">
+      <h1>Governing LLM Agents: COC-IA</h1>
+      <p class="dateline"><time datetime="2026-12-11">11 December 2026</time> · 7 min · #llm-agents #governance #mcp</p>
+    </header>
+    
+<p class="lede">The agents we built at GreenWeb diagnose customers' problems on shared hosting servers — servers that hold other people's sites on the same machine. That single fact shaped the entire research agenda of the COC-IA paper: when your agent's playground is somebody else's production box, capability is not the scarce resource. Control is.</p>
+<p>The intuition to unlearn is that an agent fails when it lacks access or lacks context. In practice, our failure modes ran the other way. An agent with broad tool access and a long context window could, in one unlucky chain of steps, read a neighbor tenant's data, restart the wrong service, or “fix” a customer's issue by changing someone else's configuration. None of these require malice or even a strange prompt — just an ordinary reasoning mistake, executed with privileges nobody had reviewed.</p>
+<h2>Context operational control</h2>
+<p>COC-IA — Context Operational Control — flips the default. Instead of granting the agent the world and hoping the prompt keeps it polite, the protocol defines, per action, <em>which context the agent is allowed to touch</em>: which files, which services, which tenants, which of its own memory. The governance layer sits between the agent and its MCP tools, so every tool call carries an explicitly scoped context envelope. Scope violations are not prompt-injection surprises; they are protocol errors, the same category as a bad API call.</p>
+<p>Scoping per action, rather than per session, turned out to be the crucial granularity. A session-level grant is a one-time decision made before anyone knows what the problem is. An action-level grant can follow the diagnosis: while the agent is only <em>reading</em> logs, its write surface is zero; the moment it proposes a change, the envelope tightens to exactly the service it can justify.</p>
+<figure class="figure"><img src="/assets/blog/governing-llm-agents/fig-1.jpg" alt="Diagram of COC-IA Context Operational Control between an LLM agent and MCP server tools." width="1376" height="768" loading="lazy"><figcaption>Figure 1 — Context Operational Control (COC-IA) sits between the LLM agent and MCP tools, scoping each action's context envelope and routing high-risk writes through a risk-aware RL checkpoint.</figcaption></figure>
+<h2>The risk-aware action policy</h2>
+<p>Control layers can strangle an agent until it is useless — that's the obvious failure of any governance design, and probably the reason most production agents still run loose. Our second component is a reinforcement-learned, risk-aware action policy that decides <em>how aggressively</em> the agent should proceed: full autonomy for low-risk, reversible steps; human-in-the-loop checkpoints for actions whose failure modes are expensive. The policy learns the trade-off from run data instead of from a hand-written sensitivity table, because our first hand-written table was wrong in both directions — too permissive on storage operations and too timid on DNS ones.</p>
+<!-- TODO(reza): optional — add one concrete multimodal-capture example if you want it public. -->
+<p>On top of the protocol we extended the agent with multimodal capture — the agent's own screenshots and terminal states become part of the auditable record — which made the governance layer's job tractable: you cannot bound what an agent did if you cannot reconstruct what it saw.</p>
+<h2>Did it work?</h2>
+<p>The operational outcome, per the paper and the deployment: technicians' debugging time went down, and the dangerous-tail incidents — the ones that page someone at night — became structurally impossible rather than merely rare. That distinction is the one I'd defend in any argument about agent safety: “we monitored it closely” and “the action was unreachable” are different universes of assurance. COC-IA was presented at the First National Conference of the Iranian Artificial Intelligence Association in October 2026; the proceedings DOI will be linked from <a href="/publications.html">the publications page</a> once indexed.</p>
+<h2>Why I think governance is a research problem, not a compliance one</h2>
+<p>Most writing about agent safety treats control as paperwork: define a policy, audit against it, hope. Working inside an SRE department teaches the opposite — governance is a live <em>systems</em> problem with latency budgets, failure modes, and a learning component, and it rewards the same rigor we apply to models. The action policy is literally RL. The protocol has invariants worth verifying. None of this is paperwork.</p>
+<aside class="footnote">COC-IA: “Governing LLM Agents Through Context Operational Control,” First National Conference of the Iranian Artificial Intelligence Association, October 2026. Developed during two and a half years as AI Automation Engineer (MLOps) in GreenWeb's SRE department. BibTeX is on <a href="/publications.html">the publications page</a>.</aside>
 
-      <p class="lede">The agents we built at GreenWeb diagnose customers' problems
-      on shared hosting servers — servers that hold other people's sites on the
-      same machine. That single fact shaped the entire research agenda of the
-      COC-IA paper: when your agent's playground is somebody else's production
-      box, capability is not the scarce resource. Control is.</p>
+    <footer class="article-footer"><a href="/blog/index.html">← All writing</a><span class="post-nav"><a href="/blog/posts/2026-12-04-learning-what-you-need.html">Learning What You Need: SALN to GSTDS →</a></span></footer>
+  </article>
+</main>
 
-      <p>The intuition to unlearn is that an agent fails when it lacks access or
-      lacks context. In practice, our failure modes ran the other way. An agent
-      with broad tool access and a long context window could, in one unlucky
-      chain of steps, read a neighbor tenant's data, restart the wrong service,
-      or "fix" a customer's issue by changing someone else's configuration. None
-      of these require malice or even a strange prompt — just an ordinary
-      reasoning mistake, executed with privileges nobody had reviewed.</p>
-
-      <h2>Context operational control</h2>
-
-      <p>COC-IA — Context Operational Control — flips the default. Instead of
-      granting the agent the world and hoping the prompt keeps it polite, the
-      protocol defines, per action, <em>which context the agent is allowed to
-      touch</em>: which files, which services, which tenants, which of its own
-      memory. The governance layer sits between the agent and its MCP tools, so
-      every tool call carries an explicitly scoped context envelope. Scope
-      violations are not prompt-injection surprises; they are protocol errors,
-      the same category as a bad API call.</p>
-
-      <p>Scoping per action, rather than per session, turned out to be the
-      crucial granularity. A session-level grant is a one-time decision made
-      before anyone knows what the problem is. An action-level grant can follow
-      the diagnosis: while the agent is only <em>reading</em> logs, its write
-      surface is zero; the moment it proposes a change, the envelope tightens to
-      exactly the service it can justify.</p>
-
-      <figure>
-        <img src="../../assets/blog/governing-llm-agents/fig-1.jpg" alt="Diagram of COC-IA Context Operational Control between an LLM agent and MCP server tools." width="1376" height="768" loading="lazy">
-        <figcaption>Figure 1 — Context Operational Control (COC-IA) sits between
-        the LLM agent and MCP tools, scoping each action's context envelope and
-        routing high-risk writes through a risk-aware RL checkpoint.</figcaption>
-      </figure>
-
-      <h2>The risk-aware action policy</h2>
-
-      <p>Control layers can strangle an agent until it is useless — that's the
-      obvious failure of any governance design, and probably the reason most
-      production agents still run loose. Our second component is a
-      reinforcement-learned, risk-aware action policy that decides <em>how
-      aggressively</em> the agent should proceed: full autonomy for low-risk,
-      reversible steps; human-in-the-loop checkpoints for actions whose failure
-      modes are expensive. The policy learns the trade-off from run data instead
-      of from a hand-written sensitivity table, because our first hand-written
-      table was wrong in both directions — too permissive on storage operations
-      and too timid on DNS ones.</p>
-
-      <!-- CONFIRM BEFORE PUBLISHING: the multimodal capture sentence below is
-      from the CV bullet ("extended with multimodal agent capture"). Add one
-      concrete example (e.g. screenshots of a customer's control panel) if you
-      want it public; otherwise delete the sentence. -->
-      <p>On top of the protocol we extended the agent with multimodal capture —
-      the agent's own screenshots and terminal states become part of the
-      auditable record — which made the governance layer's job tractable: you
-      cannot bound what an agent did if you cannot reconstruct what it saw.</p>
-
-      <h2>Did it work?</h2>
-
-      <p>The operational outcome, per the paper and the deployment: technicians'
-      debugging time went down, and the dangerous-tail incidents — the ones that
-      page someone at night — became structurally impossible rather than
-      merely rare. That distinction is the one I'd defend in any argument about
-      agent safety: "we monitored it closely" and "the action was unreachable"
-      are different universes of assurance. COC-IA was presented at the First
-      National Conference of the Iranian Artificial Intelligence Association in
-      October 2026; the proceedings DOI will be linked from
-      <a href="../../publications.html">the publications page</a> once indexed.</p>
-
-      <h2>Why I think governance is a research problem, not a compliance one</h2>
-
-      <p>Most writing about agent safety treats control as paperwork: define a
-      policy, audit against it, hope. Working inside an SRE department teaches
-      the opposite — governance is a live <em>systems</em> problem with latency
-      budgets, failure modes, and a learning component, and it rewards the same
-      rigor we apply to models. The action policy is literally RL. The protocol
-      has invariants worth verifying. None of this is paperwork.</p>
-
-      <aside class="footnote">COC-IA: "Governing LLM Agents Through Context
-      Operational Control," First National Conference of the Iranian Artificial
-      Intelligence Association, October 2026. Developed during two and a half
-      years as AI Automation Engineer (MLOps) in GreenWeb's SRE department.
-      BibTeX is on <a href="../../publications.html">the publications page</a>.</aside>
-
-      <footer class="post-footer">
-        <a class="back" href="../index.html">&larr; All posts</a>
-        <span class="post-nav">
-          <a class="prev" href="2026-12-04-learning-what-you-need.html">&larr; Learning What You Need</a>
-        </span>
-      </footer>
-    </article>
-  </main>
-
-  <footer class="site-footer">
-    <p>© <span id="copyright-year">2026</span> Mohammadreza Sharifi</p>
-    <p class="colophon">Built by hand — no template. Set in Newsreader and IBM Plex Mono.</p>
-    <p class="footer-links">
-      <a href="https://x.com/maresha82" rel="noopener noreferrer">X<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://github.com/rezasharifi82" rel="noopener noreferrer">GitHub<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://www.linkedin.com/in/maresha82" rel="noopener noreferrer">LinkedIn<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener noreferrer">Scholar<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://orcid.org/0009-0003-8059-4792" rel="noopener noreferrer">ORCID<span class="ext-arrow" aria-hidden="true">↗</span></a>
-    </p>
-  </footer>
-  <script src="../../js/main.js" defer></script>
+<footer class="site-footer"><div class="wrap"><p>© 2026 Mohammadreza Sharifi · <a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></p><p class="colophon">Set in Newsreader and IBM Plex Mono on navy and ivory. Hand-built, no template.</p><nav class="footer-links" aria-label="Profiles"><a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener noreferrer">Scholar</a><a href="https://orcid.org/0009-0003-8059-4792" rel="noopener noreferrer">ORCID</a><a href="https://github.com/rezasharifi82" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/maresha82" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/maresha82" rel="noopener noreferrer">X</a><a href="https://t.me/maresha82" rel="noopener noreferrer">Telegram</a><a href="https://www.researchgate.net/profile/Mohammadreza-Sharifi-7" rel="noopener noreferrer">ResearchGate</a></nav></div></footer><script src="/js/main.js" defer></script>
 </body>
 </html>
