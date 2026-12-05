@@ -12,6 +12,7 @@
 
 ## Featured Research & Notes
 - [Gateways Are a Set, Not a Vector — Paper & Slides (IEEE ICCKE 2026)](https://mrsharifi.me/papers/netbird-rl.html)
+- [Civilica Profile](https://civilica.com/p/696938/)
 - [Gateways Are a Set, Not a Vector — Blog Post](https://mrsharifi.me/blog/posts/2026-11-27-gateways-are-a-set.html)
 - [Learning What You Need: SALN to GSTDS](https://mrsharifi.me/blog/posts/2026-12-04-learning-what-you-need.html)
 - [Governing LLM Agents: COC-IA](https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html)
