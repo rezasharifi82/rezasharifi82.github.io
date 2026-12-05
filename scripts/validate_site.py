@@ -74,6 +74,9 @@ def main() -> int:
         locs = [el.text.strip() for el in sm_root.findall("sm:url/sm:loc", ns) if el.text]
         if len(locs) != len(set(locs)):
             err("Duplicate URLs in sitemap.xml")
+        lastmods = sm_root.findall("sm:url/sm:lastmod", ns)
+        if len(lastmods) != len(locs):
+            err("Every sitemap URL should carry a <lastmod>")
         sm_locs = set(locs)
         for loc in locs:
             if not loc.startswith(f"{ORIGIN}/"):
@@ -104,6 +107,9 @@ def main() -> int:
             err("rss.xml contains obsolete domain reference")
         if "<category>" not in rss_txt:
             err("rss.xml items should carry <category> tags")
+        for u in re.findall(r"<(?:link|guid)>([^<]+)</(?:link|guid)>", rss_txt):
+            if not u.startswith("https://"):
+                err(f"rss.xml has a non-HTTPS link: {u}")
 
     # 5. site.webmanifest
     if os.path.exists("site.webmanifest"):
@@ -118,11 +124,32 @@ def main() -> int:
             err(f"Missing {f}")
         elif ORIGIN not in read(f):
             err(f"{f} should contain absolute {ORIGIN} links")
+        if "http://mrsharifi.me" in read(f):
+            err(f"{f} contains an insecure http:// site URL")
     for f in ["md/index.md", "md/about.md", "md/publications.md", "md/cv.md", "md/writing.md"]:
         if not os.path.exists(f):
             err(f"Missing markdown mirror {f}")
         elif not read(f).lstrip().startswith("#"):
             err(f"Markdown mirror {f} should start with a heading")
+        if "http://mrsharifi.me" in read(f):
+            err(f"Markdown mirror {f} contains an insecure http:// site URL")
+
+    for f in ["publications.bib", "publications.json"]:
+        if not os.path.exists(f):
+            err(f"Missing machine-readable export {f}")
+    if os.path.exists("publications.json"):
+        try:
+            pubs = json.loads(read("publications.json"))
+            if not isinstance(pubs, list) or not pubs:
+                err("publications.json should be a non-empty list")
+            for idx, pub in enumerate(pubs):
+                if not str(pub.get("html", "")).startswith("https://"):
+                    err(f"publications.json entry {idx} has a non-HTTPS html URL")
+                for key in ("title", "status", "topics", "bibtex"):
+                    if not pub.get(key):
+                        err(f"publications.json entry {idx} missing {key}")
+        except Exception as exc:
+            err(f"Invalid JSON in publications.json: {exc}")
 
     # 7. Per-page checks
     titles, canonicals = {}, {}
@@ -192,6 +219,30 @@ def main() -> int:
                 if c_val in canonicals:
                     err(f"Duplicate canonical {c_val} in {f} and {canonicals[c_val]}")
                 canonicals[c_val] = f
+                if not c_val.startswith("https://"):
+                    err(f"Canonical is not HTTPS in {f}: {c_val}")
+                if 'name="keywords"' not in c:
+                    err(f"{f} missing meta keywords")
+                if 'name="author"' not in c:
+                    err(f"{f} missing meta author")
+                if 'property="og:type"' not in c:
+                    err(f"{f} missing og:type")
+                if 'name="twitter:card"' not in c:
+                    err(f"{f} missing twitter:card")
+                if 'rel="me"' not in c:
+                    err(f"{f} missing rel=me identity links")
+                o_m = re.search(r'property="og:url"\s+content="([^"]*)"', c)
+                if not o_m:
+                    err(f"{f} missing og:url")
+                elif o_m.group(1) != c_val:
+                    err(f"og:url mismatch in {f}: {o_m.group(1)} != {c_val}")
+                for label, pat in (("og:image", r'property="og:image"\s+content="([^"]*)"'),
+                                   ("twitter:image", r'name="twitter:image"\s+content="([^"]*)"')):
+                    m = re.search(pat, c)
+                    if not m:
+                        err(f"{f} missing {label}")
+                    elif not m.group(1).startswith("https://"):
+                        err(f"{f} {label} is not HTTPS: {m.group(1)}")
 
         # Google Scholar citation tags on paper pages
         if (f.startswith("publications/") and f != "publications/") or f == "papers/netbird-rl.html":
@@ -239,7 +290,7 @@ def main() -> int:
         return 1
 
     print(
-        f"VALIDATION PASSED: {len(HTML_FILES)} HTML files; canonical/OG/Twitter, valid JSON-LD, "
+        f"VALIDATION PASSED: {len(HTML_FILES)} HTML files; HTTPS canonicals/OG, valid JSON-LD, "
         "Google Scholar citation tags, RSS autodiscovery, robots + AI crawlers, llms.txt/llms-full.txt, "
         "markdown mirrors, and an accurate sitemap verified."
     )
