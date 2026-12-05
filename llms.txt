@@ -8,7 +8,9 @@
 - [Publications](https://mrsharifi.me/publications.html)
 - [News](https://mrsharifi.me/news.html)
 - [Blog](https://mrsharifi.me/blog/index.html)
+- [CV (HTML)](https://mrsharifi.me/cv.html)
 - [CV (PDF)](https://mrsharifi.me/assets/cv.pdf)
+- [CV (LaTeX source)](https://mrsharifi.me/assets/cv.tex)
 
 ## Featured Research & Notes
 - [Gateways Are a Set, Not a Vector — Paper & Slides (IEEE ICCKE 2026)](https://mrsharifi.me/papers/netbird-rl.html)
