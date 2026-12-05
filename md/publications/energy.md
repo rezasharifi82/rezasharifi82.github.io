@@ -3,6 +3,8 @@
 Authors: Anita Ganji Moghadam, Mohammadreza Sharifi
 Venue: 3rd International Conference on Management, Computer Science, and Artificial Intelligence (Civilica)
 Date: 2026-10
+Status: Published — Civilica, Oct 2026; co-author
+Topics: energy, smart-home, rl
 DOI: pending
 
 Canonical HTML: https://mrsharifi.me/publications/energy.html

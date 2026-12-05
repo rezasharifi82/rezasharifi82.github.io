@@ -3,6 +3,8 @@
 Authors: Mohammadreza Sharifi
 Venue: International Conference on Machine Learning and Knowledge Discovery (MLKD 2024)
 Date: 2024-12
+Status: Presented — MLKD 2024
+Topics: data-selection, efficiency, spectral
 DOI: https://doi.org/10.48550/ARXIV.2412.17069
 arXiv: https://arxiv.org/abs/2412.17069
 Canonical HTML: https://mrsharifi.me/publications/saln.html

@@ -3,6 +3,8 @@
 Authors: Mohammadreza Sharifi, Danial Ahmadzadeh
 Venue: 2025 15th International Conference on Computer and Knowledge Engineering (IEEE ICCKE)
 Date: 2025-10
+Status: Published — IEEE ICCKE 2025
+Topics: entity-resolution, production, hybrid-nlp
 DOI: https://doi.org/10.1109/ICCKE68588.2025.11273830
 arXiv: https://arxiv.org/abs/2509.17470
 Canonical HTML: https://mrsharifi.me/publications/entity-resolution.html

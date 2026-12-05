@@ -7,6 +7,8 @@ Six papers — first author on five. Canonical HTML: https://mrsharifi.me/public
 Authors: Mohammadreza Sharifi, Ahad Harati
 Venue: Data Mining and Knowledge Discovery
 Date: 2026
+Status: Published — Q1 journal, DMKD 40(4), 2026
+Topics: data-selection, efficiency, spectral
 DOI: https://doi.org/10.1007/s10618-026-01215-w
 arXiv: https://arxiv.org/abs/2507.04269
 HTML: https://mrsharifi.me/publications/gstds.html
@@ -20,6 +22,8 @@ Abstract: GSTDS uses an off-the-shelf pre-trained reference model to score every
 Authors: Mohammadreza Sharifi
 Venue: First National Conference of the Iranian Artificial Intelligence Association
 Date: 2026-10
+Status: Presented — Iranian AI Association, Oct 2026; DOI pending
+Topics: llm-agents, governance, mcp
 DOI: pending
 
 HTML: https://mrsharifi.me/publications/coc-ia.html
@@ -33,6 +37,8 @@ Abstract: COC-IA defines a context operational control protocol for MCP-connecte
 Authors: Mohammadreza Sharifi, Koroush Norouzi, Hossein Nikdel
 Venue: International Conference on Computer and Knowledge Engineering (IEEE ICCKE 2026)
 Date: 2026-10
+Status: Presented — IEEE ICCKE 2026; DOI pending
+Topics: deep-rl, networking, equivariance
 DOI: pending
 
 HTML: https://mrsharifi.me/publications/gateways.html
@@ -46,6 +52,8 @@ Abstract: Multi-tenant overlay networks carry latency-critical VIP requests and 
 Authors: Mohammadreza Sharifi, Danial Ahmadzadeh
 Venue: 2025 15th International Conference on Computer and Knowledge Engineering (IEEE ICCKE)
 Date: 2025-10
+Status: Published — IEEE ICCKE 2025
+Topics: entity-resolution, production, hybrid-nlp
 DOI: https://doi.org/10.1109/ICCKE68588.2025.11273830
 arXiv: https://arxiv.org/abs/2509.17470
 HTML: https://mrsharifi.me/publications/entity-resolution.html
@@ -59,6 +67,8 @@ Abstract: A hybrid entity-resolution framework: a pre-trained language model enc
 Authors: Mohammadreza Sharifi
 Venue: International Conference on Machine Learning and Knowledge Discovery (MLKD 2024)
 Date: 2024-12
+Status: Presented — MLKD 2024
+Topics: data-selection, efficiency, spectral
 DOI: https://doi.org/10.48550/ARXIV.2412.17069
 arXiv: https://arxiv.org/abs/2412.17069
 HTML: https://mrsharifi.me/publications/saln.html
@@ -72,6 +82,8 @@ Abstract: SALN selects informative samples within each batch — rather than acr
 Authors: Anita Ganji Moghadam, Mohammadreza Sharifi
 Venue: 3rd International Conference on Management, Computer Science, and Artificial Intelligence (Civilica)
 Date: 2026-10
+Status: Published — Civilica, Oct 2026; co-author
+Topics: energy, smart-home, rl
 DOI: pending
 
 HTML: https://mrsharifi.me/publications/energy.html

@@ -3,6 +3,8 @@
 Authors: Mohammadreza Sharifi
 Venue: First National Conference of the Iranian Artificial Intelligence Association
 Date: 2026-10
+Status: Presented — Iranian AI Association, Oct 2026; DOI pending
+Topics: llm-agents, governance, mcp
 DOI: pending
 
 Canonical HTML: https://mrsharifi.me/publications/coc-ia.html

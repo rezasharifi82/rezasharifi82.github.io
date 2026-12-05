@@ -53,8 +53,10 @@ BreadcrumbList).
   ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Perplexity-User,
   Google-Extended, Applebot-Extended, CCBot, meta-externalagent, Amazonbot.
   Paper PDFs are crawlable.
-- **`llms.txt`** — curated LLM map of the site.
-- **`llms-full.txt`** — the whole site's essential text in one file.
+- **`llms.txt`** — curated LLM map of the site (each paper lists status, DOI/arXiv, topics and a BibTeX link).
+- **`llms-full.txt`** — the whole site's essential text in one file (papers include status, topics and full BibTeX).
+- **`publications.bib`** and **`publications.json`** — every paper's BibTeX, plus a structured JSON record (title, authors, venue, year, status, DOI, arXiv, topics, abstract, BibTeX, HTML/PDF/code URLs), linked from the publications page and `llms.txt`.
+- Per-page `<meta name="keywords">`, `citation_keywords`, OG `article:tag`/`article:published_time`, and JSON-LD `keywords` + `creativeWorkStatus` make paper status and topics explicit.
 - **`md/`** — markdown mirrors for index, about, publications, cv, writing,
   every post and every paper.
 - **IndexNow key** at `/a9f3c2e7b14d6f08c5a2e9d3b7f1c4a6.txt`.

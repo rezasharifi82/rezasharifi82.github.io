@@ -3,6 +3,8 @@
 Authors: Mohammadreza Sharifi, Koroush Norouzi, Hossein Nikdel
 Venue: International Conference on Computer and Knowledge Engineering (IEEE ICCKE 2026)
 Date: 2026-10
+Status: Presented — IEEE ICCKE 2026; DOI pending
+Topics: deep-rl, networking, equivariance
 DOI: pending
 
 Canonical HTML: https://mrsharifi.me/publications/gateways.html

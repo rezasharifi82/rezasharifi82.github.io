@@ -1,0 +1,157 @@
+[
+  {
+    "title": "Efficient Training of Deep Networks using Guided Spectral Data Selection: A Step Toward Learning What You Need",
+    "authors": [
+      "Mohammadreza Sharifi",
+      "Ahad Harati"
+    ],
+    "venue": "Data Mining and Knowledge Discovery",
+    "year": "2026",
+    "date": "2026",
+    "type": "journal",
+    "status": "Published — Q1 journal, DMKD 40(4), 2026",
+    "doi": "10.1007/s10618-026-01215-w",
+    "arxiv": "2507.04269",
+    "topics": [
+      "data-selection",
+      "efficiency",
+      "spectral"
+    ],
+    "summary": "Up to 4× less training compute with no accuracy loss, by scoring each batch with a Fiedler-vector spectral criterion.",
+    "abstract": "GSTDS uses an off-the-shelf pre-trained reference model to score every training batch with a Fiedler-vector-based spectral criterion, then drops the filtered portion of each batch under a preset ratio. Across CIFAR-10, Oxford-IIIT Pet and Oxford-Flowers it cuts training compute by up to 4× without accuracy loss, and outperforms standard training and JEST when compute is limited.",
+    "bibtex": "@article{sharifi2026gstds,\n  author  = {Sharifi, Mohammadreza and Harati, Ahad},\n  title   = {Efficient Training of Deep Networks using Guided Spectral Data Selection: A Step Toward Learning What You Need},\n  journal = {Data Mining and Knowledge Discovery},\n  volume  = {40},\n  number  = {4},\n  year    = {2026},\n  doi     = {10.1007/s10618-026-01215-w}\n}",
+    "html": "https://mrsharifi.me/publications/gstds.html",
+    "pdf": null,
+    "code": "https://github.com/rezasharifi82/GSTDS",
+    "url": null
+  },
+  {
+    "title": "COC-IA: Governing LLM Agents Through Context Operational Control",
+    "authors": [
+      "Mohammadreza Sharifi"
+    ],
+    "venue": "First National Conference of the Iranian Artificial Intelligence Association",
+    "year": "2026",
+    "date": "2026-10",
+    "type": "conference",
+    "status": "Presented — Iranian AI Association, Oct 2026; DOI pending",
+    "doi": null,
+    "arxiv": null,
+    "topics": [
+      "llm-agents",
+      "governance",
+      "mcp"
+    ],
+    "summary": "Bounds what context an LLM agent may touch per action, pairing a protocol with a risk-aware RL policy; reduced technicians' debugging time in production.",
+    "abstract": "COC-IA defines a context operational control protocol for MCP-connected LLM agents, paired with a reinforcement-learned, risk-aware action policy. Built for agents that diagnose customers on shared-hosting servers, it bounds what context an agent may touch per action and reduced technicians' debugging time in production.",
+    "bibtex": "@inproceedings{sharifi2026cocia,\n  author    = {Sharifi, Mohammadreza and others},\n  title     = {COC-IA: Governing LLM Agents Through Context Operational Control},\n  booktitle = {First National Conference of the Iranian Artificial Intelligence Association},\n  year      = {2026},\n  month     = {oct}\n}",
+    "html": "https://mrsharifi.me/publications/coc-ia.html",
+    "pdf": null,
+    "code": null,
+    "url": null
+  },
+  {
+    "title": "Gateways Are a Set, Not a Vector: Permutation-Equivariant Reinforcement Learning for SLA-Differentiated Overlay Traffic Engineering",
+    "authors": [
+      "Mohammadreza Sharifi",
+      "Koroush Norouzi",
+      "Hossein Nikdel"
+    ],
+    "venue": "International Conference on Computer and Knowledge Engineering (IEEE ICCKE 2026)",
+    "year": "2026",
+    "date": "2026-10",
+    "type": "conference",
+    "status": "Presented — IEEE ICCKE 2026; DOI pending",
+    "doi": null,
+    "arxiv": null,
+    "topics": [
+      "deep-rl",
+      "networking",
+      "equivariance"
+    ],
+    "summary": "A permutation-equivariant RL policy for SLA-aware gateway selection cut VIP SLA violations from 7.75% to 0.0069% across 16 gateways.",
+    "abstract": "Multi-tenant overlay networks carry latency-critical VIP requests and latency-tolerant bulk transfers over one pool of ingress gateways. Production schedulers such as WCMP split traffic by capacity alone and cannot see per-class latency budgets, heterogeneous gateway delay, or gateway failure. We formulate SLA-differentiated gateway traffic engineering as a permutation-invariant Markov decision process and solve it with PPO using a DeepSets encoder (PPO-Invariant). Across 16 gateways under non-preemptive priority queuing, PPO-Invariant drops VIP SLA violations from 7.75% (WCMP) to 0.0069%, while an equivalent non-invariant baseline shows no significant gain.",
+    "bibtex": "@inproceedings{sharifi2026gateways,\n  author    = {Sharifi, Mohammadreza and Norouzi, Koroush and Nikdel, Hossein},\n  title     = {Gateways Are a Set, Not a Vector: Permutation-Equivariant Reinforcement Learning for SLA-Differentiated Overlay Traffic Engineering},\n  booktitle = {International Conference on Computer and Knowledge Engineering (IEEE ICCKE)},\n  year      = {2026},\n  month     = {oct}\n}",
+    "html": "https://mrsharifi.me/publications/gateways.html",
+    "pdf": "https://mrsharifi.me/assets/papers/netbird-rl/short_conf_paper.pdf",
+    "code": null,
+    "url": null
+  },
+  {
+    "title": "Transformer-Gather, Fuzzy-Reconsider: A Scalable Hybrid Framework for Entity Resolution",
+    "authors": [
+      "Mohammadreza Sharifi",
+      "Danial Ahmadzadeh"
+    ],
+    "venue": "2025 15th International Conference on Computer and Knowledge Engineering (IEEE ICCKE)",
+    "year": "2025",
+    "date": "2025-10",
+    "type": "conference",
+    "status": "Published — IEEE ICCKE 2025",
+    "doi": "10.1109/ICCKE68588.2025.11273830",
+    "arxiv": "2509.17470",
+    "topics": [
+      "entity-resolution",
+      "production",
+      "hybrid-nlp"
+    ],
+    "summary": "A transformer gathers semantic candidates, fuzzy matching reconsiders them; deployed to reconcile a CRM and a live Kubernetes cluster at ≈0.97 recall on CPUs.",
+    "abstract": "A hybrid entity-resolution framework: a pre-trained language model encodes records into semantic embeddings and gathers candidates, then a fuzzy string-matching stage reconsiders the classification syntactically. Applied to linking a real user-management database with shared-hosting server records, it kept ~0.97 retrieval recall on standard CPUs.",
+    "bibtex": "@inproceedings{sharifi2025entity,\n  author    = {Sharifi, Mohammadreza and Ahmadzadeh, Danial},\n  title     = {Transformer-Gather, Fuzzy-Reconsider: A Scalable Hybrid Framework for Entity Resolution},\n  booktitle = {2025 15th International Conference on Computer and Knowledge Engineering (IEEE ICCKE)},\n  year      = {2025},\n  month     = {oct},\n  doi       = {10.1109/ICCKE68588.2025.11273830}\n}",
+    "html": "https://mrsharifi.me/publications/entity-resolution.html",
+    "pdf": null,
+    "code": null,
+    "url": null
+  },
+  {
+    "title": "Optimizing Data Curation through Spectral Analysis and Joint Batch Selection (SALN)",
+    "authors": [
+      "Mohammadreza Sharifi"
+    ],
+    "venue": "International Conference on Machine Learning and Knowledge Discovery (MLKD 2024)",
+    "year": "2024",
+    "date": "2024-12",
+    "type": "conference",
+    "status": "Presented — MLKD 2024",
+    "doi": "10.48550/ARXIV.2412.17069",
+    "arxiv": "2412.17069",
+    "topics": [
+      "data-selection",
+      "efficiency",
+      "spectral"
+    ],
+    "summary": "Selects informative samples within each batch and batches jointly: up to 8× shorter training and up to 5% higher accuracy than standard training.",
+    "abstract": "SALN selects informative samples within each batch — rather than across the whole dataset — and selects batches jointly so their spectral signatures complement each other. Compared with standard training: up to 8× shorter training time and up to 5% higher accuracy; also faster than JEST.",
+    "bibtex": "@inproceedings{sharifi2024saln,\n  author    = {Sharifi, Mohammadreza},\n  title     = {Optimizing Data Curation through Spectral Analysis and Joint Batch Selection (SALN)},\n  booktitle = {International Conference on Machine Learning and Knowledge Discovery (MLKD)},\n  year      = {2024},\n  month     = {dec},\n  doi       = {10.48550/ARXIV.2412.17069}\n}",
+    "html": "https://mrsharifi.me/publications/saln.html",
+    "pdf": null,
+    "code": null,
+    "url": null
+  },
+  {
+    "title": "An Integrated Machine Learning and Reinforcement Learning Framework for Predictive and Prescriptive Energy Management in IoT-Enabled Smart Homes",
+    "authors": [
+      "Anita Ganji Moghadam",
+      "Mohammadreza Sharifi"
+    ],
+    "venue": "3rd International Conference on Management, Computer Science, and Artificial Intelligence (Civilica)",
+    "year": "2026",
+    "date": "2026-10",
+    "type": "conference",
+    "status": "Published — Civilica, Oct 2026; co-author",
+    "doi": null,
+    "arxiv": null,
+    "topics": [
+      "energy",
+      "smart-home",
+      "rl"
+    ],
+    "summary": "Co-authored: an ML + RL framework for predictive and prescriptive energy management in IoT-enabled smart homes.",
+    "abstract": "An integrated machine-learning and reinforcement-learning framework for predictive and prescriptive energy management in IoT-enabled smart homes. Second author.",
+    "bibtex": "@inproceedings{icmcai2026energy,\n  author    = {Ganji Moghadam, Anita and Sharifi, Mohammadreza},\n  title     = {An Integrated Machine Learning and Reinforcement Learning Framework for Predictive and Prescriptive Energy Management in IoT-Enabled Smart Homes},\n  booktitle = {3rd International Conference on Management, Computer Science, and Artificial Intelligence},\n  year      = {2026},\n  url       = {https://civilica.com/doc/2769931}\n}",
+    "html": "https://mrsharifi.me/publications/energy.html",
+    "pdf": null,
+    "code": null,
+    "url": "https://civilica.com/doc/2769931"
+  }
+]

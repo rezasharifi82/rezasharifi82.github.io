@@ -760,3 +760,6 @@ details > summary:hover, details > summary:focus-visible { color: var(--ink); }
 .social-handle { font-family: var(--mono); font-size: 0.8rem; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .footer-icon { width: 16px; height: 16px; object-fit: contain; vertical-align: -3px; margin-right: 4px; border-radius: 2px; }
 .profile-icon { width: 16px; height: 16px; object-fit: contain; vertical-align: -2px; margin-right: 4px; border-radius: 2px; }
+
+/* Paper status line */
+.pub-status { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.02em; color: var(--mark); margin: 0.1rem 0 0.3rem; }

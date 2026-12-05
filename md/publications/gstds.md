@@ -3,6 +3,8 @@
 Authors: Mohammadreza Sharifi, Ahad Harati
 Venue: Data Mining and Knowledge Discovery
 Date: 2026
+Status: Published — Q1 journal, DMKD 40(4), 2026
+Topics: data-selection, efficiency, spectral
 DOI: https://doi.org/10.1007/s10618-026-01215-w
 arXiv: https://arxiv.org/abs/2507.04269
 Canonical HTML: https://mrsharifi.me/publications/gstds.html
