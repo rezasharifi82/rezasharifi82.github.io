@@ -27,10 +27,13 @@ dark mode) enriched with the real material:
   photos**, a joke, a **photo strip** (portrait, robot perception, Padova, the MS
   monogram), colophon, contact and social links.
 - **CV:** two-column HTML CV, print stylesheet, PDF + LaTeX source, copy-as-text.
-- **Gallery / hobbies / jokes / social:** old URLs redirect to the matching
-  About section (content lives on Home + About).
+- **Social:** a dedicated page of profiles and inboxes with real platform logos
+  (GitHub, LinkedIn, X, Telegram, Google Scholar, ORCID, ResearchGate, email).
+  The same logos appear in the footer and in the Home/About contact rows.
+- **Gallery / hobbies / jokes:** old URLs redirect to the matching About section
+  (content lives on Home + About).
 
-Navbar: **Publications · Writing · About · CV** + Home wordmark + theme toggle.
+Navbar: **Publications · Writing · Social · About · CV** + Home wordmark + theme toggle.
 
 ---
 

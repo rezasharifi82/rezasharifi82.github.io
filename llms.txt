@@ -6,6 +6,7 @@
 - [Home](https://mrsharifi.me/)
 - [Publications](https://mrsharifi.me/publications.html)
 - [Writing](https://mrsharifi.me/blog/index.html)
+- [Social](https://mrsharifi.me/social.html)
 - [About](https://mrsharifi.me/about.html)
 - [CV (HTML)](https://mrsharifi.me/cv.html)
 - [News](https://mrsharifi.me/news.html)

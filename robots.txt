@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /assets/papers/
+
 User-agent: GPTBot
 Allow: /
 User-agent: OAI-SearchBot
