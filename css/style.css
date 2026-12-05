@@ -337,7 +337,7 @@ main { flex: 1; padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3.5rem, 9vw, 6rem); 
 .hero-portrait { margin: 0; }
 .hero-portrait img {
   width: 100%;
-  max-width: 210px;
+  max-width: 140px;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center 18%;
@@ -346,7 +346,7 @@ main { flex: 1; padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3.5rem, 9vw, 6rem); 
   background: var(--paper-raised);
 }
 .hero-portrait figcaption {
-  max-width: 210px;
+  max-width: 140px;
   margin-top: 0.5rem;
   font-family: var(--mono);
   font-size: 0.72rem;
@@ -354,7 +354,7 @@ main { flex: 1; padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3.5rem, 9vw, 6rem); 
   line-height: 1.5;
 }
 @media (min-width: 760px) {
-  .hero { grid-template-columns: minmax(0, 1fr) 210px; gap: var(--space-5); }
+  .hero { grid-template-columns: minmax(0, 1fr) 140px; gap: var(--space-5); }
   .hero-portrait { justify-self: end; }
 }
 
@@ -584,7 +584,7 @@ details > summary:hover, details > summary:focus-visible { color: var(--ink); }
 @media (min-width: 640px) {
   .photo-strip { grid-template-columns: repeat(3, 1fr); }
 }
-.about-grid { grid-template-columns: minmax(0,1fr) 210px; }
+.about-grid { grid-template-columns: minmax(0,1fr) 150px; }
 @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
 .about-side img { border: 1px solid var(--hairline); border-radius: var(--radius); }
 .about-side figcaption { margin-top: 0.4rem; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-muted); }
