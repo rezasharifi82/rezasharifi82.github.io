@@ -1,34 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Efficient Training of Deep Networks using Guided Spectral Data Selection — Mohammadreza Sharifi</title>
-  <meta name="description" content="GSTDS: guided spectral data selection for efficient deep network training.">
-  <link rel="canonical" href="https://mrsharifi.me/publications/gstds.html">
-  <link rel="stylesheet" href="../css/style.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ScholarlyArticle",
-    "headline": "Efficient Training of Deep Networks using Guided Spectral Data Selection: A Step Toward Learning What You Need",
-    "author": [{"@type":"Person","name":"Mohammadreza Sharifi"},{"@type":"Person","name":"Ahad Harati"}],
-    "isPartOf": {"@type":"Periodical","name":"Data Mining and Knowledge Discovery"},
-    "datePublished": "2026",
-    "identifier": "10.1007/s10618-026-01215-w",
-    "url": "https://doi.org/10.1007/s10618-026-01215-w",
-    "sameAs": "https://arxiv.org/abs/2507.04269"
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSTDS — Guided Spectral Data Selection — paper — Mohammadreza Sharifi</title>
+<meta name="description" content="Up to 4× less training compute with no accuracy loss, by scoring each batch with a Fiedler-vector spectral criterion.">
+<meta name="author" content="Mohammadreza Sharifi">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#172B45">
+<link rel="canonical" href="https://mrsharifi.me/publications/gstds.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plexmono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/print.css" media="print">
+<link rel="alternate" type="application/rss+xml" title="Mohammadreza Sharifi — RSS" href="https://mrsharifi.me/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mohammadreza Sharifi">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="GSTDS — Guided Spectral Data Selection — paper — Mohammadreza Sharifi">
+<meta property="og:description" content="Up to 4× less training compute with no accuracy loss, by scoring each batch with a Fiedler-vector spectral criterion.">
+<meta property="og:url" content="https://mrsharifi.me/publications/gstds.html">
+<meta property="og:image" content="https://mrsharifi.me/assets/og/learning-what-you-need.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GSTDS — Guided Spectral Data Selection">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@maresha82">
+<meta name="twitter:creator" content="@maresha82">
+<meta name="twitter:title" content="GSTDS — Guided Spectral Data Selection — paper — Mohammadreza Sharifi">
+<meta name="twitter:description" content="Up to 4× less training compute with no accuracy loss, by scoring each batch with a Fiedler-vector spectral criterion.">
+<meta name="twitter:image" content="https://mrsharifi.me/assets/og/learning-what-you-need.jpg">
+<meta name="citation_title" content="Efficient Training of Deep Networks using Guided Spectral Data Selection: A Step Toward Learning What You Need">
+<meta name="citation_author" content="Sharifi, Mohammadreza">
+<meta name="citation_author" content="Harati, Ahad">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_journal_title" content="Data Mining and Knowledge Discovery">
+<meta name="citation_volume" content="40">
+<meta name="citation_issue" content="4">
+<meta name="citation_doi" content="10.1007/s10618-026-01215-w">
+<meta name="citation_arxiv_id" content="2507.04269">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mrsharifi.me/#person","name":"Mohammadreza Sharifi","alternateName":"Reza Sharifi","url":"https://mrsharifi.me/","jobTitle":"M.Sc. Student in Computer Science","description":"ML systems researcher: spectral data selection, entity resolution, permutation-equivariant RL, LLM-agent governance.","email":"mailto:sharifi.mohammadreza2002@gmail.com","affiliation":{"@type":"CollegeOrUniversity","name":"University of Padova"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Ferdowsi University of Mashhad"},{"@type":"Organization","name":"GreenWeb / IranServer"}],"knowsLanguage":["en","fa"],"sameAs":["https://scholar.google.com/citations?user=R2dc3msAAAAJ","https://orcid.org/0009-0003-8059-4792","https://github.com/rezasharifi82","https://www.linkedin.com/in/maresha82","https://x.com/maresha82","https://t.me/maresha82"]},{"@type":"WebSite","@id":"https://mrsharifi.me/#website","url":"https://mrsharifi.me/","name":"Mohammadreza Sharifi","publisher":{"@id":"https://mrsharifi.me/#person"},"inLanguage":"en"},{"@type":"ScholarlyArticle","@id":"https://mrsharifi.me/publications/gstds.html#article","headline":"Efficient Training of Deep Networks using Guided Spectral Data Selection: A Step Toward Learning What You Need","name":"Efficient Training of Deep Networks using Guided Spectral Data Selection: A Step Toward Learning What You Need","author":[{"@type":"Person","name":"Mohammadreza Sharifi"},{"@type":"Person","name":"Ahad Harati"}],"isPartOf":{"@type":"Periodical","name":"Data Mining and Knowledge Discovery"},"datePublished":"2026","url":"https://mrsharifi.me/publications/gstds.html","identifier":{"@type":"PropertyValue","propertyID":"DOI","value":"10.1007/s10618-026-01215-w"},"sameAs":["https://doi.org/10.1007/s10618-026-01215-w","https://arxiv.org/abs/2507.04269"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrsharifi.me/"},{"@type":"ListItem","position":2,"name":"Publications","item":"https://mrsharifi.me/publications.html"},{"@type":"ListItem","position":3,"name":"GSTDS — Guided Spectral Data Selection","item":"https://mrsharifi.me/publications/gstds.html"}]}]}</script>
 </head>
 <body>
-  <main class="container">
-    <h1>Efficient Training of Deep Networks using Guided Spectral Data Selection: A Step Toward Learning What You Need</h1>
-    <p><strong>Mohammadreza Sharifi</strong>, Ahad Harati</p>
-    <p>Data Mining and Knowledge Discovery (Springer Nature, Q1), Vol. 40, Issue 4, 2026</p>
-    <p><a href="https://doi.org/10.1007/s10618-026-01215-w">DOI</a> · <a href="https://arxiv.org/abs/2507.04269">arXiv</a> · <a href="https://github.com/rezasharifi82/GSTDS">Code</a></p>
-    <p>GSTDS uses an off-the-shelf pre-trained reference model to score every training batch with a Fiedler-vector-based spectral criterion, then drops the filtered portion of each batch under a preset ratio.</p>
-    <p><a href="../publications.html">← Back to publications</a></p>
-  </main>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><img class="brand-mark" src="/assets/logo-symbol.svg" alt="" width="24" height="24" aria-hidden="true"><span>Mohammadreza Sharifi</span></a><nav class="nav-links" aria-label="Primary"><a href="/publications.html" aria-current="page">Publications</a><a href="/blog/index.html">Writing</a><a href="/about.html">About</a><a href="/cv.html">CV</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg><span>Theme</span></button></nav></div></header>
+
+<main id="main" class="reading">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><a href="/publications.html">Publications</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">GSTDS — Guided Spectral Data Selection</span></nav>
+  <article class="prose">
+    <header class="article-header">
+      <h1>Efficient Training of Deep Networks using Guided Spectral Data Selection: A Step Toward Learning What You Need</h1>
+      <p class="pub-authors"><strong>Mohammadreza Sharifi</strong>, Ahad Harati</p>
+      <p class="dateline"><em>Data Mining and Knowledge Discovery</em> (Springer Nature, Q1), Vol. 40, Issue 4, 2026</p>
+      <div class="pub-links"><a href="https://doi.org/10.1007/s10618-026-01215-w" rel="noopener noreferrer">DOI<span class="ext-arrow" aria-hidden="true">↗</span></a><a href="https://arxiv.org/abs/2507.04269" rel="noopener noreferrer">arXiv<span class="ext-arrow" aria-hidden="true">↗</span></a><a href="https://github.com/rezasharifi82/GSTDS" rel="noopener noreferrer">Code<span class="ext-arrow" aria-hidden="true">↗</span></a><a href="/publications/gstds.html">Details</a></div>
+      
+    </header>
+    <h2>What this does</h2>
+    <p class="lede">Up to 4× less training compute with no accuracy loss, by scoring each batch with a Fiedler-vector spectral criterion.</p>
+    <figure class="figure"><img src="/assets/blog/learning-what-you-need/fig-1.png" alt="Illustrative scatter of training points where a spectral score selects an informative subset." width="2100" height="1160" loading="lazy"><figcaption>Figure 1 — Illustrative scatter of training points where a spectral score selects an informative subset.</figcaption></figure>
+    <details><summary>Formal abstract</summary><div class="details-body abstract"><p>GSTDS uses an off-the-shelf pre-trained reference model to score every training batch with a Fiedler-vector-based spectral criterion, then drops the filtered portion of each batch under a preset ratio. Across CIFAR-10, Oxford-IIIT Pet and Oxford-Flowers it cuts training compute by up to 4× without accuracy loss, and outperforms standard training and JEST when compute is limited.</p></div></details>
+    <details><summary>BibTeX</summary><div class="details-body"><pre><code>@article{sharifi2026gstds,
+  author  = {Sharifi, Mohammadreza and Harati, Ahad},
+  title   = {Efficient Training of Deep Networks using Guided Spectral Data Selection: A Step Toward Learning What You Need},
+  journal = {Data Mining and Knowledge Discovery},
+  volume  = {40},
+  number  = {4},
+  year    = {2026},
+  doi     = {10.1007/s10618-026-01215-w}
+}</code></pre><p><button type="button" class="copy" data-copy-bibtex="gstds">Copy BibTeX</button></p></div></details>
+    <footer class="article-footer"><a href="/publications.html">← All publications</a><a href="/about.html">About &amp; CV →</a></footer>
+  </article>
+</main>
+<script type="text/x-bibtex" data-key="gstds">@article{sharifi2026gstds,
+  author  = {Sharifi, Mohammadreza and Harati, Ahad},
+  title   = {Efficient Training of Deep Networks using Guided Spectral Data Selection: A Step Toward Learning What You Need},
+  journal = {Data Mining and Knowledge Discovery},
+  volume  = {40},
+  number  = {4},
+  year    = {2026},
+  doi     = {10.1007/s10618-026-01215-w}
+}</script>
+
+<footer class="site-footer"><div class="wrap"><p>© 2026 Mohammadreza Sharifi · <a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></p><p class="colophon">Set in Newsreader and IBM Plex Mono on navy and ivory. Hand-built, no template.</p><nav class="footer-links" aria-label="Profiles"><a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener noreferrer">Scholar</a><a href="https://orcid.org/0009-0003-8059-4792" rel="noopener noreferrer">ORCID</a><a href="https://github.com/rezasharifi82" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/maresha82" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/maresha82" rel="noopener noreferrer">X</a><a href="https://t.me/maresha82" rel="noopener noreferrer">Telegram</a><a href="https://www.researchgate.net/profile/Mohammadreza-Sharifi-7" rel="noopener noreferrer">ResearchGate</a></nav></div></footer><script src="/js/main.js" defer></script>
 </body>
 </html>

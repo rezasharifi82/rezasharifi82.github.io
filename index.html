@@ -1,701 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NHTHKT3X"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mohamadreza Sharifi</title>
-  <meta name="description" content="Personal academic website of Mohammadreza Sharifi — M.Sc. Computer Science at the University of Padova. Research in spectral data selection, entity resolution, RL, and LLM-agent governance.">
-  <meta name="author" content="Mohammadreza Sharifi">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://mrsharifi.me/">
-  <link rel="icon" href="assets/favicon.ico" sizes="any">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest">
-  <meta property="og:site_name" content="Mohammadreza Sharifi">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Mohammadreza Sharifi — ML Systems, Data Selection &amp; Agent Governance">
-  <meta property="og:description" content="M.Sc. student in Computer Science at the University of Padova. First author in Data Mining and Knowledge Discovery (Q1) and IEEE ICCKE.">
-  <meta property="og:url" content="https://mrsharifi.me/">
-  <meta property="og:image" content="https://mrsharifi.me/assets/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@maresha82">
-  <meta name="twitter:creator" content="@maresha82">
-  <meta name="twitter:title" content="Mohammadreza Sharifi — ML Systems, Data Selection &amp; Agent Governance">
-  <meta name="twitter:description" content="M.Sc. student in Computer Science at the University of Padova. First author in Data Mining and Knowledge Discovery (Q1) and IEEE ICCKE.">
-  <meta name="twitter:image" content="https://mrsharifi.me/assets/og-image.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Dancing+Script:wght@500&family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script type="application/ld+json">
-  [
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Mohammadreza Sharifi",
-      "url": "https://mrsharifi.me/",
-      "author": {
-        "@type": "Person",
-        "name": "Mohammadreza Sharifi",
-        "url": "https://mrsharifi.me/"
-      }
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Mohammadreza Sharifi",
-      "alternateName": ["maresha82", "rezasharifi82"],
-      "url": "https://mrsharifi.me/",
-      "image": "https://mrsharifi.me/assets/profile.jpg",
-      "email": "mailto:sharifi.mohammadreza2002@gmail.com",
-      "jobTitle": "M.Sc. Student in Computer Science",
-      "description": "Machine learning systems researcher focusing on spectral data selection, entity resolution, permutation-equivariant RL, and LLM-agent governance.",
-      "affiliation": {
-        "@type": "CollegeOrUniversity",
-        "name": "University of Padova"
-      },
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "Ferdowsi University of Mashhad"
-      },
-      "knowsLanguage": ["en", "fa"],
-      "sameAs": [
-        "https://github.com/rezasharifi82",
-        "https://www.linkedin.com/in/maresha82",
-        "https://x.com/maresha82",
-        "https://t.me/maresha82",
-        "https://scholar.google.com/citations?user=R2dc3msAAAAJ",
-        "https://orcid.org/0009-0003-8059-4792",
-        "https://www.researchgate.net/profile/Mohammadreza-Sharifi-7"
-      ]
-    }
-  ]
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Mohammadreza Sharifi",
-    "url": "https://mrsharifi.me/",
-    "sameAs": [
-      "https://orcid.org/0009-0003-8059-4792",
-      "https://github.com/rezasharifi82",
-      "https://www.linkedin.com/in/maresha82/",
-      "https://scholar.google.com/citations?user=R2dc3msAAAAJ"
-    ]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammadreza Sharifi — ML systems researcher</title>
+<meta name="description" content="M.Sc. Computer Science at the University of Padova. Five first-author papers on spectral data selection, entity resolution, equivariant RL, and LLM-agent governance.">
+<meta name="author" content="Mohammadreza Sharifi">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#172B45">
+<link rel="canonical" href="https://mrsharifi.me/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plexmono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/print.css" media="print">
+<link rel="alternate" type="application/rss+xml" title="Mohammadreza Sharifi — RSS" href="https://mrsharifi.me/rss.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohammadreza Sharifi">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Mohammadreza Sharifi — ML systems researcher">
+<meta property="og:description" content="M.Sc. Computer Science at the University of Padova. Five first-author papers on spectral data selection, entity resolution, equivariant RL, and LLM-agent governance.">
+<meta property="og:url" content="https://mrsharifi.me/">
+<meta property="og:image" content="https://mrsharifi.me/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohammadreza Sharifi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@maresha82">
+<meta name="twitter:creator" content="@maresha82">
+<meta name="twitter:title" content="Mohammadreza Sharifi — ML systems researcher">
+<meta name="twitter:description" content="M.Sc. Computer Science at the University of Padova. Five first-author papers on spectral data selection, entity resolution, equivariant RL, and LLM-agent governance.">
+<meta name="twitter:image" content="https://mrsharifi.me/assets/og-image.png">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mrsharifi.me/#person","name":"Mohammadreza Sharifi","alternateName":"Reza Sharifi","url":"https://mrsharifi.me/","jobTitle":"M.Sc. Student in Computer Science","description":"ML systems researcher: spectral data selection, entity resolution, permutation-equivariant RL, LLM-agent governance.","email":"mailto:sharifi.mohammadreza2002@gmail.com","affiliation":{"@type":"CollegeOrUniversity","name":"University of Padova"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Ferdowsi University of Mashhad"},{"@type":"Organization","name":"GreenWeb / IranServer"}],"knowsLanguage":["en","fa"],"sameAs":["https://scholar.google.com/citations?user=R2dc3msAAAAJ","https://orcid.org/0009-0003-8059-4792","https://github.com/rezasharifi82","https://www.linkedin.com/in/maresha82","https://x.com/maresha82","https://t.me/maresha82"]},{"@type":"WebSite","@id":"https://mrsharifi.me/#website","url":"https://mrsharifi.me/","name":"Mohammadreza Sharifi","publisher":{"@id":"https://mrsharifi.me/#person"},"inLanguage":"en"},{"@type":"ProfilePage","@id":"https://mrsharifi.me/#profilepage","url":"https://mrsharifi.me/","name":"Mohammadreza Sharifi","mainEntity":{"@id":"https://mrsharifi.me/#person"},"about":{"@id":"https://mrsharifi.me/#person"}}]}</script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <nav class="site-nav" aria-label="Main">
-    <div class="nav-inner">
-      <a class="wordmark" href="index.html" aria-current="page">Mohammadreza Sharifi</a>
-      <a href="news.html">News</a>
-      <a href="publications.html">Publications</a>
-      <a href="blog/index.html">Blog</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="jokes.html">Jokes</a>
-      <a href="hobbies.html">Hobbies</a>
-      <a href="social.html">Social</a>
-      <a href="about.html">About</a>
-      <a href="cv.html">CV</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><img class="brand-mark" src="/assets/logo-symbol.svg" alt="" width="24" height="24" aria-hidden="true"><span>Mohammadreza Sharifi</span></a><nav class="nav-links" aria-label="Primary"><a href="/publications.html">Publications</a><a href="/blog/index.html">Writing</a><a href="/about.html">About</a><a href="/cv.html">CV</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg><span>Theme</span></button></nav></div></header>
+
+<main id="main">
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <h1 class="hero-title">Mohammadreza Sharifi</h1>
+      <p class="hero-role">M.Sc. student in Computer Science, University of Padova — machine learning systems</p>
+      <p class="hero-lead">I make machine learning systems earn their compute — spectral data selection, production entity resolution, permutation-equivariant RL for traffic engineering, and governance of LLM agents.</p>
+      <p class="hero-lead" style="font-size:1rem;color:var(--ink-muted)">Five first-author papers — one Q1 journal, two IEEE conferences — and roughly three years turning production problems into shipped systems.</p>
+      <nav class="hero-links" aria-label="Primary links">
+        <a href="mailto:sharifi.mohammadreza2002@gmail.com">Email</a>
+        <a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener noreferrer">Google Scholar<span class="ext-arrow" aria-hidden="true">↗</span></a>
+        <a href="https://github.com/rezasharifi82" rel="noopener noreferrer">GitHub<span class="ext-arrow" aria-hidden="true">↗</span></a>
+        <a href="/cv.html">CV</a>
+      </nav>
     </div>
-  </nav>
+    <figure class="hero-portrait">
+      <picture>
+        <source type="image/avif" srcset="/assets/profile.avif">
+        <source type="image/webp" srcset="/assets/profile.webp">
+        <img src="/assets/profile.jpg" alt="Portrait of Mohammadreza Sharifi" width="413" height="531" fetchpriority="high">
+      </picture>
+      <figcaption>M.Sc. Computer Science, University of Padova.</figcaption>
+    </figure>
+  </header>
 
-  <main id="main-content" class="container">
-    <div class="hero-wrap" id="overview">
-      <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      <header class="hero home-hero">
-        <div>
-          <img class="avatar" src="assets/profile.jpg" alt="Academic portrait of Mohammadreza Sharifi" width="413" height="531" fetchpriority="high">
-        </div>
-        <div class="hero-main">
-          <h1 class="hero-title reveal reveal-1">Mohammadreza Sharifi</h1>
-          <hr class="hero-rule reveal reveal-2">
-          <p class="hero-role reveal reveal-3">M.Sc. student in Computer Science, University of Padova</p>
-          <p class="hero-tagline reveal reveal-4">I make machine learning systems earn their compute — spectral data selection, production entity resolution, and governed LLM agents.</p>
-          <div class="hero-links reveal reveal-5">
-            <a href="mailto:sharifi.mohammadreza2002@gmail.com">Email</a>
-            <span class="sep" aria-hidden="true">·</span>
-            <a href="https://t.me/maresha82" rel="noopener noreferrer">Telegram<span class="ext-arrow" aria-hidden="true">↗</span></a>
-            <span class="sep" aria-hidden="true">·</span>
-            <a href="https://github.com/rezasharifi82" rel="noopener noreferrer">GitHub<span class="ext-arrow" aria-hidden="true">↗</span></a>
-            <span class="sep" aria-hidden="true">·</span>
-            <a href="https://www.linkedin.com/in/maresha82" rel="noopener noreferrer">LinkedIn<span class="ext-arrow" aria-hidden="true">↗</span></a>
-            <span class="sep" aria-hidden="true">·</span>
-            <a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener noreferrer">Scholar<span class="ext-arrow" aria-hidden="true">↗</span></a>
-            <span class="sep" aria-hidden="true">·</span>
-            <a href="https://www.researchgate.net/profile/Mohammadreza-Sharifi-7" rel="noopener noreferrer">ResearchGate<span class="ext-arrow" aria-hidden="true">↗</span></a>
-          </div>
-          <div class="stat-strip reveal reveal-5">
-            <div class="stat-item">
-              <span class="stat-value">5</span>
-              <span class="stat-label">First-author papers</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-value">Q1</span>
-              <span class="stat-label">DMKD Springer journal</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-value">5×</span>
-              <span class="stat-label">Semesters Head TA</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-value">4+</span>
-              <span class="stat-label">Years ML &amp; SRE</span>
-            </div>
-          </div>
-        </div>
-      </header>
+  <section class="section reveal" id="news" aria-labelledby="h-news">
+    <div class="eyebrow" id="h-news">01 · News</div>
+    <ul class="news-list"><li class="news-line"><span class="news-date">Oct 2026</span><span class="news-text"><a href="/blog/posts/2026-12-11-governing-llm-agents.html">COC-IA</a> presented at the First National Conference of the Iranian Artificial Intelligence Association.</span></li><li class="news-line"><span class="news-date">Oct 2026</span><span class="news-text"><a href="/blog/posts/2026-11-27-gateways-are-a-set.html">“Gateways Are a Set, Not a Vector”</a> published at IEEE ICCKE 2026: a permutation-equivariant RL policy for SLA-aware gateway selection.</span></li><li class="news-line"><span class="news-date">Oct 2026</span><span class="news-text">Started my M.Sc. in Computer Science at the University of Padova.</span></li><li class="news-line"><span class="news-date">May 2026</span><span class="news-text">Selected as a researcher by the National Elites Foundation of Iran.</span></li><li class="news-line"><span class="news-date">2026</span><span class="news-text"><a href="https://doi.org/10.1007/s10618-026-01215-w" rel="noopener noreferrer">GSTDS</a> published in <em>Data Mining and Knowledge Discovery</em> (Springer, Q1).</span></li></ul>
+    <p class="section-foot"><a href="/news.html">All news →</a></p>
+  </section>
+
+  <section class="section reveal" id="publications" aria-labelledby="h-pubs">
+    <div class="eyebrow" id="h-pubs">02 · Selected publications</div>
+    <ul class="pub-list"><li class="pub-row" data-tags="data-selection efficiency spectral"><div class="pub-year">2026</div><div class="pub-main"><h3 class="pub-title"><a href="/publications/gstds.html">Efficient Training of Deep Networks using Guided Spectral Data Selection: A Step Toward Learning What You Need</a></h3><p class="pub-authors"><strong>Mohammadreza Sharifi</strong>, Ahad Harati</p><p class="pub-venue"><em>Data Mining and Knowledge Discovery</em> (Springer Nature, Q1), Vol. 40, Issue 4, 2026</p><p class="pub-summary">Up to 4× less training compute with no accuracy loss, by scoring each batch with a Fiedler-vector spectral criterion.</p><div class="pub-links"><a href="https://doi.org/10.1007/s10618-026-01215-w" rel="noopener noreferrer">DOI<span class="ext-arrow" aria-hidden="true">↗</span></a><a href="https://arxiv.org/abs/2507.04269" rel="noopener noreferrer">arXiv<span class="ext-arrow" aria-hidden="true">↗</span></a><a href="https://github.com/rezasharifi82/GSTDS" rel="noopener noreferrer">Code<span class="ext-arrow" aria-hidden="true">↗</span></a><a href="/publications/gstds.html">Details</a><button type="button" class="copy" data-copy-bibtex="gstds">BibTeX</button></div><p class="pub-tags">#data-selection #efficiency #spectral</p></div></li><li class="pub-row" data-tags="entity-resolution production hybrid-nlp"><div class="pub-year">2025</div><div class="pub-main"><h3 class="pub-title"><a href="/publications/entity-resolution.html">Transformer-Gather, Fuzzy-Reconsider: A Scalable Hybrid Framework for Entity Resolution</a></h3><p class="pub-authors"><strong>Mohammadreza Sharifi</strong>, Danial Ahmadzadeh</p><p class="pub-venue">2025 15th International Conference on Computer and Knowledge Engineering (IEEE ICCKE), 28–29 October 2025</p><p class="pub-summary">A transformer gathers semantic candidates, fuzzy matching reconsiders them; deployed to reconcile a CRM and a live Kubernetes cluster at ≈0.97 recall on CPUs.</p><div class="pub-links"><a href="https://doi.org/10.1109/ICCKE68588.2025.11273830" rel="noopener noreferrer">DOI<span class="ext-arrow" aria-hidden="true">↗</span></a><a href="https://arxiv.org/abs/2509.17470" rel="noopener noreferrer">arXiv<span class="ext-arrow" aria-hidden="true">↗</span></a><a href="/publications/entity-resolution.html">Details</a><button type="button" class="copy" data-copy-bibtex="entity">BibTeX</button></div><p class="pub-tags">#entity-resolution #production #hybrid-nlp</p></div></li><li class="pub-row" data-tags="deep-rl networking equivariance"><div class="pub-year">2026</div><div class="pub-main"><h3 class="pub-title"><a href="/publications/gateways.html">Gateways Are a Set, Not a Vector: Permutation-Equivariant Reinforcement Learning for SLA-Differentiated Overlay Traffic Engineering</a></h3><p class="pub-authors"><strong>Mohammadreza Sharifi</strong>, Koroush Norouzi, Hossein Nikdel</p><p class="pub-venue">International Conference on Computer and Knowledge Engineering (IEEE ICCKE 2026)</p><p class="pub-summary">A permutation-equivariant RL policy for SLA-aware gateway selection cut VIP SLA violations from 7.75% to 0.0069% across 16 gateways.</p><div class="pub-links"><a href="/papers/netbird-rl.html">Paper &amp; slides</a><a href="/assets/papers/netbird-rl/short_conf_paper.pdf">PDF</a><a href="/publications/gateways.html">Details</a><button type="button" class="copy" data-copy-bibtex="gateways">BibTeX</button></div><p class="pub-tags">#deep-rl #networking #equivariance</p></div></li><li class="pub-row" data-tags="llm-agents governance mcp"><div class="pub-year">2026</div><div class="pub-main"><h3 class="pub-title"><a href="/publications/coc-ia.html">COC-IA: Governing LLM Agents Through Context Operational Control</a></h3><p class="pub-authors"><strong>Mohammadreza Sharifi</strong></p><p class="pub-venue">First National Conference of the Iranian Artificial Intelligence Association, October 2026</p><p class="pub-summary">Bounds what context an LLM agent may touch per action, pairing a protocol with a risk-aware RL policy; reduced technicians' debugging time in production.</p><div class="pub-links"><a href="/publications/coc-ia.html">Details</a><button type="button" class="copy" data-copy-bibtex="cocia">BibTeX</button></div><p class="pub-tags">#llm-agents #governance #mcp</p></div></li></ul>
+    <p class="section-foot"><a href="/publications.html">All publications &amp; BibTeX →</a></p>
+  </section>
+
+  <section class="section reveal" id="writing" aria-labelledby="h-writing">
+    <div class="eyebrow" id="h-writing">03 · Writing</div>
+    <ul class="post-list"><li class="post-row"><h3 class="post-title"><a href="/blog/posts/2026-12-11-governing-llm-agents.html">Governing LLM Agents: COC-IA</a></h3><p class="post-meta">11 December 2026 · 7 min · #llm-agents #governance #mcp</p><p class="post-teaser">An agent that debugs real servers needs fewer permissions, not more context — a protocol and a risk-aware policy for both.</p></li><li class="post-row"><h3 class="post-title"><a href="/blog/posts/2026-12-04-learning-what-you-need.html">Learning What You Need: SALN to GSTDS</a></h3><p class="post-meta">4 December 2026 · 8 min · #data-selection #efficiency #spectral</p><p class="post-teaser">Two papers, three years, one question: can a model learn exactly what it needs from far less?</p></li><li class="post-row"><h3 class="post-title"><a href="/blog/posts/2026-11-27-gateways-are-a-set.html">Gateways Are a Set, Not a Vector</a></h3><p class="post-meta">27 November 2026 · 7 min · #deep-rl #networking #equivariance</p><p class="post-teaser">Why the gateway-selection policy should ignore gateway order — and what changed when it did.</p></li></ul>
+    <p class="section-foot"><a href="/blog/index.html">All writing →</a></p>
+  </section>
+
+  <section class="section reveal contact" id="contact" aria-labelledby="h-contact">
+    <div class="eyebrow" id="h-contact">04 · Contact</div>
+    <div>
+      <p>If you are writing about research or a role, tell me which paper or post brought you here — it saves a round trip. The fastest route is email or Telegram.</p>
+      <div class="btn-row"><a class="btn" href="mailto:sharifi.mohammadreza2002@gmail.com">Email me</a><a class="btn btn-ghost" href="/cv.html">View CV</a></div>
+      <div style="margin-top:1rem"><ul class="profile-links"><li><a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener noreferrer">Scholar</a></li><li><a href="https://orcid.org/0009-0003-8059-4792" rel="noopener noreferrer">ORCID</a></li><li><a href="https://github.com/rezasharifi82" rel="noopener noreferrer">GitHub</a></li><li><a href="https://www.linkedin.com/in/maresha82" rel="noopener noreferrer">LinkedIn</a></li><li><a href="https://x.com/maresha82" rel="noopener noreferrer">X</a></li><li><a href="https://t.me/maresha82" rel="noopener noreferrer">Telegram</a></li><li><a href="https://www.researchgate.net/profile/Mohammadreza-Sharifi-7" rel="noopener noreferrer">ResearchGate</a></li></ul></div>
     </div>
+  </section>
+</div>
+</main>
 
-    <section class="section" id="experience" aria-labelledby="heading-experience">
-      <div class="eyebrow" id="heading-experience">Experience</div>
-      <div class="section-body">
-        <p class="section-lead">Good engineering is where theory meets the stubborn reality of production systems.</p>
-        <div class="card-grid card-grid-2">
-          <article class="exp-card scroll-reveal"
-            data-detail-badge="Oct 2026 – Present"
-            data-detail-title="M.Sc. in Computer Science — University of Padova"
-            data-detail-sub="Padova, Italy"
-            data-detail="Pursuing a Master of Science in Computer Science at the University of Padova (founded 1222). Graduate coursework spans Deep Learning and Reinforcement Learning, Computer Vision, Data Mining, and Cloud Computing, continuing research on data-efficient training and reliable ML systems."
-            data-detail-link="about.html"
-            data-detail-link-label="View full academic background →">
-            <div class="exp-header">
-              <img class="org-logo" src="assets/logos/padova.png" alt="University of Padova logo" width="52" height="52">
-              <div>
-                <h2 class="exp-title">M.Sc. in Computer Science</h2>
-                <div class="exp-org">University of Padova · Padova, Italy</div>
-                <div class="exp-date">Oct 2026 – Present</div>
-              </div>
-            </div>
-            <ul class="exp-bullets">
-              <li>Graduate focus on Deep Learning, Reinforcement Learning, Computer Vision, Data Mining, and Cloud Computing.</li>
-            </ul>
-            <span class="card-more">Details &rarr;</span>
-          </article>
-
-          <article class="exp-card scroll-reveal"
-            data-detail-badge="Feb 2024 – Sep 2026"
-            data-detail-title="AI Automation Engineer (MLOps) — GreenWeb / IranServer"
-            data-detail-sub="SRE Department · Mashhad, Iran (Co-op Programme)"
-            data-detail="Spent nearly three years in GreenWeb's SRE department turning real infrastructure bottlenecks into production ML systems and peer-reviewed papers: (1) hybrid transformer + fuzzy entity resolution reconciling CRM and Kubernetes records (IEEE ICCKE 2025), (2) COC-IA governance protocol and RL risk-aware policy for MCP-connected LLM diagnosis agents (COC-IA 2026), and (3) permutation-equivariant deep-RL gateway selection for WireGuard overlay clusters (IEEE ICCKE 2026). Appointed Scientific Profile of the Company in Feb 2026."
-            data-detail-link="about.html#heading-industry"
-            data-detail-link-label="Read full SRE breakdown →">
-            <div class="exp-header">
-              <img class="org-logo" src="assets/logos/greenweb.png" alt="GreenWeb and IranServer logo" width="52" height="52">
-              <div>
-                <h2 class="exp-title">AI Automation Engineer (MLOps)</h2>
-                <div class="exp-org">GreenWeb / IranServer · SRE Department</div>
-                <div class="exp-date">Feb 2024 – Sep 2026</div>
-              </div>
-            </div>
-            <ul class="exp-bullets">
-              <li>Shipped production entity resolution (IEEE ICCKE 2025), MCP LLM-agent governance (COC-IA 2026), and deep-RL WireGuard routing (IEEE ICCKE 2026).</li>
-              <li>Appointed Scientific Profile of the Company (Feb 2026) to steer AI research merit.</li>
-            </ul>
-            <span class="card-more">Details &rarr;</span>
-          </article>
-
-          <article class="exp-card scroll-reveal"
-            data-detail-badge="Sep 2021 – Feb 2026"
-            data-detail-title="B.Sc. in Computer Engineering — Ferdowsi University of Mashhad"
-            data-detail-sub="Mashhad, Iran"
-            data-detail="Completed B.Sc. in Computer Engineering at Ferdowsi University of Mashhad. Served as Head Teaching Assistant for Linear Algebra for five semesters and TA/Team Leader across Fundamentals of Programming, Advanced Programming, Data Structures, and Design &amp; Analysis of Algorithms."
-            data-detail-link="about.html#heading-teaching"
-            data-detail-link-label="See all 5 TA roles →">
-            <div class="exp-header">
-              <img class="org-logo" src="assets/logos/ferdowsi.webp" alt="Ferdowsi University of Mashhad logo" width="52" height="52">
-              <div>
-                <h2 class="exp-title">B.Sc. in Computer Engineering</h2>
-                <div class="exp-org">Ferdowsi University of Mashhad</div>
-                <div class="exp-date">Sep 2021 – Feb 2026</div>
-              </div>
-            </div>
-            <ul class="exp-bullets">
-              <li>Undergraduate degree in Computer Engineering with graduate-level coursework in ML, CV, and Systems.</li>
-              <li>Head TA for Linear Algebra (5 semesters) and TA/Team Leader across 4 core CS courses.</li>
-            </ul>
-            <span class="card-more">Details &rarr;</span>
-          </article>
-
-          <article class="exp-card scroll-reveal"
-            data-detail-badge="Q1 Journal · 2026"
-            data-detail-title="Data Mining and Knowledge Discovery — Springer Nature"
-            data-detail-sub="Vol. 40, Issue 4 · DOI: 10.1007/s10618-026-01215-w"
-            data-detail="First author of 'Efficient Training of Deep Networks using Guided Spectral Data Selection: A Step Toward Learning What You Need' (with Ahad Harati), published in Springer Nature's Q1 journal Data Mining and Knowledge Discovery (2026)."
-            data-detail-link="https://doi.org/10.1007/s10618-026-01215-w"
-            data-detail-link-label="Open Springer DOI →">
-            <div class="exp-header">
-              <img class="org-logo" src="assets/logos/springer-nature.webp" alt="Springer Nature logo" width="52" height="52">
-              <div>
-                <h2 class="exp-title">Data Mining and Knowledge Discovery</h2>
-                <div class="exp-org">Springer Nature (Q1 Journal)</div>
-                <div class="exp-date">Vol. 40, Issue 4 · 2026</div>
-              </div>
-            </div>
-            <ul class="exp-bullets">
-              <li>First-author journal publication introducing Guided Spectral Data Selection (GSTDS), cutting training compute up to 4×.</li>
-            </ul>
-            <span class="card-more">Details &rarr;</span>
-          </article>
-
-          <article class="exp-card scroll-reveal"
-            data-detail-badge="2025 – 2026"
-            data-detail-title="IEEE Conferences — ICCKE 2025 &amp; 2026"
-            data-detail-sub="First author on two IEEE papers"
-            data-detail="First author at IEEE ICCKE 2025 ('Transformer-Gather, Fuzzy-Reconsider: A Scalable Hybrid Framework for Entity Resolution') and IEEE ICCKE 2026 ('Gateways Are a Set, Not a Vector: Permutation-Equivariant Reinforcement Learning for SLA-Differentiated Overlay Traffic Engineering')."
-            data-detail-link="publications.html"
-            data-detail-link-label="Browse IEEE papers &amp; BibTeX →">
-            <div class="exp-header">
-              <img class="org-logo" src="assets/logos/ieee.png" alt="IEEE logo" width="52" height="52">
-              <div>
-                <h2 class="exp-title">IEEE Conferences (ICCKE)</h2>
-                <div class="exp-org">IEEE ICCKE 2025 &amp; 2026</div>
-                <div class="exp-date">2025 – 2026</div>
-              </div>
-            </div>
-            <ul class="exp-bullets">
-              <li>First-author papers on hybrid entity resolution (2025) and permutation-equivariant RL traffic engineering (2026).</li>
-            </ul>
-            <span class="card-more">Details &rarr;</span>
-          </article>
-
-          <article class="exp-card scroll-reveal"
-            data-detail-badge="Dec 2024"
-            data-detail-title="MLKD 2024 — SALN"
-            data-detail-sub="Amirkabir University of Technology · Tehran"
-            data-detail="First author of 'Optimizing Data Curation through Spectral Analysis and Joint Batch Selection (SALN)', presented at the International Conference on Machine Learning and Knowledge Discovery (MLKD 2024). Demonstrated up to 8× faster training and up to 5% higher accuracy."
-            data-detail-link="https://arxiv.org/abs/2412.17069"
-            data-detail-link-label="Read SALN on arXiv →">
-            <div class="exp-header">
-              <img class="org-logo" src="assets/logos/mlkd.jpeg" alt="MLKD 2024 logo" width="52" height="52">
-              <div>
-                <h2 class="exp-title">MLKD 2024 (SALN)</h2>
-                <div class="exp-org">Amirkabir University of Technology</div>
-                <div class="exp-date">Dec 2024</div>
-              </div>
-            </div>
-            <ul class="exp-bullets">
-              <li>Presented SALN for spectral within-batch and joint batch selection — up to 8× faster training and 5% higher accuracy.</li>
-            </ul>
-            <span class="card-more">Details &rarr;</span>
-          </article>
-        </div>
-        <a class="more-link" href="about.html">Full background, teaching &amp; skills &rarr;</a>
-      </div>
-    </section>
-
-    <section class="section" id="news" aria-labelledby="heading-news">
-      <div class="eyebrow" id="heading-news">News</div>
-      <div class="section-body">
-        <p class="section-lead">Progress rarely arrives all at once; it accumulates in quiet milestones worth recording.</p>
-        <div class="news-year-group">
-          <h2 class="year-heading">2026</h2>
-          <ul class="news-list">
-            <li class="news-item scroll-reveal"
-              data-detail-badge="Oct 2026"
-              data-detail-title="Started M.Sc. in Computer Science at University of Padova"
-              data-detail="Began graduate studies in Computer Science in Padova, Italy, focusing on deep learning, reinforcement learning, computer vision, and data mining.">
-              <span class="news-date">Oct 2026</span>
-              <span class="news-text">Started my M.Sc. in Computer Science at the University of Padova.</span>
-            </li>
-            <li class="news-item scroll-reveal"
-              data-detail-badge="Oct 2026"
-              data-detail-title="Gateways Are a Set, Not a Vector — IEEE ICCKE 2026"
-              data-detail="Published our permutation-equivariant deep-RL policy for SLA-differentiated gateway selection in WireGuard overlay clusters. Treating gateways as an unordered set rather than a fixed vector eliminated arbitrary pod-ordering artifacts."
-              data-detail-link="blog/posts/2026-11-27-gateways-are-a-set.html"
-              data-detail-link-label="Read the blog post →">
-              <span class="news-date">Oct 2026</span>
-              <span class="news-text"><a href="blog/posts/2026-11-27-gateways-are-a-set.html">"Gateways Are a Set, Not a Vector"</a> published at IEEE ICCKE 2026: a permutation-equivariant RL policy for SLA-aware gateway selection.</span>
-            </li>
-            <li class="news-item scroll-reveal"
-              data-detail-badge="Oct 2026"
-              data-detail-title="COC-IA Presented at Iranian AI Association Conference"
-              data-detail="Presented Context Operational Control (COC-IA) for governing MCP-connected LLM agents on shared-hosting servers, pairing per-action context envelopes with an RL risk-aware action policy."
-              data-detail-link="blog/posts/2026-12-11-governing-llm-agents.html"
-              data-detail-link-label="Read the COC-IA post →">
-              <span class="news-date">Oct 2026</span>
-              <span class="news-text"><a href="blog/posts/2026-12-11-governing-llm-agents.html">COC-IA</a> presented at the First National Conference of the Iranian Artificial Intelligence Association: governing LLM agents through context operational control.</span>
-            </li>
-            <li class="news-item scroll-reveal"
-              data-detail-badge="May 2026"
-              data-detail-title="National Elites Foundation of Iran"
-              data-detail="Selected as a researcher by the National Elites Foundation of Iran in recognition of sustained research output and peer-reviewed publications.">
-              <span class="news-date">May 2026</span>
-              <span class="news-text">Selected as a researcher by the National Elites Foundation of Iran.</span>
-            </li>
-            <li class="news-item scroll-reveal"
-              data-detail-badge="2026"
-              data-detail-title="GSTDS Published in Data Mining and Knowledge Discovery (Q1)"
-              data-detail="Our journal paper 'Efficient Training of Deep Networks using Guided Spectral Data Selection: A Step Toward Learning What You Need' appeared in Springer Nature's Data Mining and Knowledge Discovery (Vol. 40, Issue 4)."
-              data-detail-link="https://doi.org/10.1007/s10618-026-01215-w"
-              data-detail-link-label="Open DOI →">
-              <span class="news-date">2026</span>
-              <span class="news-text"><a href="https://doi.org/10.1007/s10618-026-01215-w" rel="noopener noreferrer">"Efficient Training of Deep Networks using Guided Spectral Data Selection"<span class="ext-arrow" aria-hidden="true">↗</span></a> published in <em>Data Mining and Knowledge Discovery</em> (Springer, Q1).</span>
-            </li>
-            <li class="news-item scroll-reveal"
-              data-detail-badge="Feb 2026"
-              data-detail-title="Scientific Profile of GreenWeb"
-              data-detail="Appointed by GreenWeb leadership to evaluate the research merit of the company's AI initiatives and guide engineering teams toward science-grounded solutions.">
-              <span class="news-date">Feb 2026</span>
-              <span class="news-text">Appointed GreenWeb's scientific profile: evaluating the research merit of the company's AI initiatives and steering projects toward science-driven solutions.</span>
-            </li>
-          </ul>
-        </div>
-
-        <div class="news-year-group">
-          <h2 class="year-heading">2025</h2>
-          <ul class="news-list">
-            <li class="news-item scroll-reveal"
-              data-detail-badge="Dec 2025"
-              data-detail-title="Outstanding Student Researcher — Faculty of Engineering, FUM"
-              data-detail="Selected by the Scientific (Research) Deputy of Ferdowsi University of Mashhad and awarded at the official university ceremony.">
-              <span class="news-date">Dec 2025</span>
-              <span class="news-text">Named Outstanding Student Researcher of the Faculty of Engineering, Ferdowsi University of Mashhad; awarded at the official ceremony.</span>
-            </li>
-            <li class="news-item scroll-reveal"
-              data-detail-badge="Oct 2025"
-              data-detail-title="Transformer-Gather, Fuzzy-Reconsider — IEEE ICCKE 2025"
-              data-detail="Published and presented our hybrid entity-resolution framework in Mashhad, reconciling GreenWeb's CRM database with live Kubernetes cluster records at ~0.97 recall on standard CPUs."
-              data-detail-link="https://doi.org/10.1109/ICCKE68588.2025.11273830"
-              data-detail-link-label="Open IEEE DOI →">
-              <span class="news-date">Oct 2025</span>
-              <span class="news-text"><a href="https://doi.org/10.1109/ICCKE68588.2025.11273830" rel="noopener noreferrer">"Transformer-Gather, Fuzzy-Reconsider"<span class="ext-arrow" aria-hidden="true">↗</span></a> published at IEEE ICCKE 2025, Mashhad: hybrid entity resolution that fully reconciled GreenWeb's CRM and cluster records.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="papers" aria-labelledby="heading-papers">
-      <div class="eyebrow" id="heading-papers">Selected papers</div>
-      <div class="section-body">
-        <p class="section-lead">A paper is a compressed record of months of failed experiments and one idea that held.</p>
-        <p class="section-intro">Five papers so far — one Q1 journal, two IEEE conferences. First author on all five.</p>
-        <ul class="pub-list">
-          <li class="pub-entry scroll-reveal"
-            data-detail-badge="DMKD · Q1 Journal · 2026"
-            data-detail-title="Guided Spectral Data Selection (GSTDS)"
-            data-detail-sub="Mohammadreza Sharifi, Ahad Harati"
-            data-detail="GSTDS uses an off-the-shelf pre-trained reference model to score every training batch with a Fiedler-vector-based spectral criterion, dropping redundant samples under a preset ratio. Across CIFAR-10, Oxford-IIIT Pet, and Oxford-Flowers, it cuts training compute by up to 4× without accuracy loss."
-            data-detail-link="https://doi.org/10.1007/s10618-026-01215-w"
-            data-detail-link-label="Read paper via DOI →">
-            <div class="pub-content">
-              <h3 class="pub-title">Efficient Training of Deep Networks using Guided Spectral Data Selection: A Step Toward Learning What You Need</h3>
-              <p class="pub-authors"><strong>Mohammadreza Sharifi</strong>, Ahad Harati</p>
-              <p class="pub-venue">Data Mining and Knowledge Discovery (Springer Nature, Q1), Vol. 40, Issue 4, 2026</p>
-              <p class="pub-summary">Spectral data selection that cuts training compute up to 4× — published in DMKD (Q1).</p>
-              <div class="pub-links">
-                <a href="https://doi.org/10.1007/s10618-026-01215-w" rel="noopener noreferrer">DOI<span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="sep" aria-hidden="true">·</span>
-                <a href="https://arxiv.org/abs/2507.04269" rel="noopener noreferrer">arXiv<span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="sep" aria-hidden="true">·</span>
-                <a href="https://github.com/rezasharifi82/GSTDS" rel="noopener noreferrer">Code<span class="ext-arrow" aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </li>
-
-          <li class="pub-entry scroll-reveal"
-            data-detail-badge="IEEE ICCKE · 2025"
-            data-detail-title="Transformer-Gather, Fuzzy-Reconsider"
-            data-detail-sub="Mohammadreza Sharifi, Danial Ahmadzadeh"
-            data-detail="A two-stage hybrid entity-resolution framework: a pre-trained transformer gathers semantic candidates, then fuzzy string matching reconsiders matches syntactically. Deployed to link user-management CRM records with shared-hosting server records at ~0.97 recall on standard CPUs."
-            data-detail-link="https://doi.org/10.1109/ICCKE68588.2025.11273830"
-            data-detail-link-label="Read paper via IEEE DOI →">
-            <div class="pub-content">
-              <h3 class="pub-title">Transformer-Gather, Fuzzy-Reconsider: A Scalable Hybrid Framework for Entity Resolution</h3>
-              <p class="pub-authors"><strong>Mohammadreza Sharifi</strong>, Danial Ahmadzadeh</p>
-              <p class="pub-venue">2025 15th International Conference on Computer and Knowledge Engineering (IEEE ICCKE), 28–29 October 2025</p>
-              <p class="pub-summary">Entity resolution that reconciled a CRM and a live Kubernetes cluster — IEEE ICCKE 2025.</p>
-              <div class="pub-links">
-                <a href="https://doi.org/10.1109/ICCKE68588.2025.11273830" rel="noopener noreferrer">DOI<span class="ext-arrow" aria-hidden="true">↗</span></a>
-                <span class="sep" aria-hidden="true">·</span>
-                <a href="https://arxiv.org/abs/2509.17470" rel="noopener noreferrer">arXiv<span class="ext-arrow" aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </li>
-
-          <li class="pub-entry scroll-reveal"
-            data-detail-badge="Iranian AI Association · Oct 2026"
-            data-detail-title="COC-IA: Governing LLM Agents Through Context Operational Control"
-            data-detail-sub="Mohammadreza Sharifi, et al."
-            data-detail="Defines a per-action context operational control protocol for MCP-connected LLM agents paired with an RL-learned, risk-aware action policy. Bounds what context an agent may touch on shared-hosting servers and reduced technicians' debugging time in production."
-            data-detail-link="blog/posts/2026-12-11-governing-llm-agents.html"
-            data-detail-link-label="Read the COC-IA blog post →">
-            <div class="pub-content">
-              <h3 class="pub-title">COC-IA: Governing LLM Agents Through Context Operational Control</h3>
-              <!-- VERIFY: DOI pending -->
-              <p class="pub-authors"><strong>Mohammadreza Sharifi</strong>, et al.</p>
-              <p class="pub-venue">First National Conference of the Iranian Artificial Intelligence Association, October 2026</p>
-              <p class="pub-summary">A governance protocol and risk-aware policy for LLM agents that debug real servers.</p>
-            </div>
-          </li>
-        </ul>
-        <a class="more-link" href="publications.html">Full list with BibTeX &rarr;</a>
-      </div>
-    </section>
-
-    <section class="section" id="honors" aria-labelledby="heading-honors">
-      <div class="eyebrow" id="heading-honors">Honors</div>
-      <div class="section-body">
-        <p class="section-lead">Recognition is a byproduct of doing the unglamorous work carefully, year after year.</p>
-        <div class="card-grid card-grid-2">
-          <div class="honor-card scroll-reveal"
-            data-detail-badge="May 2026"
-            data-detail-title="Researcher — National Elites Foundation of Iran"
-            data-detail="Selected as a researcher by the National Elites Foundation of Iran in recognition of sustained research performance, first-author publications, and academic excellence.">
-            <span class="honor-badge">May 2026</span>
-            <h3 class="honor-title">Researcher — National Elites Foundation of Iran</h3>
-            <p class="honor-desc">Selected in recognition of sustained research performance and peer-reviewed publications.</p>
-            <span class="card-more">Details &rarr;</span>
-          </div>
-          <div class="honor-card scroll-reveal"
-            data-detail-badge="Feb 2026"
-            data-detail-title="Scientific Profile — GreenWeb"
-            data-detail="Selected by GreenWeb's leadership to shape its scientific direction, evaluate the research merit of its AI initiatives, and steer engineering projects toward science-driven solutions.">
-            <span class="honor-badge">Feb 2026</span>
-            <h3 class="honor-title">Scientific Profile — GreenWeb</h3>
-            <p class="honor-desc">Selected by company leadership to evaluate AI research merit and steer engineering toward science-driven solutions.</p>
-            <span class="card-more">Details &rarr;</span>
-          </div>
-          <div class="honor-card scroll-reveal"
-            data-detail-badge="Dec 2025"
-            data-detail-title="Outstanding Student Researcher — FUM"
-            data-detail="Named Outstanding Student Researcher of the Faculty of Engineering at Ferdowsi University of Mashhad, selected by the university's Scientific (Research) Deputy and awarded at the official ceremony.">
-            <span class="honor-badge">Dec 2025</span>
-            <h3 class="honor-title">Outstanding Student Researcher — FUM</h3>
-            <p class="honor-desc">Faculty of Engineering, Ferdowsi University of Mashhad — selected by the Scientific (Research) Deputy.</p>
-            <span class="card-more">Details &rarr;</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="blog" aria-labelledby="heading-blog">
-      <div class="eyebrow" id="heading-blog">Blog</div>
-      <div class="section-body">
-        <p class="section-lead">Writing is how I test whether I actually understand what I built — if a sentence hides behind jargon, the thought isn't finished yet.</p>
-        <ul class="post-list">
-          <li class="post-list-item scroll-reveal">
-            <a class="post-list-title" href="blog/posts/2026-12-11-governing-llm-agents.html">Governing LLM Agents: COC-IA</a>
-            <span class="post-list-meta">Dec 2026 · 7 min read · #llm-agents #governance #mcp</span>
-            <p class="post-list-teaser">An agent that debugs real servers needs fewer permissions, not more context — a protocol and a risk-aware policy for both.</p>
-          </li>
-          <li class="post-list-item scroll-reveal">
-            <a class="post-list-title" href="blog/posts/2026-12-04-learning-what-you-need.html">Learning What You Need: SALN to GSTDS</a>
-            <span class="post-list-meta">Dec 2026 · 8 min read · #data-selection #efficiency #spectral</span>
-            <p class="post-list-teaser">Two papers, three years, one question: can a model learn exactly what it needs from far less?</p>
-          </li>
-          <li class="post-list-item scroll-reveal">
-            <a class="post-list-title" href="blog/posts/2026-11-27-gateways-are-a-set.html">Gateways Are a Set, Not a Vector</a>
-            <span class="post-list-meta">Nov 2026 · 7 min read · #deep-rl #networking #equivariance</span>
-            <p class="post-list-teaser">Why the gateway-selection policy should ignore gateway order — and what changed when it did.</p>
-          </li>
-        </ul>
-        <a class="more-link" href="blog/index.html">All blog posts &rarr;</a>
-      </div>
-    </section>
-
-    <section class="section" id="quotes" aria-labelledby="heading-quotes">
-      <div class="eyebrow" id="heading-quotes">Quotes</div>
-      <div class="section-body">
-        <p class="section-lead">A single sentence read at the right time can outlast a dozen textbooks.</p>
-        <figure class="quote-card scroll-reveal"
-          data-detail-badge="Quote"
-          data-detail-title="Discipline is rarely enjoyable, but almost always profitable."
-          data-detail-sub="Darrin Patrick"
-          data-detail="A reminder I keep close during long debugging sessions, paper revisions, and late-night training runs: consistency beats bursts of motivation.">
-          <img src="assets/quotes/quote-1.jpg" alt="Discipline is rarely enjoyable, but almost always profitable — Darrin Patrick" width="1600" height="900" loading="lazy">
-          <figcaption class="quote-caption">"Discipline is rarely enjoyable, but almost always profitable." — Darrin Patrick</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section" id="fun-facts" aria-labelledby="heading-fun">
-      <div class="eyebrow" id="heading-fun">Fun facts</div>
-      <div class="section-body measure">
-        <p class="section-lead">Behind every clean repository and published PDF sits a trail of odd detours and late-night curiosities.</p>
-        <p class="empty-state">There will be fun facts soon.</p>
-      </div>
-    </section>
-
-    <section class="section" id="jokes" aria-labelledby="heading-jokes">
-      <div class="eyebrow" id="heading-jokes">Jokes</div>
-      <div class="section-body">
-        <p class="section-lead">A little mathematical humor along the way.</p>
-        <div class="joke-card scroll-reveal">
-          <p class="joke-text">You know why the Wright brothers were linearly independent? Because two of them had made a plane :)</p>
-          <span class="joke-tag">#linear_algebra</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="hobbies" aria-labelledby="heading-hobbies">
-      <div class="eyebrow" id="heading-hobbies">Hobbies</div>
-      <div class="section-body">
-        <p class="section-lead">Away from keyboards and papers, I recharge through sport, stillness, and sound.</p>
-        <div class="card-grid card-grid-2">
-          <article class="fun-card scroll-reveal"
-            data-detail-badge="Hobby · Football"
-            data-detail-title="Manchester United &amp; Football"
-            data-detail="A devoted Manchester United supporter. Beyond matchday emotions, I enjoy analyzing tactical pressing structures, transitions, and how space is created on the pitch.">
-            <span class="honor-badge">Football</span>
-            <h3 class="honor-title">Manchester United &amp; Football</h3>
-            <p class="honor-desc">Following Manchester United matchdays, tactical setups, and the rhythm of European football.</p>
-            <span class="card-more">Details &rarr;</span>
-          </article>
-
-          <article class="fun-card scroll-reveal"
-            data-detail-badge="Hobby · Music"
-            data-detail-title="Calm Classical Music"
-            data-detail="Quiet, unhurried classical pieces are my default soundtrack for reading papers, writing proofs, and late-night coding — clarity without distraction.">
-            <span class="honor-badge">Music</span>
-            <h3 class="honor-title">Calm Classical Music</h3>
-            <p class="honor-desc">Instrumental and calm classical compositions for deep reading, writing, and quiet evenings.</p>
-            <span class="card-more">Details &rarr;</span>
-          </article>
-
-          <article class="fun-card scroll-reveal" style="grid-column: 1 / -1;"
-            data-detail-badge="Hobby · Soundtrack &amp; Cinema"
-            data-detail-title="Music of The Odyssey (2026)"
-            data-detail="Drawn to mythic, sweeping orchestral scores — especially the music and atmosphere of The Odyssey (2026), where ancient voyage meets timeless acoustic scale.">
-            <img class="hobby-media" src="assets/gallery/odyssey-2026.jpg" alt="Editorial illustration inspired by The Odyssey (2026) and classical music" width="1376" height="768" loading="lazy">
-            <span class="honor-badge">Cinema &amp; Score · 2026</span>
-            <h3 class="honor-title">Music of <em>The Odyssey</em> (2026)</h3>
-            <p class="honor-desc">Sweeping orchestral storytelling and the mythic atmosphere of <em>The Odyssey</em> (2026).</p>
-            <span class="card-more">Details &rarr;</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="social" aria-labelledby="heading-social">
-      <div class="eyebrow" id="heading-social">Social</div>
-      <div class="section-body">
-        <p class="section-lead">Every inbox and profile below is real — pick whichever channel fits the conversation.</p>
-        <div class="social-grid">
-          <a class="social-card" href="https://github.com/rezasharifi82" rel="noopener noreferrer">
-            <img class="social-icon" src="assets/logos/github.svg" alt="GitHub" width="32" height="32">
-            <span class="social-meta"><span class="social-name">GitHub</span><span class="social-handle">rezasharifi82</span></span>
-          </a>
-          <a class="social-card" href="https://www.linkedin.com/in/maresha82" rel="noopener noreferrer">
-            <img class="social-icon" src="assets/logos/linkedin.jpeg" alt="LinkedIn" width="32" height="32">
-            <span class="social-meta"><span class="social-name">LinkedIn</span><span class="social-handle">in/maresha82</span></span>
-          </a>
-          <a class="social-card" href="https://x.com/maresha82" rel="noopener noreferrer">
-            <img class="social-icon" src="assets/logos/x.svg" alt="X" width="32" height="32">
-            <span class="social-meta"><span class="social-name">X (Twitter)</span><span class="social-handle">@maresha82</span></span>
-          </a>
-          <a class="social-card" href="https://t.me/maresha82" rel="noopener noreferrer">
-            <img class="social-icon" src="assets/logos/telegram.jpeg" alt="Telegram" width="32" height="32">
-            <span class="social-meta"><span class="social-name">Telegram</span><span class="social-handle">@maresha82</span></span>
-          </a>
-          <a class="social-card" href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener noreferrer">
-            <img class="social-icon" src="assets/logos/scholar.svg" alt="Google Scholar" width="32" height="32">
-            <span class="social-meta"><span class="social-name">Google Scholar</span><span class="social-handle">R2dc3msAAAAJ</span></span>
-          </a>
-          <a class="social-card" href="https://orcid.org/0009-0003-8059-4792" rel="noopener noreferrer">
-            <img class="social-icon" src="assets/logos/orcid.webp" alt="ORCID" width="32" height="32">
-            <span class="social-meta"><span class="social-name">ORCID</span><span class="social-handle">0009-0003-8059-4792</span></span>
-          </a>
-          <a class="social-card" href="https://www.researchgate.net/profile/Mohammadreza-Sharifi-7" rel="noopener noreferrer">
-            <img class="social-icon" src="assets/logos/rgate.jpg" alt="ResearchGate" width="32" height="32">
-            <span class="social-meta"><span class="social-name">ResearchGate</span><span class="social-handle">Mohammadreza-Sharifi-7</span></span>
-          </a>
-          <a class="social-card" href="mailto:sharifi.mohammadreza2002@gmail.com">
-            <img class="social-icon" src="assets/logos/gmail.svg" alt="Gmail" width="32" height="32">
-            <span class="social-meta"><span class="social-name">Gmail (Primary)</span><span class="social-handle">sharifi.mohammadreza2002@gmail.com</span></span>
-          </a>
-          <a class="social-card" href="mailto:sharifi.mohammadrezaa@gmail.com">
-            <img class="social-icon" src="assets/logos/gmail.svg" alt="Gmail" width="32" height="32">
-            <span class="social-meta"><span class="social-name">Gmail (Personal)</span><span class="social-handle">sharifi.mohammadrezaa@gmail.com</span></span>
-          </a>
-          <a class="social-card" href="mailto:mohammadreza.sharifi@studenti.unipd.it">
-            <img class="social-icon" src="assets/logos/padova.png" alt="University of Padova Email" width="32" height="32">
-            <span class="social-meta"><span class="social-name">University of Padova</span><span class="social-handle">mohammadreza.sharifi@studenti.unipd.it</span></span>
-          </a>
-          <a class="social-card" href="mailto:sharifi.mohammadreza@mail.um.ac.ir">
-            <img class="social-icon" src="assets/logos/ferdowsi.webp" alt="Ferdowsi University Email" width="32" height="32">
-            <span class="social-meta"><span class="social-name">Ferdowsi University</span><span class="social-handle">sharifi.mohammadreza@mail.um.ac.ir</span></span>
-          </a>
-          <a class="social-card" href="mailto:mr.sharifi@iranserver.com">
-            <img class="social-icon" src="assets/logos/greenweb.png" alt="GreenWeb / IranServer Email" width="32" height="32">
-            <span class="social-meta"><span class="social-name">GreenWeb / IranServer</span><span class="social-handle">mr.sharifi@iranserver.com</span></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="identity" aria-labelledby="heading-identity">
-      <div class="eyebrow" id="heading-identity">Visual Identity</div>
-      <div class="section-body">
-        <p class="section-lead">Flourished Calligraphic MS Monogram — Mohammadreza Sharifi's personal mark in deep navy and antique ivory.</p>
-        <div class="identity-showcase">
-          <div class="identity-stage is-playing">
-            <svg viewBox="0 0 200 200" width="120" height="120" role="img" aria-label="Flourished calligraphic MS monogram white-to-navy animation">
-              <defs>
-                <clipPath id="home-identity-clip">
-                  <rect class="stage-sweep-rect" x="0" y="0" width="0" height="200"/>
-                </clipPath>
-              </defs>
-              <path class="stage-base" d="M116.10196090064969 133.5327360645525Q115.02064730487407 133.3885609184491 113.1463704055297 132.9920792666647Q111.27209350618531 132.5955976148803 109.32572903378922 131.44219644605298Q107.37936456139312 130.28879527722566 106.00970067341068 127.94594915304518Q104.64003678542824 125.6031030288647 104.64003678542824 121.71037408407251Q104.64003678542824 117.24094455486666 106.47826989824677 111.87042036251447Q108.3165030110653 106.49989617016227 110.98374321397847 100.66080275297398Q113.65098341689165 94.8217093357857 116.10196090064969 89.12679106470083Q118.04832537304577 84.58527396244327 118.04832537304577 82.20638405173693Q118.04832537304577 79.82749414103058 116.2461360467531 79.82749414103058Q114.2276840013053 79.82749414103058 110.22682369693555 83.03539114183155Q106.2259633925658 86.24328814263254 100.96357055979115 92.73116971728618Q99.59390667180872 94.46127147052715 97.4312794802575 97.52499332522471Q95.26865228870628 100.58871517992227 92.81767480494824 104.3012251920852Q90.3666973211902 108.01373520424812 88.0238511970097 111.79833278946276Q85.68100507282921 115.58293037467739 83.91485953306238 118.7547835889525Q82.14871399329556 121.92663680322762 81.35575068972679 123.80091370257202Q80.41861224005459 126.03562846717494 79.19312349817557 126.86463555726958Q77.96763475629655 127.69364264736421 76.88632116052094 127.69364264736421Q75.94918271084873 127.69364264736421 75.30039455338337 127.18902963600226Q74.5795188228663 126.6844166246403 74.5795188228663 125.96354089412324Q74.5795188228663 125.53101545581299 74.79578154202142 125.24266516360616Q75.22830698033167 124.37761428698568 76.95840873357264 121.27784864576226Q78.68851048681361 118.17808300453885 80.99531282446824 113.05986531786763Q83.30211516212287 107.94164763119642 85.3926547806224 101.16541576433593Q86.04144293808776 99.07487614583643 86.72627488207898 96.33554836987156Q87.41110682607021 93.59622059390668 87.98780741048387 90.67667388531254Q88.56450799489753 87.75712717671838 88.96098964668191 85.19801833338278Q89.3574712984663 82.63890949004717 89.3574712984663 81.05298288290962Q89.3574712984663 78.52991782609985 88.49242042184581 77.34047287074668Q87.62736954522532 76.15102791539351 86.18561808419116 76.15102791539351Q84.59969147705363 76.15102791539351 82.58123943160581 77.52069180337595Q80.562787386158 78.8903556913584 78.4722477676585 81.48550832121985Q74.86786911507313 86.02702542347741 72.12854133910827 89.88371058174374Q69.38921356314339 93.74039574001009 67.1184550120146 97.56103711175058Q64.84769646088583 101.38167848349106 62.64902548280875 105.70693286659349Q60.45035450473168 110.03218724969592 57.99937702097363 115.40271144204812Q55.54839953721559 120.77323563440031 52.37654632294046 127.83781779346762Q51.871933311578516 128.99121896229494 50.68248835622535 129.4958319736569Q49.493043400872175 130.00044498501885 48.483817378148274 130.00044498501885Q47.474591355424366 130.00044498501885 46.825803197959004 129.5679195467086Q46.17701504049364 129.13539410839834 46.39327775964876 128.34243080482958Q47.97920436678632 125.81936574801982 49.92556883918242 122.0347681628052Q51.871933311578516 118.25017057759055 53.89038535702632 113.63656590228129Q55.90883740247412 109.02296122697203 57.783114301818514 104.04891868640422Q59.6573912011629 99.07487614583643 61.1351864487229 94.31709632442374Q62.612981696282894 89.55931650301108 63.47803257290339 85.37823726601205Q64.34308344952387 81.19715802901302 64.34308344952387 78.24156753389303Q64.34308344952387 72.69082440891157 62.00023732534339 70.31193449820523Q59.6573912011629 67.93304458749888 55.98092497552583 67.93304458749888Q52.736984188199 67.93304458749888 48.844255243406806 69.51897119463644Q44.95152629861462 71.104897801774 41.022753567296576 73.84422557773888Q37.09398083597853 76.58355335370376 33.633777329496574 80.04375686018571Q28.659734788928773 85.01779940075352 25.812275653386337 90.8568928179418Q22.9648165178439 96.69598623513008 22.9648165178439 102.6792547984218Q22.9648165178439 106.7161588893174 24.478655551929755 109.52757423833398Q25.992494586015606 112.33898958735057 28.479515856299507 113.78074104838471Q30.966537126583408 115.22249250941886 33.994215194755114 115.22249250941886Q37.09398083597853 115.22249250941886 39.79726482541755 113.67260968880714Q42.50054881485657 112.12272686819544 44.555044646830225 109.63570559791154Q46.60954047880388 107.14868432762763 47.762941647631195 104.37331276513692Q48.91634281645852 101.59794120264618 48.91634281645852 99.14696371888813Q48.91634281645852 97.05642410038863 47.762941647631195 95.68676021240618Q46.60954047880388 94.31709632442374 44.08647542199413 94.31709632442374Q43.7981251297873 94.31709632442374 43.473731051054614 94.3531401109496Q43.14933697232193 94.38918389747545 42.7888991070634 94.38918389747545H42.572636387908275Q42.06802337654632 94.38918389747545 41.63549793823608 94.20896496484619Q41.202972499925835 94.02874603221692 41.202972499925835 93.74039574001009Q41.202972499925835 93.45204544780326 41.959892016968766 93.09160758254473Q42.71681153401169 92.73116971728618 44.7352635794595 92.73116971728618Q47.97920436678632 92.73116971728618 49.60117476044974 94.64149040315642Q51.22314515411315 96.55181108902667 51.22314515411315 99.50740158414666Q51.22314515411315 102.39090450621495 49.745349906553145 105.41858257438666Q48.26755465899315 108.44626064255837 45.74448960218339 111.04141327241983Q43.221424545373644 113.63656590228129 40.08561511762437 115.22249250941886Q36.949805689875106 116.80841911655641 33.633777329496574 116.80841911655641Q29.741048384704385 116.80841911655641 26.388976237799994 115.00622979026373Q23.036904090895607 113.20404046397105 21.018452045447802 109.77988074401495Q19.0 106.35572102405885 19.0 101.59794120264618Q19.0 97.05642410038863 20.874276899344387 92.62303835770862Q22.74855379868878 88.18965261502862 25.740188080334633 84.26087988371057Q28.731822361980484 80.33210715239254 32.11993829541072 77.30442908422083Q35.8684920940995 73.91631315079059 40.04957133109852 71.5013794535584Q44.230650568097545 69.0864457563262 48.37568601857071 67.75282565486961Q52.52072146904388 66.41920555341304 56.125100121629245 66.41920555341304Q61.45958052745558 66.41920555341304 64.95582782046338 69.59105876768815Q68.45207511347118 72.76291198196327 68.45207511347118 79.82749414103058Q68.45207511347118 82.71099706309887 67.6591118099024 86.4235070752618Q66.86614850633362 90.13601708742473 65.784834910558 93.84852709958766Q64.7035213147824 97.56103711175058 63.694295292058506 100.44454003381887H63.83847043816192Q66.43362306802338 95.75884778545789 68.48811889999703 92.40677563855351Q70.5426147319707 89.05470349164912 72.6331543504702 86.17120056958083Q74.72369396896971 83.28769764751253 77.31884659883119 80.11584443323741Q79.55356136343411 77.44860423032424 82.4370642855024 75.86267762318668Q85.32056720757069 74.27675101604913 87.98780741048387 74.27675101604913Q90.3666973211902 74.27675101604913 92.02471150137947 75.86267762318668Q93.68272568156874 77.44860423032424 93.68272568156874 81.26924560206473Q93.68272568156874 81.70177104037498 93.68272568156874 81.99012133258181Q93.68272568156874 82.27847162478864 93.61063810851701 82.8551722092023Q92.96184995105165 89.77557922216619 90.87131033255214 96.44367972944912Q88.78077071405264 103.11178023673203 86.54605594944971 109.88801210359252Q88.78077071405264 106.42780859711057 92.60141208579311 101.09332819128423Q96.4220534575336 95.75884778545789 100.96357055979115 90.06392951437302Q106.51431368477262 83.14352250140911 111.2720935061853 79.68331899492716Q116.02987332759798 76.22311548844522 119.12963896882138 76.22311548844522Q123.02236791361358 76.22311548844522 123.02236791361358 80.9808953098579Q123.02236791361358 82.78308463615059 122.33753596962237 85.30614969296033Q121.65270402563115 87.82921474977009 120.210952564597 90.64063009878667Q118.62502595745943 93.81248331306179 116.7147052715892 97.95751876353496Q114.80438458571896 102.10255421400814 113.07428283247799 106.6440713162657Q111.34418107923702 111.18558841852325 110.22682369693555 115.54688658815154Q109.10946631463409 119.90818475777982 109.10946631463409 123.58465098341689Q109.10946631463409 127.54946750126079 110.94769942745262 129.964401198493Q112.78593254027115 132.37933489572518 117.3274496425287 132.37933489572518H117.75997508083896Q118.84128867661457 132.37933489572518 118.84128867661457 132.81186033403543Q118.84128867661457 133.10021062624224 118.12041294609749 133.38856091844906Q117.39953721558041 133.6769112106559 116.10196090064969 133.5327360645525Z"/>
-              <path class="stage-base" d="M139.3333827761132 131.87472188436323Q132.2688006170459 131.87472188436323 126.39366341333178 129.7841822658637Q120.51852620961763 127.69364264736421 116.91414755703227 123.62069476994276Q113.3097689044469 119.54774689252129 112.94933103918837 113.56447832922959Q112.80515589308494 111.11350084547153 113.74229434275713 108.15791035035153Q114.67943279242934 105.20231985523154 116.37349075914446 102.2827731466374Q118.06754872585958 99.36322643804326 120.41039485004006 97.02038031386277Q122.75324097422055 94.67753418968228 125.42048117713372 93.45204544780326Q125.63674389628883 93.30787030169984 126.10531312112494 93.23578272864813Q126.57388234596104 93.16369515559643 126.79014506511616 93.16369515559643Q127.2226705034264 93.16369515559643 127.2226705034264 93.37995787475155Q127.2226705034264 93.74039574001009 126.14135690765079 94.53335904357887Q123.11367883947909 96.9122489542852 121.167314367083 100.01201459550862Q119.14886232163519 103.11178023673203 118.13963629891128 106.6440713162657Q117.13041027618739 110.17636239579934 117.13041027618739 113.78074104838471Q117.13041027618739 118.03390785843544 118.96864338900593 121.09762971313299Q120.80687650182446 124.16135156783055 123.90664214304788 126.1437598267525Q127.00640778427129 128.12616808567446 130.9712243021152 129.06330653534667Q134.9360408199591 130.00044498501885 139.2612952030615 130.00044498501885Q144.0911625975259 130.00044498501885 148.81289863241273 128.91913138924323Q153.53463466729954 127.83781779346762 157.42736361209174 125.81936574801982Q163.41063217538345 122.6475125337447 166.90687946839125 117.96182028538374Q170.40312676139905 113.27612803702276 170.40312676139905 108.66252336171348Q170.40312676139905 106.21154587795544 169.3578569521493 103.97683111335252Q168.31258714289953 101.74211634874959 166.0057848052449 99.93992702245691Q164.27568305200393 98.57026313447447 161.78866178172 97.34477439259544Q159.30164051143612 96.11928565071642 156.52626894894541 94.9658844818891Q153.75089738645468 93.81248331306179 151.0836571835415 92.62303835770862Q148.41641698062836 91.43359340235546 146.39796493518054 90.06392951437302Q143.51446201311225 88.11756504197692 142.18084191165565 85.88285027737399Q140.84722181019907 83.64813551277106 140.84722181019907 81.41342074816814Q140.84722181019907 78.74618054525497 142.3971046308108 76.22311548844522Q143.9469874514225 73.70005043163547 146.6502714408615 71.6455545996618Q149.35355543030053 69.59105876768815 152.74167136373077 68.43765759886084Q155.69726185885077 67.42843157613694 159.19350915185856 66.85173099172329Q162.68975644486636 66.27503040730963 166.0778723782966 66.27503040730963Q168.88928772731322 66.27503040730963 171.4483965706488 66.67151205909401Q174.0075054139844 67.0679937108784 175.95386988638052 68.0772197336023Q178.40484737013855 69.23062090242962 179.70242368506928 71.14094158829985Q181.00000000000003 73.0512622741701 181.00000000000003 75.1418018926696Q181.00000000000003 78.0253048147379 178.40484737013855 80.18793200628912Q177.46770892046635 80.9088077368062 176.31430775163903 81.5215521077457Q175.16090658281172 82.13429647868521 173.57497997567418 82.56682191699545Q173.28662968346734 82.63890949004717 172.9261918182088 82.63890949004717Q172.06114094158832 82.63890949004717 172.06114094158832 82.13429647868521Q172.06114094158832 81.84594618647839 172.52971016642442 81.5215521077457Q172.99827939126052 81.19715802901302 173.9354178409327 81.12507045596132Q176.09804503248392 80.83672016375448 177.2154024147854 79.46705627577205Q178.33275979708685 78.09739238778961 178.33275979708685 76.29520306149692Q178.33275979708685 74.42092616215254 177.07122726868198 72.58269304933401Q175.8096947402771 70.74445993651547 173.21454211041564 69.48292740811058Q170.61938948055416 68.22139487970571 166.5824853896586 68.22139487970571Q164.27568305200393 68.22139487970571 161.5003114895132 68.72600789106767Q158.7249399270225 69.23062090242962 155.48099913969565 70.38402207125694Q151.51618262185175 71.75368595923936 148.88498620546443 74.42092616215254Q146.25378978907713 77.08816636506572 146.25378978907713 80.11584443323741Q146.25378978907713 81.9901213325818 147.515322317482 83.90044201845204Q148.77685484588687 85.81076270432229 151.58827019490346 87.54086445756326Q153.9671601056098 88.98261591859742 156.9948381737815 90.3883235931057Q160.0225162419532 91.79403126761399 163.12228188317664 93.19973894212228Q166.22204752440004 94.60544661663057 168.74511258120978 96.19137322376814Q172.70992909905368 98.64235070752618 174.44003085229465 101.45376605654276Q176.17013260553563 104.26518140555935 176.17013260553563 107.22077190067935Q176.17013260553563 110.6809754071613 174.11563677356196 114.1772227001691Q172.06114094158832 117.6734699931769 168.7451125812098 120.73719184787446Q165.42908422083127 123.80091370257202 161.46426770298734 126.17980361327835Q156.85066302767808 128.91913138924323 151.04761339701565 130.39692663680324Q145.24456376635322 131.87472188436323 139.3333827761132 131.87472188436323Z"/>
-              <g clip-path="url(#home-identity-clip)">
-                <path class="stage-fill" d="M116.10196090064969 133.5327360645525Q115.02064730487407 133.3885609184491 113.1463704055297 132.9920792666647Q111.27209350618531 132.5955976148803 109.32572903378922 131.44219644605298Q107.37936456139312 130.28879527722566 106.00970067341068 127.94594915304518Q104.64003678542824 125.6031030288647 104.64003678542824 121.71037408407251Q104.64003678542824 117.24094455486666 106.47826989824677 111.87042036251447Q108.3165030110653 106.49989617016227 110.98374321397847 100.66080275297398Q113.65098341689165 94.8217093357857 116.10196090064969 89.12679106470083Q118.04832537304577 84.58527396244327 118.04832537304577 82.20638405173693Q118.04832537304577 79.82749414103058 116.2461360467531 79.82749414103058Q114.2276840013053 79.82749414103058 110.22682369693555 83.03539114183155Q106.2259633925658 86.24328814263254 100.96357055979115 92.73116971728618Q99.59390667180872 94.46127147052715 97.4312794802575 97.52499332522471Q95.26865228870628 100.58871517992227 92.81767480494824 104.3012251920852Q90.3666973211902 108.01373520424812 88.0238511970097 111.79833278946276Q85.68100507282921 115.58293037467739 83.91485953306238 118.7547835889525Q82.14871399329556 121.92663680322762 81.35575068972679 123.80091370257202Q80.41861224005459 126.03562846717494 79.19312349817557 126.86463555726958Q77.96763475629655 127.69364264736421 76.88632116052094 127.69364264736421Q75.94918271084873 127.69364264736421 75.30039455338337 127.18902963600226Q74.5795188228663 126.6844166246403 74.5795188228663 125.96354089412324Q74.5795188228663 125.53101545581299 74.79578154202142 125.24266516360616Q75.22830698033167 124.37761428698568 76.95840873357264 121.27784864576226Q78.68851048681361 118.17808300453885 80.99531282446824 113.05986531786763Q83.30211516212287 107.94164763119642 85.3926547806224 101.16541576433593Q86.04144293808776 99.07487614583643 86.72627488207898 96.33554836987156Q87.41110682607021 93.59622059390668 87.98780741048387 90.67667388531254Q88.56450799489753 87.75712717671838 88.96098964668191 85.19801833338278Q89.3574712984663 82.63890949004717 89.3574712984663 81.05298288290962Q89.3574712984663 78.52991782609985 88.49242042184581 77.34047287074668Q87.62736954522532 76.15102791539351 86.18561808419116 76.15102791539351Q84.59969147705363 76.15102791539351 82.58123943160581 77.52069180337595Q80.562787386158 78.8903556913584 78.4722477676585 81.48550832121985Q74.86786911507313 86.02702542347741 72.12854133910827 89.88371058174374Q69.38921356314339 93.74039574001009 67.1184550120146 97.56103711175058Q64.84769646088583 101.38167848349106 62.64902548280875 105.70693286659349Q60.45035450473168 110.03218724969592 57.99937702097363 115.40271144204812Q55.54839953721559 120.77323563440031 52.37654632294046 127.83781779346762Q51.871933311578516 128.99121896229494 50.68248835622535 129.4958319736569Q49.493043400872175 130.00044498501885 48.483817378148274 130.00044498501885Q47.474591355424366 130.00044498501885 46.825803197959004 129.5679195467086Q46.17701504049364 129.13539410839834 46.39327775964876 128.34243080482958Q47.97920436678632 125.81936574801982 49.92556883918242 122.0347681628052Q51.871933311578516 118.25017057759055 53.89038535702632 113.63656590228129Q55.90883740247412 109.02296122697203 57.783114301818514 104.04891868640422Q59.6573912011629 99.07487614583643 61.1351864487229 94.31709632442374Q62.612981696282894 89.55931650301108 63.47803257290339 85.37823726601205Q64.34308344952387 81.19715802901302 64.34308344952387 78.24156753389303Q64.34308344952387 72.69082440891157 62.00023732534339 70.31193449820523Q59.6573912011629 67.93304458749888 55.98092497552583 67.93304458749888Q52.736984188199 67.93304458749888 48.844255243406806 69.51897119463644Q44.95152629861462 71.104897801774 41.022753567296576 73.84422557773888Q37.09398083597853 76.58355335370376 33.633777329496574 80.04375686018571Q28.659734788928773 85.01779940075352 25.812275653386337 90.8568928179418Q22.9648165178439 96.69598623513008 22.9648165178439 102.6792547984218Q22.9648165178439 106.7161588893174 24.478655551929755 109.52757423833398Q25.992494586015606 112.33898958735057 28.479515856299507 113.78074104838471Q30.966537126583408 115.22249250941886 33.994215194755114 115.22249250941886Q37.09398083597853 115.22249250941886 39.79726482541755 113.67260968880714Q42.50054881485657 112.12272686819544 44.555044646830225 109.63570559791154Q46.60954047880388 107.14868432762763 47.762941647631195 104.37331276513692Q48.91634281645852 101.59794120264618 48.91634281645852 99.14696371888813Q48.91634281645852 97.05642410038863 47.762941647631195 95.68676021240618Q46.60954047880388 94.31709632442374 44.08647542199413 94.31709632442374Q43.7981251297873 94.31709632442374 43.473731051054614 94.3531401109496Q43.14933697232193 94.38918389747545 42.7888991070634 94.38918389747545H42.572636387908275Q42.06802337654632 94.38918389747545 41.63549793823608 94.20896496484619Q41.202972499925835 94.02874603221692 41.202972499925835 93.74039574001009Q41.202972499925835 93.45204544780326 41.959892016968766 93.09160758254473Q42.71681153401169 92.73116971728618 44.7352635794595 92.73116971728618Q47.97920436678632 92.73116971728618 49.60117476044974 94.64149040315642Q51.22314515411315 96.55181108902667 51.22314515411315 99.50740158414666Q51.22314515411315 102.39090450621495 49.745349906553145 105.41858257438666Q48.26755465899315 108.44626064255837 45.74448960218339 111.04141327241983Q43.221424545373644 113.63656590228129 40.08561511762437 115.22249250941886Q36.949805689875106 116.80841911655641 33.633777329496574 116.80841911655641Q29.741048384704385 116.80841911655641 26.388976237799994 115.00622979026373Q23.036904090895607 113.20404046397105 21.018452045447802 109.77988074401495Q19.0 106.35572102405885 19.0 101.59794120264618Q19.0 97.05642410038863 20.874276899344387 92.62303835770862Q22.74855379868878 88.18965261502862 25.740188080334633 84.26087988371057Q28.731822361980484 80.33210715239254 32.11993829541072 77.30442908422083Q35.8684920940995 73.91631315079059 40.04957133109852 71.5013794535584Q44.230650568097545 69.0864457563262 48.37568601857071 67.75282565486961Q52.52072146904388 66.41920555341304 56.125100121629245 66.41920555341304Q61.45958052745558 66.41920555341304 64.95582782046338 69.59105876768815Q68.45207511347118 72.76291198196327 68.45207511347118 79.82749414103058Q68.45207511347118 82.71099706309887 67.6591118099024 86.4235070752618Q66.86614850633362 90.13601708742473 65.784834910558 93.84852709958766Q64.7035213147824 97.56103711175058 63.694295292058506 100.44454003381887H63.83847043816192Q66.43362306802338 95.75884778545789 68.48811889999703 92.40677563855351Q70.5426147319707 89.05470349164912 72.6331543504702 86.17120056958083Q74.72369396896971 83.28769764751253 77.31884659883119 80.11584443323741Q79.55356136343411 77.44860423032424 82.4370642855024 75.86267762318668Q85.32056720757069 74.27675101604913 87.98780741048387 74.27675101604913Q90.3666973211902 74.27675101604913 92.02471150137947 75.86267762318668Q93.68272568156874 77.44860423032424 93.68272568156874 81.26924560206473Q93.68272568156874 81.70177104037498 93.68272568156874 81.99012133258181Q93.68272568156874 82.27847162478864 93.61063810851701 82.8551722092023Q92.96184995105165 89.77557922216619 90.87131033255214 96.44367972944912Q88.78077071405264 103.11178023673203 86.54605594944971 109.88801210359252Q88.78077071405264 106.42780859711057 92.60141208579311 101.09332819128423Q96.4220534575336 95.75884778545789 100.96357055979115 90.06392951437302Q106.51431368477262 83.14352250140911 111.2720935061853 79.68331899492716Q116.02987332759798 76.22311548844522 119.12963896882138 76.22311548844522Q123.02236791361358 76.22311548844522 123.02236791361358 80.9808953098579Q123.02236791361358 82.78308463615059 122.33753596962237 85.30614969296033Q121.65270402563115 87.82921474977009 120.210952564597 90.64063009878667Q118.62502595745943 93.81248331306179 116.7147052715892 97.95751876353496Q114.80438458571896 102.10255421400814 113.07428283247799 106.6440713162657Q111.34418107923702 111.18558841852325 110.22682369693555 115.54688658815154Q109.10946631463409 119.90818475777982 109.10946631463409 123.58465098341689Q109.10946631463409 127.54946750126079 110.94769942745262 129.964401198493Q112.78593254027115 132.37933489572518 117.3274496425287 132.37933489572518H117.75997508083896Q118.84128867661457 132.37933489572518 118.84128867661457 132.81186033403543Q118.84128867661457 133.10021062624224 118.12041294609749 133.38856091844906Q117.39953721558041 133.6769112106559 116.10196090064969 133.5327360645525Z"/>
-                <path class="stage-fill" d="M139.3333827761132 131.87472188436323Q132.2688006170459 131.87472188436323 126.39366341333178 129.7841822658637Q120.51852620961763 127.69364264736421 116.91414755703227 123.62069476994276Q113.3097689044469 119.54774689252129 112.94933103918837 113.56447832922959Q112.80515589308494 111.11350084547153 113.74229434275713 108.15791035035153Q114.67943279242934 105.20231985523154 116.37349075914446 102.2827731466374Q118.06754872585958 99.36322643804326 120.41039485004006 97.02038031386277Q122.75324097422055 94.67753418968228 125.42048117713372 93.45204544780326Q125.63674389628883 93.30787030169984 126.10531312112494 93.23578272864813Q126.57388234596104 93.16369515559643 126.79014506511616 93.16369515559643Q127.2226705034264 93.16369515559643 127.2226705034264 93.37995787475155Q127.2226705034264 93.74039574001009 126.14135690765079 94.53335904357887Q123.11367883947909 96.9122489542852 121.167314367083 100.01201459550862Q119.14886232163519 103.11178023673203 118.13963629891128 106.6440713162657Q117.13041027618739 110.17636239579934 117.13041027618739 113.78074104838471Q117.13041027618739 118.03390785843544 118.96864338900593 121.09762971313299Q120.80687650182446 124.16135156783055 123.90664214304788 126.1437598267525Q127.00640778427129 128.12616808567446 130.9712243021152 129.06330653534667Q134.9360408199591 130.00044498501885 139.2612952030615 130.00044498501885Q144.0911625975259 130.00044498501885 148.81289863241273 128.91913138924323Q153.53463466729954 127.83781779346762 157.42736361209174 125.81936574801982Q163.41063217538345 122.6475125337447 166.90687946839125 117.96182028538374Q170.40312676139905 113.27612803702276 170.40312676139905 108.66252336171348Q170.40312676139905 106.21154587795544 169.3578569521493 103.97683111335252Q168.31258714289953 101.74211634874959 166.0057848052449 99.93992702245691Q164.27568305200393 98.57026313447447 161.78866178172 97.34477439259544Q159.30164051143612 96.11928565071642 156.52626894894541 94.9658844818891Q153.75089738645468 93.81248331306179 151.0836571835415 92.62303835770862Q148.41641698062836 91.43359340235546 146.39796493518054 90.06392951437302Q143.51446201311225 88.11756504197692 142.18084191165565 85.88285027737399Q140.84722181019907 83.64813551277106 140.84722181019907 81.41342074816814Q140.84722181019907 78.74618054525497 142.3971046308108 76.22311548844522Q143.9469874514225 73.70005043163547 146.6502714408615 71.6455545996618Q149.35355543030053 69.59105876768815 152.74167136373077 68.43765759886084Q155.69726185885077 67.42843157613694 159.19350915185856 66.85173099172329Q162.68975644486636 66.27503040730963 166.0778723782966 66.27503040730963Q168.88928772731322 66.27503040730963 171.4483965706488 66.67151205909401Q174.0075054139844 67.0679937108784 175.95386988638052 68.0772197336023Q178.40484737013855 69.23062090242962 179.70242368506928 71.14094158829985Q181.00000000000003 73.0512622741701 181.00000000000003 75.1418018926696Q181.00000000000003 78.0253048147379 178.40484737013855 80.18793200628912Q177.46770892046635 80.9088077368062 176.31430775163903 81.5215521077457Q175.16090658281172 82.13429647868521 173.57497997567418 82.56682191699545Q173.28662968346734 82.63890949004717 172.9261918182088 82.63890949004717Q172.06114094158832 82.63890949004717 172.06114094158832 82.13429647868521Q172.06114094158832 81.84594618647839 172.52971016642442 81.5215521077457Q172.99827939126052 81.19715802901302 173.9354178409327 81.12507045596132Q176.09804503248392 80.83672016375448 177.2154024147854 79.46705627577205Q178.33275979708685 78.09739238778961 178.33275979708685 76.29520306149692Q178.33275979708685 74.42092616215254 177.07122726868198 72.58269304933401Q175.8096947402771 70.74445993651547 173.21454211041564 69.48292740811058Q170.61938948055416 68.22139487970571 166.5824853896586 68.22139487970571Q164.27568305200393 68.22139487970571 161.5003114895132 68.72600789106767Q158.7249399270225 69.23062090242962 155.48099913969565 70.38402207125694Q151.51618262185175 71.75368595923936 148.88498620546443 74.42092616215254Q146.25378978907713 77.08816636506572 146.25378978907713 80.11584443323741Q146.25378978907713 81.9901213325818 147.515322317482 83.90044201845204Q148.77685484588687 85.81076270432229 151.58827019490346 87.54086445756326Q153.9671601056098 88.98261591859742 156.9948381737815 90.3883235931057Q160.0225162419532 91.79403126761399 163.12228188317664 93.19973894212228Q166.22204752440004 94.60544661663057 168.74511258120978 96.19137322376814Q172.70992909905368 98.64235070752618 174.44003085229465 101.45376605654276Q176.17013260553563 104.26518140555935 176.17013260553563 107.22077190067935Q176.17013260553563 110.6809754071613 174.11563677356196 114.1772227001691Q172.06114094158832 117.6734699931769 168.7451125812098 120.73719184787446Q165.42908422083127 123.80091370257202 161.46426770298734 126.17980361327835Q156.85066302767808 128.91913138924323 151.04761339701565 130.39692663680324Q145.24456376635322 131.87472188436323 139.3333827761132 131.87472188436323Z"/>
-              </g>
-            </svg>
-          </div>
-          <div>
-            <p>A modern, flourished calligraphic "MS" monogram in deep navy (<code>#172B45</code>) and antique ivory (<code>#F1EBDD</code>) across the navbar, favicons, papers, and stationery. On page load, the white monogram fills smoothly in deep navy.</p>
-            <div class="identity-actions">
-              <button type="button" class="copy-bibtex identity-replay-btn">Replay coloring animation</button>
-              <a href="gallery.html">View in Gallery</a>
-              <span class="sep" aria-hidden="true">·</span>
-              <a href="assets/logo-symbol.svg" download>Symbol SVG</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact" aria-labelledby="heading-contact">
-      <div class="eyebrow" id="heading-contact">Contact</div>
-      <div class="section-body measure">
-        <p class="section-lead">If something here sparked a question, an email is always welcome.</p>
-        <p>The fastest way to reach me is my Gmail inbox — I read it daily. If you're writing about research, tell me which paper or post brought you here; it saves a round trip.</p>
-        <div class="contact-actions">
-          <a class="btn-primary" href="mailto:sharifi.mohammadreza2002@gmail.com">sharifi.mohammadreza2002@gmail.com <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p>© <span id="copyright-year">2026</span> Mohammadreza Sharifi</p>
-    <p class="colophon">Built by hand — no template. Set in Newsreader and IBM Plex Mono.</p>
-    <p class="footer-links">
-      <a href="https://t.me/maresha82" rel="noopener noreferrer">Telegram<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://x.com/maresha82" rel="noopener noreferrer">X<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://github.com/rezasharifi82" rel="noopener noreferrer">GitHub<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://www.linkedin.com/in/maresha82" rel="noopener noreferrer">LinkedIn<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener noreferrer">Scholar<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://orcid.org/0009-0003-8059-4792" rel="noopener noreferrer">ORCID<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://www.researchgate.net/profile/Mohammadreza-Sharifi-7" rel="noopener noreferrer">ResearchGate<span class="ext-arrow" aria-hidden="true">↗</span></a>
-    </p>
-  </footer>
-  <script src="js/main.js" defer></script>
+<footer class="site-footer"><div class="wrap"><p>© 2026 Mohammadreza Sharifi · <a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></p><p class="colophon">Set in Newsreader and IBM Plex Mono on navy and ivory. Hand-built, no template.</p><nav class="footer-links" aria-label="Profiles"><a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener noreferrer">Scholar</a><a href="https://orcid.org/0009-0003-8059-4792" rel="noopener noreferrer">ORCID</a><a href="https://github.com/rezasharifi82" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/maresha82" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/maresha82" rel="noopener noreferrer">X</a><a href="https://t.me/maresha82" rel="noopener noreferrer">Telegram</a><a href="https://www.researchgate.net/profile/Mohammadreza-Sharifi-7" rel="noopener noreferrer">ResearchGate</a></nav></div></footer><script src="/js/main.js" defer></script>
 </body>
 </html>

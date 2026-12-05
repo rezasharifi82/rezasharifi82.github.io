@@ -1,0 +1,34 @@
+/* Print: quiet paper. Tuned for the CV but safe on every page. */
+@media print {
+  :root {
+    --paper: #FFFFFF;
+    --paper-raised: #FFFFFF;
+    --ink: #172B45;
+    --ink-muted: #3b4a5c;
+    --hairline: #B9B2A4;
+  }
+  html { background: #fff; }
+  body { font-size: 10.5pt; line-height: 1.4; color: #172B45; background: #fff; }
+  a { color: #172B45; text-decoration: none; }
+  .site-header, .theme-toggle, .skip-link, .site-footer .footer-links,
+  .breadcrumbs, .btn, .filter-bar, .cv-actions, .article-footer, .post-nav,
+  .reveal { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .site-footer { border-top: 1px solid #B9B2A4; }
+  main { padding: 0; }
+  .wrap, .reading { max-width: none; padding: 0; }
+  .section { break-inside: avoid; margin-top: 1.1rem; padding-top: 0.7rem; }
+  .cv-entry, .pub-row, .timeline-row, .news-line, .post-row { break-inside: avoid; }
+  .cv-layout { display: block; }
+  .cv-side { margin-top: 1rem; }
+  .cv-side h2 { break-after: avoid; }
+  h1 { font-size: 20pt; }
+  h2 { font-size: 13pt; }
+  h3 { font-size: 11pt; }
+  .hero-portrait, .photo-strip, .about-side, .colophon-mark { display: none !important; }
+  details { border: 0; }
+  details > summary { display: none; }
+  details .details-body, details .abstract { display: block !important; }
+  pre { border: 1px solid #B9B2A4; background: #fff; white-space: pre-wrap; }
+  @page { margin: 16mm 15mm; }
+}

@@ -1,94 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Blog — Mohammadreza Sharifi</title>
-  <meta name="description" content="Notes on data selection, entity resolution, and governing LLM agents — from papers that shipped to production.">
-  <meta name="author" content="Mohammadreza Sharifi">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://mrsharifi.me/blog/index.html">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="manifest" href="../site.webmanifest">
-  <meta property="og:site_name" content="Mohammadreza Sharifi">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Writing — Mohammadreza Sharifi">
-  <meta property="og:description" content="Notes on data selection, entity resolution, and governing LLM agents — from papers that shipped to production.">
-  <meta property="og:url" content="https://mrsharifi.me/blog/index.html">
-  <meta property="og:image" content="https://mrsharifi.me/assets/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@maresha82">
-  <meta name="twitter:creator" content="@maresha82">
-  <meta name="twitter:title" content="Writing — Mohammadreza Sharifi">
-  <meta name="twitter:description" content="Notes on data selection, entity resolution, and governing LLM agents — from papers that shipped to production.">
-  <meta name="twitter:image" content="https://mrsharifi.me/assets/og-image.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Plus+Jakarta+Sans:ital,wght@0,200;0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing — Mohammadreza Sharifi</title>
+<meta name="description" content="Notes on data selection, entity resolution, equivariant RL, and governing LLM agents — essays behind the papers, newest first.">
+<meta name="author" content="Mohammadreza Sharifi">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#172B45">
+<link rel="canonical" href="https://mrsharifi.me/blog/index.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plexmono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/print.css" media="print">
+<link rel="alternate" type="application/rss+xml" title="Mohammadreza Sharifi — RSS" href="https://mrsharifi.me/rss.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mohammadreza Sharifi">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Writing — Mohammadreza Sharifi">
+<meta property="og:description" content="Notes on data selection, entity resolution, equivariant RL, and governing LLM agents — essays behind the papers, newest first.">
+<meta property="og:url" content="https://mrsharifi.me/blog/index.html">
+<meta property="og:image" content="https://mrsharifi.me/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohammadreza Sharifi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@maresha82">
+<meta name="twitter:creator" content="@maresha82">
+<meta name="twitter:title" content="Writing — Mohammadreza Sharifi">
+<meta name="twitter:description" content="Notes on data selection, entity resolution, equivariant RL, and governing LLM agents — essays behind the papers, newest first.">
+<meta name="twitter:image" content="https://mrsharifi.me/assets/og-image.png">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://mrsharifi.me/#person","name":"Mohammadreza Sharifi","alternateName":"Reza Sharifi","url":"https://mrsharifi.me/","jobTitle":"M.Sc. Student in Computer Science","description":"ML systems researcher: spectral data selection, entity resolution, permutation-equivariant RL, LLM-agent governance.","email":"mailto:sharifi.mohammadreza2002@gmail.com","affiliation":{"@type":"CollegeOrUniversity","name":"University of Padova"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Ferdowsi University of Mashhad"},{"@type":"Organization","name":"GreenWeb / IranServer"}],"knowsLanguage":["en","fa"],"sameAs":["https://scholar.google.com/citations?user=R2dc3msAAAAJ","https://orcid.org/0009-0003-8059-4792","https://github.com/rezasharifi82","https://www.linkedin.com/in/maresha82","https://x.com/maresha82","https://t.me/maresha82"]},{"@type":"WebSite","@id":"https://mrsharifi.me/#website","url":"https://mrsharifi.me/","name":"Mohammadreza Sharifi","publisher":{"@id":"https://mrsharifi.me/#person"},"inLanguage":"en"},{"@type":"Blog","@id":"https://mrsharifi.me/blog/index.html#blog","url":"https://mrsharifi.me/blog/index.html","name":"Writing — Mohammadreza Sharifi","blogPost":[{"@type":"BlogPosting","headline":"Governing LLM Agents: COC-IA","url":"https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html"},{"@type":"BlogPosting","headline":"Learning What You Need: SALN to GSTDS","url":"https://mrsharifi.me/blog/posts/2026-12-04-learning-what-you-need.html"},{"@type":"BlogPosting","headline":"Gateways Are a Set, Not a Vector","url":"https://mrsharifi.me/blog/posts/2026-11-27-gateways-are-a-set.html"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://mrsharifi.me/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://mrsharifi.me/blog/index.html"}]}]}</script>
 </head>
 <body>
-  <nav class="site-nav" aria-label="Main">
-    <div class="nav-inner">
-      <a class="wordmark" href="../index.html">Mohammadreza Sharifi</a>
-      <a href="../news.html">News</a>
-      <a href="../publications.html">Publications</a>
-      <a href="../blog/index.html" aria-current="page">Blog</a>
-      <a href="../gallery.html">Gallery</a>
-      <a href="../jokes.html">Jokes</a>
-      <a href="../hobbies.html">Hobbies</a>
-      <a href="../social.html">Social</a>
-      <a href="../about.html">About</a>
-      <a href="../cv.html">CV</a>
-    </div>
-  </nav>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap"><a class="brand" href="/"><img class="brand-mark" src="/assets/logo-symbol.svg" alt="" width="24" height="24" aria-hidden="true"><span>Mohammadreza Sharifi</span></a><nav class="nav-links" aria-label="Primary"><a href="/publications.html">Publications</a><a href="/blog/index.html" aria-current="page">Writing</a><a href="/about.html">About</a><a href="/cv.html">CV</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg><span>Theme</span></button></nav></div></header>
 
-  <main class="container">
-    <header class="page-header">
-      <h1>Blog</h1>
-      <p class="page-intro">Longer-form notes on the papers, the engineering behind them, and what broke along the way. Newest first.</p>
-    </header>
+<main id="main"><div class="wrap">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Writing</span></nav>
+  <header class="page-head"><h1>Writing</h1>
+    <p class="section-intro">Longer-form notes on the papers, the engineering behind them, and what broke along the way. Newest first.</p></header>
+  <h2 class="year-head">2026</h2>
+  <ul class="post-list"><li class="post-row"><h3 class="post-title"><a href="/blog/posts/2026-12-11-governing-llm-agents.html">Governing LLM Agents: COC-IA</a></h3><p class="post-meta">11 December 2026 · 7 min · #llm-agents #governance #mcp</p><p class="post-teaser">An agent that debugs real servers needs fewer permissions, not more context — a protocol and a risk-aware policy for both.</p></li><li class="post-row"><h3 class="post-title"><a href="/blog/posts/2026-12-04-learning-what-you-need.html">Learning What You Need: SALN to GSTDS</a></h3><p class="post-meta">4 December 2026 · 8 min · #data-selection #efficiency #spectral</p><p class="post-teaser">Two papers, three years, one question: can a model learn exactly what it needs from far less?</p></li><li class="post-row"><h3 class="post-title"><a href="/blog/posts/2026-11-27-gateways-are-a-set.html">Gateways Are a Set, Not a Vector</a></h3><p class="post-meta">27 November 2026 · 7 min · #deep-rl #networking #equivariance</p><p class="post-teaser">Why the gateway-selection policy should ignore gateway order — and what changed when it did.</p></li></ul>
+</div></main>
 
-    <section class="section" aria-labelledby="heading-posts">
-      <div class="eyebrow" id="heading-posts">Posts</div>
-      <div class="section-body">
-        <ul class="post-list">
-          <li class="post-list-item">
-            <a class="post-list-title" href="posts/2026-12-11-governing-llm-agents.html">Governing LLM Agents: COC-IA</a>
-            <span class="post-list-meta">Dec 2026 · 7 min read · #llm-agents #governance #mcp</span>
-            <p class="post-list-teaser">An agent that debugs real servers needs fewer permissions, not more context — a protocol and a risk-aware policy for both.</p>
-          </li>
-          <li class="post-list-item">
-            <a class="post-list-title" href="posts/2026-12-04-learning-what-you-need.html">Learning What You Need: SALN to GSTDS</a>
-            <span class="post-list-meta">Dec 2026 · 8 min read · #data-selection #efficiency #spectral</span>
-            <p class="post-list-teaser">Two papers, three years, one question: can a model learn exactly what it needs from far less?</p>
-          </li>
-          <li class="post-list-item">
-            <a class="post-list-title" href="posts/2026-11-27-gateways-are-a-set.html">Gateways Are a Set, Not a Vector</a>
-            <span class="post-list-meta">Nov 2026 · 7 min read · #deep-rl #networking #equivariance</span>
-            <p class="post-list-teaser">Why the gateway-selection policy should ignore gateway order — and what changed when it did.</p>
-          </li>
-        </ul>
-        <p class="empty-state" hidden>Nothing published yet — the first post is written and waiting for a final read.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <p>© <span id="copyright-year">2026</span> Mohammadreza Sharifi</p>
-    <p class="colophon">Built by hand — no template. Set in Newsreader and IBM Plex Mono.</p>
-    <p class="footer-links">
-      <a href="https://x.com/maresha82" rel="noopener noreferrer">X<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://github.com/rezasharifi82" rel="noopener noreferrer">GitHub<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://www.linkedin.com/in/maresha82" rel="noopener noreferrer">LinkedIn<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener noreferrer">Scholar<span class="ext-arrow" aria-hidden="true">↗</span></a> ·
-      <a href="https://orcid.org/0009-0003-8059-4792" rel="noopener noreferrer">ORCID<span class="ext-arrow" aria-hidden="true">↗</span></a>
-    </p>
-  </footer>
-  <script src="../js/main.js" defer></script>
+<footer class="site-footer"><div class="wrap"><p>© 2026 Mohammadreza Sharifi · <a href="/rss.xml">RSS</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a></p><p class="colophon">Set in Newsreader and IBM Plex Mono on navy and ivory. Hand-built, no template.</p><nav class="footer-links" aria-label="Profiles"><a href="https://scholar.google.com/citations?user=R2dc3msAAAAJ" rel="noopener noreferrer">Scholar</a><a href="https://orcid.org/0009-0003-8059-4792" rel="noopener noreferrer">ORCID</a><a href="https://github.com/rezasharifi82" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/maresha82" rel="noopener noreferrer">LinkedIn</a><a href="https://x.com/maresha82" rel="noopener noreferrer">X</a><a href="https://t.me/maresha82" rel="noopener noreferrer">Telegram</a><a href="https://www.researchgate.net/profile/Mohammadreza-Sharifi-7" rel="noopener noreferrer">ResearchGate</a></nav></div></footer><script src="/js/main.js" defer></script>
 </body>
 </html>

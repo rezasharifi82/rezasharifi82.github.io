@@ -1,0 +1,115 @@
+# Mohammadreza Sharifi — full site text
+
+> Complete, plain-text edition for language models: bio, all publications with abstracts, all writing, and CV essentials.
+
+## Bio
+
+I'm a Computer Science M.Sc. student at the University of Padova. My work sits where machine learning meets the parts of a system nobody demos: which data a model is allowed to learn from, how records are reconciled between a CRM and a Kubernetes cluster, and how much freedom an LLM agent has when it debugs a customer's server.
+
+I finished a B.Sc. in Computer Engineering at Ferdowsi University of Mashhad, where I led the visual-perception team of a humanoid robot built to interact with children with autism. Detecting keratoconus from real clinical data at Mashhad Central Hospital taught me that data quality beats model novelty. Nearly three years in GreenWeb's SRE department turned that lesson into production systems: entity resolution (IEEE ICCKE 2025), LLM-agent governance (COC-IA 2026), and permutation-equivariant RL for traffic engineering (IEEE ICCKE 2026). My spectral data-selection line — SALN (2024) to GSTDS (2026), in Data Mining and Knowledge Discovery (Q1) — asks one question: can a model learn exactly what it needs, from far less?
+
+## Publications
+
+### Efficient Training of Deep Networks using Guided Spectral Data Selection: A Step Toward Learning What You Need
+
+Authors: Mohammadreza Sharifi, Ahad Harati
+Venue: Data Mining and Knowledge Discovery
+Date: 2026
+DOI: https://doi.org/10.1007/s10618-026-01215-w
+arXiv: https://arxiv.org/abs/2507.04269
+URL: https://mrsharifi.me/publications/gstds.html
+
+Up to 4× less training compute with no accuracy loss, by scoring each batch with a Fiedler-vector spectral criterion.
+
+Abstract: GSTDS uses an off-the-shelf pre-trained reference model to score every training batch with a Fiedler-vector-based spectral criterion, then drops the filtered portion of each batch under a preset ratio. Across CIFAR-10, Oxford-IIIT Pet and Oxford-Flowers it cuts training compute by up to 4× without accuracy loss, and outperforms standard training and JEST when compute is limited.
+
+### Transformer-Gather, Fuzzy-Reconsider: A Scalable Hybrid Framework for Entity Resolution
+
+Authors: Mohammadreza Sharifi, Danial Ahmadzadeh
+Venue: 2025 15th International Conference on Computer and Knowledge Engineering (IEEE ICCKE)
+Date: 2025-10
+DOI: https://doi.org/10.1109/ICCKE68588.2025.11273830
+arXiv: https://arxiv.org/abs/2509.17470
+URL: https://mrsharifi.me/publications/entity-resolution.html
+
+A transformer gathers semantic candidates, fuzzy matching reconsiders them; deployed to reconcile a CRM and a live Kubernetes cluster at ≈0.97 recall on CPUs.
+
+Abstract: A hybrid entity-resolution framework: a pre-trained language model encodes records into semantic embeddings and gathers candidates, then a fuzzy string-matching stage reconsiders the classification syntactically. Applied to linking a real user-management database with shared-hosting server records, it kept ~0.97 retrieval recall on standard CPUs.
+
+### Gateways Are a Set, Not a Vector: Permutation-Equivariant Reinforcement Learning for SLA-Differentiated Overlay Traffic Engineering
+
+Authors: Mohammadreza Sharifi, Koroush Norouzi, Hossein Nikdel
+Venue: International Conference on Computer and Knowledge Engineering (IEEE ICCKE 2026)
+Date: 2026-10
+URL: https://mrsharifi.me/publications/gateways.html
+
+A permutation-equivariant RL policy for SLA-aware gateway selection cut VIP SLA violations from 7.75% to 0.0069% across 16 gateways.
+
+Abstract: Multi-tenant overlay networks carry latency-critical VIP requests and latency-tolerant bulk transfers over one pool of ingress gateways. Production schedulers such as WCMP split traffic by capacity alone and cannot see per-class latency budgets, heterogeneous gateway delay, or gateway failure. We formulate SLA-differentiated gateway traffic engineering as a permutation-invariant Markov decision process and solve it with PPO using a DeepSets encoder (PPO-Invariant). Across 16 gateways under non-preemptive priority queuing, PPO-Invariant drops VIP SLA violations from 7.75% (WCMP) to 0.0069%, while an equivalent non-invariant baseline shows no significant gain.
+
+### COC-IA: Governing LLM Agents Through Context Operational Control
+
+Authors: Mohammadreza Sharifi
+Venue: First National Conference of the Iranian Artificial Intelligence Association
+Date: 2026-10
+URL: https://mrsharifi.me/publications/coc-ia.html
+
+Bounds what context an LLM agent may touch per action, pairing a protocol with a risk-aware RL policy; reduced technicians' debugging time in production.
+
+Abstract: COC-IA defines a context operational control protocol for MCP-connected LLM agents, paired with a reinforcement-learned, risk-aware action policy. Built for agents that diagnose customers on shared-hosting servers, it bounds what context an agent may touch per action and reduced technicians' debugging time in production.
+
+### Optimizing Data Curation through Spectral Analysis and Joint Batch Selection (SALN)
+
+Authors: Mohammadreza Sharifi
+Venue: International Conference on Machine Learning and Knowledge Discovery (MLKD 2024)
+Date: 2024-12
+DOI: https://doi.org/10.48550/ARXIV.2412.17069
+arXiv: https://arxiv.org/abs/2412.17069
+URL: https://mrsharifi.me/publications/saln.html
+
+Selects informative samples within each batch and batches jointly: up to 8× shorter training and up to 5% higher accuracy than standard training.
+
+Abstract: SALN selects informative samples within each batch — rather than across the whole dataset — and selects batches jointly so their spectral signatures complement each other. Compared with standard training: up to 8× shorter training time and up to 5% higher accuracy; also faster than JEST.
+
+### An Integrated Machine Learning and Reinforcement Learning Framework for Predictive and Prescriptive Energy Management in IoT-Enabled Smart Homes
+
+Authors: Anita Ganji Moghadam, Mohammadreza Sharifi
+Venue: 3rd International Conference on Management, Computer Science, and Artificial Intelligence (Civilica)
+Date: 2026-10
+URL: https://mrsharifi.me/publications/energy.html
+
+Co-authored: an ML + RL framework for predictive and prescriptive energy management in IoT-enabled smart homes.
+
+Abstract: An integrated machine-learning and reinforcement-learning framework for predictive and prescriptive energy management in IoT-enabled smart homes. Second author.
+
+## Writing
+
+### Governing LLM Agents: COC-IA (11 December 2026)
+
+URL: https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html
+Tags: llm-agents, governance, mcp
+
+An agent that debugs real servers needs fewer permissions, not more context — a protocol and a risk-aware policy for both.
+
+### Learning What You Need: SALN to GSTDS (4 December 2026)
+
+URL: https://mrsharifi.me/blog/posts/2026-12-04-learning-what-you-need.html
+Tags: data-selection, efficiency, spectral
+
+Two papers, three years, one question: can a model learn exactly what it needs from far less?
+
+### Gateways Are a Set, Not a Vector (27 November 2026)
+
+URL: https://mrsharifi.me/blog/posts/2026-11-27-gateways-are-a-set.html
+Tags: deep-rl, networking, equivariance
+
+Why the gateway-selection policy should ignore gateway order — and what changed when it did.
+
+## CV & Contact
+
+- CV PDF: https://mrsharifi.me/assets/cv.pdf
+- CV LaTeX: https://mrsharifi.me/assets/cv.tex
+- Email: sharifi.mohammadreza2002@gmail.com
+- University: mohammadreza.sharifi@studenti.unipd.it
+- Profiles: Scholar https://scholar.google.com/citations?user=R2dc3msAAAAJ · ORCID https://orcid.org/0009-0003-8059-4792 · GitHub https://github.com/rezasharifi82 · LinkedIn https://www.linkedin.com/in/maresha82 · X https://x.com/maresha82 · Telegram https://t.me/maresha82 · ResearchGate https://www.researchgate.net/profile/Mohammadreza-Sharifi-7
+
