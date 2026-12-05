@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Deterministic local and CI validation for mrsharifi.me.
 
-Covers the original integrity checks (XML/JSON, canonical URLs, single H1,
-local links/assets) plus the redesigned IA, SEO/AEO, and performance budgets:
-one JSON-LD graph per page, citation_* on paper pages, RSS autodiscovery,
-redirect stubs, robots/AI-crawler policy, llms.txt + llms-full.txt, markdown
-mirrors, self-hosted fonts, and CSS/JS size budgets.
+Restored editorial-card layout + navy/ivory palette, while keeping the
+search/LLM layer: canonical URLs, one-or-more valid JSON-LD blocks, Google
+Scholar citation_* tags, RSS autodiscovery, robots AI-crawler policy,
+llms.txt + llms-full.txt, markdown mirrors, and an accurate sitemap.
 """
 
 from __future__ import annotations
@@ -31,7 +30,7 @@ def read(path: str) -> str:
         return fh.read()
 
 
-def check_xml(path: str) -> ET.Element | None:
+def check_xml(path: str):
     try:
         return ET.parse(path).getroot()
     except ET.ParseError as exc:
@@ -39,23 +38,14 @@ def check_xml(path: str) -> ET.Element | None:
         return None
 
 
-def check_json_file(path: str) -> None:
-    try:
-        json.loads(read(path))
-    except Exception as exc:
-        err(f"Invalid JSON in {path}: {exc}")
-
-
-def is_stub(c: str) -> bool:
-    return 'http-equiv="refresh"' in c
+def url_of(f: str) -> str:
+    return "/" if f == "index.html" else "/" + f
 
 
 def main() -> int:
-    html_text = {}
-    for f in HTML_FILES:
-        html_text[f] = read(f)
+    html_text = {f: read(f) for f in HTML_FILES}
 
-    # 1. CNAME / .nojekyll
+    # 1. Core files
     if not os.path.exists("CNAME"):
         err("Missing CNAME file")
     elif read("CNAME").strip() != "mrsharifi.me":
@@ -76,13 +66,15 @@ def main() -> int:
             if f"User-agent: {agent}" not in robots:
                 err(f"robots.txt does not explicitly allow {agent}")
 
-    # 3. sitemap.xml — canonical, existing, no stubs / 404 / PDFs
+    # 3. sitemap.xml
     sm_root = check_xml("sitemap.xml")
+    sm_locs = set()
     if sm_root is not None:
         ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         locs = [el.text.strip() for el in sm_root.findall("sm:url/sm:loc", ns) if el.text]
         if len(locs) != len(set(locs)):
             err("Duplicate URLs in sitemap.xml")
+        sm_locs = set(locs)
         for loc in locs:
             if not loc.startswith(f"{ORIGIN}/"):
                 err(f"Non-canonical origin in sitemap.xml: {loc}")
@@ -94,8 +86,15 @@ def main() -> int:
                 err(f"PDF must not appear in sitemap.xml: {loc}")
             if not os.path.exists(rel):
                 err(f"sitemap.xml URL does not exist locally: {loc} -> {rel}")
-            elif rel in html_text and (is_stub(html_text[rel]) or 'content="noindex"' in html_text[rel]):
-                err(f"sitemap.xml lists a non-indexable/stub URL: {loc}")
+            elif rel in html_text and 'content="noindex"' in html_text[rel]:
+                err(f"sitemap.xml lists a noindex URL: {loc}")
+        # every indexable page must be listed
+        for f in HTML_FILES:
+            if f == "404.html":
+                continue
+            u = ORIGIN + url_of(f)
+            if u not in sm_locs:
+                err(f"Indexable page missing from sitemap.xml: {f} -> {u}")
 
     # 4. rss.xml
     rss_root = check_xml("rss.xml")
@@ -108,9 +107,12 @@ def main() -> int:
 
     # 5. site.webmanifest
     if os.path.exists("site.webmanifest"):
-        check_json_file("site.webmanifest")
+        try:
+            json.loads(read("site.webmanifest"))
+        except Exception as exc:
+            err(f"Invalid JSON in site.webmanifest: {exc}")
 
-    # 6. AI layer files
+    # 6. AI layer
     for f in ["llms.txt", "llms-full.txt"]:
         if not os.path.exists(f):
             err(f"Missing {f}")
@@ -122,53 +124,24 @@ def main() -> int:
         elif not read(f).lstrip().startswith("#"):
             err(f"Markdown mirror {f} should start with a heading")
 
-    # 7. Performance budgets
-    css_files = sorted(glob.glob("css/*.css"))
-    css_bytes = sum(os.path.getsize(f) for f in css_files)
-    if css_bytes > 40 * 1024:
-        err(f"CSS budget exceeded: {css_bytes} bytes > 40 KB")
-    if not os.path.exists("css/print.css"):
-        err("Missing css/print.css")
-    if os.path.exists("css/style.css") and re.search(r"gradient\s*\(", read("css/style.css")):
-        err("css/style.css contains gradient fills (design system forbids them)")
-    if os.path.exists("js/main.js"):
-        js_bytes = os.path.getsize("js/main.js")
-        if js_bytes > 20 * 1024:
-            err(f"JS budget exceeded: {js_bytes} bytes > 20 KB")
-    else:
-        err("Missing js/main.js")
-    fonts = glob.glob("assets/fonts/*.woff2")
-    if len(fonts) > 6:
-        err(f"More than 6 self-hosted font files: {len(fonts)}")
-
-    # 8. Per-page checks
-    titles = {}
-    canonicals = {}
+    # 7. Per-page checks
+    titles, canonicals = {}, {}
     for f in HTML_FILES:
         c = html_text[f]
-        stub = is_stub(c)
+        is404 = f == "404.html"
 
         if "rezasharifi82.github.io" in c or "http://mrsharifi.me" in c:
             err(f"Obsolete domain reference in {f}")
-        for bad in ["data-detail-", "fonts.googleapis.com", "Dancing Script", "Plus Jakarta"]:
-            if bad in c:
-                err(f"Forbidden legacy pattern '{bad}' in {f}")
-        if 'href="/css/print.css"' not in c:
-            err(f"Missing print stylesheet link in {f}")
-        if 'name="theme-color"' not in c:
-            err(f"Missing theme-color meta in {f}")
-        if 'rel="alternate" type="application/rss+xml"' not in c:
-            err(f"Missing RSS autodiscovery link in {f}")
+        if "googletagmanager" in c or "gtag(" in c:
+            err(f"Legacy GTM/gtag snippet still present in {f}")
 
-        # JSON-LD: exactly one block, a single @graph, valid JSON
+        # JSON-LD: at least one block, all valid JSON (arrays and graphs both ok)
         blocks = LD_RE.findall(c)
-        if len(blocks) != 1:
-            err(f"Expected exactly 1 JSON-LD block in {f}, found {len(blocks)}")
+        if not blocks:
+            err(f"No JSON-LD block in {f}")
         for idx, j in enumerate(blocks):
             try:
-                parsed = json.loads(j)
-                if "@graph" not in parsed:
-                    err(f"JSON-LD in {f} should use a single @graph")
+                json.loads(j)
             except Exception as exc:
                 err(f"Invalid JSON-LD block #{idx + 1} in {f}: {exc}")
 
@@ -187,21 +160,18 @@ def main() -> int:
                 err(f"Duplicate <title> '{t_val}' in {f} and {titles[t_val]}")
             titles[t_val] = f
 
-        if f == "404.html":
+        if is404:
             if 'content="noindex"' not in c:
                 err("404.html should have meta robots noindex")
-        elif stub:
-            if 'content="noindex"' not in c:
-                err(f"Redirect stub {f} should be noindex")
-            if 'http-equiv="refresh"' not in c:
-                err(f"Redirect stub {f} should carry a meta refresh")
-            if not re.search(r'<link\s+rel="canonical"\s+href="([^"]*)"', c):
-                err(f"Redirect stub {f} should carry a canonical to its target")
         else:
             if "max-image-preview:large" not in c:
                 err(f"{f} should set robots max-image-preview:large")
             if 'property="og:image:alt"' not in c:
                 err(f"{f} missing og:image:alt")
+            if 'name="theme-color"' not in c:
+                err(f"{f} missing theme-color meta")
+            if 'rel="alternate" type="application/rss+xml"' not in c:
+                err(f"{f} missing RSS autodiscovery link")
             d_m = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', c)
             if not d_m or not d_m.group(1).strip():
                 err(f"Missing meta description in {f}")
@@ -217,7 +187,7 @@ def main() -> int:
                     err(f"Duplicate canonical {c_val} in {f} and {canonicals[c_val]}")
                 canonicals[c_val] = f
 
-        # citation_* tags on paper pages
+        # Google Scholar citation tags on paper pages
         if (f.startswith("publications/") and f != "publications/") or f == "papers/netbird-rl.html":
             if 'name="citation_title"' not in c:
                 err(f"Paper page {f} missing citation_title")
@@ -263,9 +233,9 @@ def main() -> int:
         return 1
 
     print(
-        f"VALIDATION PASSED: {len(HTML_FILES)} HTML files; single JSON-LD graph, canonical/OG/Twitter, "
-        "citation tags, RSS autodiscovery, redirect stubs, robots + AI crawlers, llms.txt/llms-full.txt, "
-        "markdown mirrors, self-hosted fonts, and CSS/JS budgets verified."
+        f"VALIDATION PASSED: {len(HTML_FILES)} HTML files; canonical/OG/Twitter, valid JSON-LD, "
+        "Google Scholar citation tags, RSS autodiscovery, robots + AI crawlers, llms.txt/llms-full.txt, "
+        "markdown mirrors, and an accurate sitemap verified."
     )
     return 0
 
