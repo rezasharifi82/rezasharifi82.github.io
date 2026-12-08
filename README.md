@@ -79,6 +79,22 @@ request indexing in Google Search Console / Bing Webmaster Tools.
 
 ---
 
+## Search Console notes
+
+- **“Alternate page with proper canonical tag”** for `http://mrsharifi.me/...` or
+  `https://mrsharifi.me/index.html` is expected and benign: every HTTP request
+  returns a `301` to HTTPS, and `index.html` declares `https://mrsharifi.me/` as
+  its canonical. These URLs are correctly *not* indexed.
+- **“Duplicate without user-selected canonical”** for a raw paper PDF is
+  prevented by `Disallow: /assets/papers/` under `User-agent: *`, so Googlebot
+  treats the HTML paper page as the canonical unit. The AI crawlers keep
+  `Allow: /`, so LLMs can still read the PDFs for citation.
+- After deploy, click **Validate fix** in Search Console for both issues and
+  resubmit `https://mrsharifi.me/sitemap.xml`. The sitemap carries an honest
+  `lastmod` so Google knows to recrawl.
+
+---
+
 ## Known TODOs (never invented)
 
 - `COC-IA` and `Gateways` DOIs are pending indexing.

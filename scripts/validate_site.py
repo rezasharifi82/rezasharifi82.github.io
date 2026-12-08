@@ -65,6 +65,8 @@ def main() -> int:
         for agent in ["GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "OAI-SearchBot", "CCBot"]:
             if f"User-agent: {agent}" not in robots:
                 err(f"robots.txt does not explicitly allow {agent}")
+        if "Disallow: /assets/papers/" not in robots:
+            err("robots.txt should disallow /assets/papers/ (HTML paper pages are the canonical unit)")
 
     # 3. sitemap.xml
     sm_root = check_xml("sitemap.xml")
