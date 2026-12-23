@@ -59,8 +59,9 @@ BreadcrumbList).
 - Per-page `<meta name="keywords">`, `citation_keywords`, OG `article:tag`/`article:published_time`, and JSON-LD `keywords` + `creativeWorkStatus` make paper status and topics explicit.
 - **`md/`** — markdown mirrors for index, about, publications, cv, writing,
   every post and every paper.
-- **IndexNow keys** at `/a9f3c2e7b14d6f08c5a2e9d3b7f1c4a6.txt` and
-  `/cc10973b821a4feba5b38b9c3f993b2e.txt` (Bing/Yandex; Google does not use IndexNow).
+- **IndexNow keys** at `/a9f3c2e7b14d6f08c5a2e9d3b7f1c4a6.txt`,
+  `/cc10973b821a4feba5b38b9c3f993b2e.txt`, and
+  `/fead4a61900e4bfcb0c3ff379ef497a9.txt` (Bing/Yandex; Google does not use IndexNow).
 - **`sitemap.xml`** lists every indexable page (no 404, no stubs, no PDFs).
 - **`rss.xml`** carries per-item `<category>` tags.
 
