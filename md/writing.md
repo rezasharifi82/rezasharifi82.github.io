@@ -1,6 +1,6 @@
 # Writing — Mohammadreza Sharifi
 
-Essays behind the papers. Canonical HTML: https://mrsharifi.me/blog/index.html
+Essays behind the papers. Canonical HTML: https://mrsharifi.me/blog/
 
 ## [Governing LLM Agents: COC-IA](https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html)
 

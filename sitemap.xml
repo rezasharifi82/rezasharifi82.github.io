@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mrsharifi.me/</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://mrsharifi.me/publications.html</loc>
@@ -50,11 +50,11 @@
   </url>
   <url>
     <loc>https://mrsharifi.me/papers/netbird-rl.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
-    <loc>https://mrsharifi.me/blog/index.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <loc>https://mrsharifi.me/blog/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html</loc>

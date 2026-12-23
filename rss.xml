@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>Mohammadreza Sharifi — Writing</title>
-<link>https://mrsharifi.me/blog/index.html</link>
+<link>https://mrsharifi.me/blog/</link>
 <description>Notes on data selection, entity resolution, equivariant RL, and governing LLM agents — from papers that shipped to production.</description>
 <language>en</language>
 <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>

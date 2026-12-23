@@ -59,7 +59,8 @@ BreadcrumbList).
 - Per-page `<meta name="keywords">`, `citation_keywords`, OG `article:tag`/`article:published_time`, and JSON-LD `keywords` + `creativeWorkStatus` make paper status and topics explicit.
 - **`md/`** — markdown mirrors for index, about, publications, cv, writing,
   every post and every paper.
-- **IndexNow key** at `/a9f3c2e7b14d6f08c5a2e9d3b7f1c4a6.txt`.
+- **IndexNow keys** at `/a9f3c2e7b14d6f08c5a2e9d3b7f1c4a6.txt` and
+  `/cc10973b821a4feba5b38b9c3f993b2e.txt` (Bing/Yandex; Google does not use IndexNow).
 - **`sitemap.xml`** lists every indexable page (no 404, no stubs, no PDFs).
 - **`rss.xml`** carries per-item `<category>` tags.
 
@@ -81,17 +82,30 @@ request indexing in Google Search Console / Bing Webmaster Tools.
 
 ## Search Console notes
 
-- **“Alternate page with proper canonical tag”** for `http://mrsharifi.me/...` or
-  `https://mrsharifi.me/index.html` is expected and benign: every HTTP request
-  returns a `301` to HTTPS, and `index.html` declares `https://mrsharifi.me/` as
-  its canonical. These URLs are correctly *not* indexed.
-- **“Duplicate without user-selected canonical”** for a raw paper PDF is
-  prevented by `Disallow: /assets/papers/` under `User-agent: *`, so Googlebot
-  treats the HTML paper page as the canonical unit. The AI crawlers keep
-  `Allow: /`, so LLMs can still read the PDFs for citation.
-- After deploy, click **Validate fix** in Search Console for both issues and
-  resubmit `https://mrsharifi.me/sitemap.xml`. The sitemap carries an honest
-  `lastmod` so Google knows to recrawl.
+- **“Page with redirect”** — `http://` → `https://`, `*.github.io` →
+  `mrsharifi.me`, and `/blog` → `/blog/` are server-level 301s on GitHub Pages.
+  No internal link, sitemap entry, or canonical points at a redirecting URL;
+  these are correctly *not* indexed.
+- **“Excluded by ‘noindex’ tag”** — `gallery.html`, `hobbies.html`, `jokes.html`
+  (meta-refresh stubs to About sections) and `404.html` are intentionally
+  `noindex`. They must never be indexed.
+- **“Alternate page with proper canonical tag”** for `http://mrsharifi.me/...`,
+  `https://mrsharifi.me/index.html`, or extensionless `/about` (GitHub Pages
+  also serves `about.html` there) is expected and benign: each variant declares
+  the `https://mrsharifi.me/...html` (or `/`) canonical. The blog index follows
+  the same convention as the root: canonical + sitemap + internal links use
+  `/blog/`, never `/blog/index.html`.
+- **“Blocked by robots.txt”** + **“Duplicate without user-selected canonical”**
+  for a raw paper PDF are the same intentional choice: `Disallow: /assets/papers/`
+  under `User-agent: *` stops Googlebot treating the PDF as a duplicate of the
+  HTML paper page (the canonical unit). The AI crawlers keep `Allow: /`, so LLMs
+  can still read the PDFs for citation.
+- **“Crawled – currently not indexed”** is Google's choice, not a technical
+  block: all 17 sitemap URLs return 200 with `index, follow` and a self-match
+  canonical. After deploy, use **Request indexing** on those URLs in Search
+  Console and resubmit `https://mrsharifi.me/sitemap.xml`; the sitemap carries
+  an honest `lastmod` so Google knows to recrawl. Click **Validate fix** for
+  the redirect/alternate/blocked rows — they should stay excluded by design.
 
 ---
 

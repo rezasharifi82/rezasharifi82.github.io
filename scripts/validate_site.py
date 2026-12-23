@@ -39,7 +39,11 @@ def check_xml(path: str):
 
 
 def url_of(f: str) -> str:
-    return "/" if f == "index.html" else "/" + f
+    if f == "index.html":
+        return "/"
+    if f == "blog/index.html":
+        return "/blog/"
+    return "/" + f
 
 
 def main() -> int:
@@ -215,7 +219,7 @@ def main() -> int:
                 err(f"Missing canonical link in {f}")
             else:
                 c_val = c_m.group(1)
-                expected = f"{ORIGIN}/" if f == "index.html" else f"{ORIGIN}/{f}"
+                expected = f"{ORIGIN}/" if f == "index.html" else f"{ORIGIN}/blog/" if f == "blog/index.html" else f"{ORIGIN}/{f}"
                 if c_val != expected:
                     err(f"Canonical mismatch in {f}: got {c_val}, expected {expected}")
                 if c_val in canonicals:
