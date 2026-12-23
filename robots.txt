@@ -2,6 +2,9 @@ User-agent: *
 Allow: /
 Disallow: /assets/papers/
 
+User-agent: Bingbot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 User-agent: OAI-SearchBot

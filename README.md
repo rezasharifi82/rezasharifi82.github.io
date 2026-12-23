@@ -62,7 +62,8 @@ BreadcrumbList).
 - **IndexNow keys** at `/a9f3c2e7b14d6f08c5a2e9d3b7f1c4a6.txt`,
   `/cc10973b821a4feba5b38b9c3f993b2e.txt`, and
   `/fead4a61900e4bfcb0c3ff379ef497a9.txt` (Bing/Yandex; Google does not use IndexNow).
-- **`sitemap.xml`** lists every indexable page (no 404, no stubs, no PDFs).
+- **`sitemap.xml`** lists every indexable page (no 404, no stubs, no PDFs) plus
+  `image:image` entries for the photos/figures/cards actually shown on each page.
 - **`rss.xml`** carries per-item `<category>` tags.
 
 No third-party analytics by default (the old broken GTM/gtag hybrid was removed).
@@ -107,6 +108,81 @@ request indexing in Google Search Console / Bing Webmaster Tools.
   Console and resubmit `https://mrsharifi.me/sitemap.xml`; the sitemap carries
   an honest `lastmod` so Google knows to recrawl. Click **Validate fix** for
   the redirect/alternate/blocked rows — they should stay excluded by design.
+
+---
+
+## SEO audit trail — how each change was located and made (2026-12-23)
+
+Diagnosis method for every item below: (1) local validator bijection —
+indexable-page canonicals ↔ `sitemap.xml` locs must match exactly; (2) live
+probes of every URL variant (`http`/`https`, `www`, `*.github.io`, extensionless
+`/about`, `/index.html`, `/blog` vs `/blog/` vs `/blog/index.html`) recording
+status + where the canonical points; (3) mapping each Search Console row to the
+file(s) causing it; (4) reproducing visual bugs in a real browser before/after.
+
+- **IndexNow (3 keys hosted, Option 1):** `/a9f3c2e7…47a9.txt` originally, then
+  `/cc10973b821a4feba5b38b9c3f993b2e.txt`, then
+  `/fead4a61900e4bfcb0c3ff379ef497a9.txt` — each file contains only its key.
+  Submissions are bulk `POST` JSON `{host, key, keyLocation, urlList}` to
+  `https://api.indexnow.org/indexnow` and `https://www.bing.com/indexnow`.
+  `200`/`202` = accepted. A `403` from Bing on a brand-new key is transient
+  (Bing has not fetched the key file yet) — wait and retry. Google is *not* an
+  IndexNow participant; Google indexing still needs Search Console.
+- **Blog canonical `/blog/index.html` → `/blog/`:** `/blog/` and
+  `/blog/index.html` both served 200 with the latter as canonical (the root
+  already uses `/`). Switched canonical, `og:url`, JSON-LD ids, breadcrumbs,
+  every internal link, `rss.xml`, `llms.txt`, `md/writing.md`, and the sitemap
+  to `/blog/`; `scripts/validate_site.py` `url_of()`/canonical expectation
+  special-case `blog/index.html → /blog/`. No served file links the old URL now.
+- **Homepage title:** `index.html` `<title>`/`og:title`/`twitter:title`, hero
+  role line, and homepage Person JSON-LD description changed from
+  “ML systems researcher” to “Deep Learning Researcher | AI Engineer”
+  (name prefix `Mohammadreza Sharifi —` kept).
+- **“Crawled – currently not indexed”:** all 17 canonical pages probed live —
+  200, `index, follow`, self-canonical == sitemap loc — so no technical block.
+  The one true duplicate pair, `publications/gateways.html` vs
+  `papers/netbird-rl.html` (same H1/abstract, same paper), was differentiated by
+  retitling the downloads page “…— paper & slides downloads — Mohammadreza
+  Sharifi”. Remaining step is manual: Search Console → Request indexing.
+- **New OG/share cards, drawn locally (no downloads):** with Windows built-in
+  .NET `System.Drawing` (`Georgia`/`Arial` are system fonts; colours sampled
+  from the existing card — bg `#F1EBDD`, subtitle `#34475C`, border `#D3CABA`).
+  `assets/og-image.png` subtitle was erased and redrawn in place (monogram and
+  name untouched). New cards reuse each page's own description/handles:
+  `assets/og/social.png` (Social), `assets/og/publications.png` (Publications),
+  `assets/og/cv.png` (CV), `assets/og/about.jpg` (About, portrait + text).
+  Placed as `og:image`/`twitter:image` on their pages only.
+- **Image sitemap:** `sitemap.xml` gained `xmlns:image` and per-page
+  `image:image` entries (existing alt text reused as `image:title`) for the
+  portrait, gallery photos, identity mark, figures, and OG cards. The validator
+  now checks every `image:loc` resolves to a local file. Brand logos/icons are
+  deliberately excluded.
+- **PDFs split by engine:** `robots.txt` keeps `User-agent: *` +
+  `Disallow: /assets/papers/` (Googlebot: HTML page is canonical) and adds an
+  explicit `User-agent: Bingbot` + `Allow: /` group (specific groups win), so
+  Bing may crawl/index the paper PDFs. PDFs are therefore *not* in the Google
+  sitemap; they are submitted to Bing/IndexNow only.
+- **External profiles** (GitHub, LinkedIn, X, Telegram, Scholar, ORCID,
+  ResearchGate) cannot go in the sitemap or IndexNow (same-host rule). Their
+  discoverability comes from `rel="me"` head links + JSON-LD `sameAs` Person
+  graph on every page + the indexable `/social.html` + `assets/og/social.png`.
+- **Dark-theme portrait shine bug:** reproduced in-browser — on hover in dark
+  theme, `::after` translated +254px and rendered as a detached bright slab
+  beside the photo (`overflow: visible`, no clipping; white `screen` blend on
+  `#0E1621` glares). A first `clip-path` attempt was tested in-browser and
+  rejected (the clip translates with the element). Fix in `css/style.css`:
+  the shine element no longer translates — the band sweeps via
+  `background-position` (300% size, `100% → 0%`), so it can only paint inside
+  the portrait box; dark-theme overrides soften the band (0.42 → 0.16 white)
+  and recolour the glow halo (steel-blue/warm). Re-verified in-browser.
+- **Submission inventory (IndexNow, latest key):** 17 canonical pages + 20
+  assets = portrait/gallery/identity images, all OG cards (old + new), the 3
+  figures, `short_conf_paper.pdf`, `presentation.pdf`, and `cv.pdf`. Logos,
+  favicons, `.tex`, and machine files (`rss.xml`, `llms.txt`) are not submitted.
+- **Still manual in Search Console / Bing Webmaster:** resubmit
+  `https://mrsharifi.me/sitemap.xml`; Request indexing for “Crawled – currently
+  not indexed” URLs; Validate fix for redirect/alternate/blocked/noindex rows
+  (expected to remain correctly excluded — see notes above).
 
 ---
 

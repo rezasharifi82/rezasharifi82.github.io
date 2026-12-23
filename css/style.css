@@ -376,8 +376,12 @@ main { flex: 1; padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3.5rem, 9vw, 6rem); 
   inset: 0;
   z-index: 2;
   border-radius: 18px;
-  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.42) 45%, transparent 70%);
-  transform: translateX(-130%) skewX(-8deg);
+  /* Shine sweeps via background-position (element never translates), so the
+     band can only paint inside the portrait box — a translating element
+     rendered as a detached slab beside the photo, glaring in dark theme. */
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.42) 50%, transparent 62%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
   opacity: 0;
   pointer-events: none;
   mix-blend-mode: screen;
@@ -402,9 +406,20 @@ main { flex: 1; padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3.5rem, 9vw, 6rem); 
   from { opacity: 0.4; transform: scale(0.97); }
   to { opacity: 0.8; transform: scale(1.05); }
 }
+/* Dark theme: navy glow is muddy on --paper #0E1621 and a 0.42 white shine
+   glares; use a lighter steel-blue halo and a softer band. */
+[data-theme="dark"] .hero-portrait::before {
+  background:
+    radial-gradient(circle at 28% 22%, rgba(96, 138, 190, 0.22), transparent 60%),
+    radial-gradient(circle at 78% 82%, rgba(224, 138, 99, 0.14), transparent 55%);
+}
+[data-theme="dark"] .hero-portrait::after {
+  background-image: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.16) 50%, transparent 62%);
+}
+
 @keyframes portraitShine {
-  from { transform: translateX(-130%) skewX(-8deg); }
-  to { transform: translateX(130%) skewX(-8deg); }
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
 }
 
 @media (min-width: 760px) {

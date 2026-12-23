@@ -1,12 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://mrsharifi.me/</loc>
     <lastmod>2026-12-23</lastmod>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/profile.jpg</image:loc>
+      <image:title>Portrait of Mohammadreza Sharifi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/gallery/odyssey-2026.jpg</image:loc>
+      <image:title>Editorial illustration inspired by The Odyssey (2026) and classical music.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/gallery/padova-research.jpg</image:loc>
+      <image:title>Research setting in Padova.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/gallery/robot-perception.jpg</image:loc>
+      <image:title>Humanoid robot perception work at Ferdowsi University of Mashhad.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/og-image.png</image:loc>
+      <image:title>Mohammadreza Sharifi — Deep Learning Researcher | AI Engineer</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://mrsharifi.me/publications.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/og/publications.png</image:loc>
+      <image:title>Publications — Mohammadreza Sharifi</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://mrsharifi.me/news.html</loc>
@@ -14,27 +38,75 @@
   </url>
   <url>
     <loc>https://mrsharifi.me/social.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/og/social.png</image:loc>
+      <image:title>Social profiles and contact — Mohammadreza Sharifi</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://mrsharifi.me/about.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/profile.jpg</image:loc>
+      <image:title>Portrait of Mohammadreza Sharifi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/gallery/casual-portrait.jpg</image:loc>
+      <image:title>Casual portrait of Mohammadreza Sharifi.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/gallery/odyssey-2026.jpg</image:loc>
+      <image:title>Editorial illustration inspired by The Odyssey (2026) and classical music.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/gallery/padova-research.jpg</image:loc>
+      <image:title>Research setting in Padova.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/gallery/robot-perception.jpg</image:loc>
+      <image:title>Humanoid robot perception work at Ferdowsi University of Mashhad.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/gallery/personal-identity-mark.png</image:loc>
+      <image:title>The MS monogram.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/og/about.jpg</image:loc>
+      <image:title>About — Mohammadreza Sharifi</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://mrsharifi.me/cv.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/og/cv.png</image:loc>
+      <image:title>Curriculum Vitae — Mohammadreza Sharifi</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://mrsharifi.me/publications/gstds.html</loc>
     <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/blog/learning-what-you-need/fig-1.png</image:loc>
+      <image:title>Illustrative scatter of training points where a spectral score selects an informative subset.</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://mrsharifi.me/publications/coc-ia.html</loc>
     <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/blog/governing-llm-agents/fig-1.jpg</image:loc>
+      <image:title>Context Operational Control (COC-IA) sits between the LLM agent and MCP tools, scoping each action.</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://mrsharifi.me/publications/gateways.html</loc>
     <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/blog/gateways-are-a-set/fig-1.png</image:loc>
+      <image:title>A dense policy over ordered gateway features versus a permutation-equivariant policy over the gateway set.</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://mrsharifi.me/publications/entity-resolution.html</loc>
@@ -43,6 +115,10 @@
   <url>
     <loc>https://mrsharifi.me/publications/saln.html</loc>
     <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/blog/learning-what-you-need/fig-1.png</image:loc>
+      <image:title>An illustration, not a result: a spectral score keeps the points whose structure carries signal.</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://mrsharifi.me/publications/energy.html</loc>
@@ -51,6 +127,10 @@
   <url>
     <loc>https://mrsharifi.me/papers/netbird-rl.html</loc>
     <lastmod>2026-12-23</lastmod>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/blog/gateways-are-a-set/fig-1.png</image:loc>
+      <image:title>A dense policy over ordered gateway features versus a permutation-equivariant policy over the gateway set.</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://mrsharifi.me/blog/</loc>
@@ -59,13 +139,37 @@
   <url>
     <loc>https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html</loc>
     <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/blog/governing-llm-agents/fig-1.jpg</image:loc>
+      <image:title>Diagram of COC-IA Context Operational Control between an LLM agent and MCP server tools.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/og/governing-llm-agents.jpg</image:loc>
+      <image:title>Governing LLM Agents: COC-IA</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://mrsharifi.me/blog/posts/2026-12-04-learning-what-you-need.html</loc>
     <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/blog/learning-what-you-need/fig-1.png</image:loc>
+      <image:title>Illustrative scatter of training points where a spectral score selects an informative subset.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/og/learning-what-you-need.jpg</image:loc>
+      <image:title>Learning What You Need: SALN to GSTDS</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://mrsharifi.me/blog/posts/2026-11-27-gateways-are-a-set.html</loc>
     <lastmod>2026-12-08</lastmod>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/blog/gateways-are-a-set/fig-1.png</image:loc>
+      <image:title>Diagram contrasting a dense policy over ordered gateway features with a permutation-equivariant policy over the gateway set.</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://mrsharifi.me/assets/og/gateways.jpg</image:loc>
+      <image:title>Gateways Are a Set, Not a Vector</image:title>
+    </image:image>
   </url>
 </urlset>

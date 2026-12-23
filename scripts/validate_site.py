@@ -97,6 +97,16 @@ def main() -> int:
                 err(f"sitemap.xml URL does not exist locally: {loc} -> {rel}")
             elif rel in html_text and 'content="noindex"' in html_text[rel]:
                 err(f"sitemap.xml lists a noindex URL: {loc}")
+        # image sitemap entries must point at existing local files
+        img_ns = {"image": "http://www.google.com/schemas/sitemap-image/1.1"}
+        for el in sm_root.findall("sm:url/image:image/image:loc", {**ns, **img_ns}):
+            iloc = (el.text or "").strip()
+            if not iloc.startswith(f"{ORIGIN}/"):
+                err(f"Image sitemap entry has non-canonical origin: {iloc}")
+                continue
+            irel = iloc[len(ORIGIN) + 1:]
+            if not os.path.exists(irel):
+                err(f"Image sitemap entry does not exist locally: {iloc} -> {irel}")
         # every indexable page must be listed
         for f in HTML_FILES:
             if f == "404.html" or 'http-equiv="refresh"' in html_text[f]:
