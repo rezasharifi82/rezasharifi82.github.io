@@ -179,6 +179,24 @@ file(s) causing it; (4) reproducing visual bugs in a real browser before/after.
   assets = portrait/gallery/identity images, all OG cards (old + new), the 3
   figures, `short_conf_paper.pdf`, `presentation.pdf`, and `cv.pdf`. Logos,
   favicons, `.tex`, and machine files (`rss.xml`, `llms.txt`) are not submitted.
+- **Dark-theme favicon/logo invisible:** `assets/favicon.svg` paths lacked the
+  `ink` class its `@media (prefers-color-scheme: dark)` rules target (and kept
+  hard-coded navy `fill`/`stroke`), so the dark variant never applied; fixed by
+  adding `class="ink"` to both paths and styling `fill`+`stroke` in CSS.
+  `assets/logo-symbol.svg` was navy paths on transparent — invisible on the dark
+  header/colophon — fixed with a permanent cream tile (`#F1EBDD` + hairline
+  border), matching the PNG favicons/apple-touch icon, which were already
+  cream-tile designs and needed no change.
+- **Best Paper Award post (2026-12-23):** “Gateways Are a Set, Not a Vector”
+  won First Place Best Paper at ICCKE 2026 (Ferdowsi University of Mashhad,
+  9–10 Dec 2026). `/blog/posts/2026-12-23-best-paper-award.html` links the
+  LinkedIn Honor/Certifications treasury records and shows the two certificates
+  as pictures rendered from the owner's PDFs in a real browser (temporary
+  localhost server + PDF viewer screenshots, cropped with .NET `System.Drawing`;
+  the PDFs themselves are not hosted). Wired into blog index, homepage
+  news/writing, `news.html`, publications news, RSS, sitemap (+ image entries),
+  `llms.txt`/`llms-full.txt`, and `md/` mirrors so it is crawlable at depth 1,
+  then submitted via IndexNow and (after deploy) Search Console.
 - **Still manual in Search Console / Bing Webmaster:** resubmit
   `https://mrsharifi.me/sitemap.xml`; Request indexing for “Crawled – currently
   not indexed” URLs; Validate fix for redirect/alternate/blocked/noindex rows

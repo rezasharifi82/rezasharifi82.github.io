@@ -2,6 +2,12 @@
 
 Essays behind the papers. Canonical HTML: https://mrsharifi.me/blog/
 
+## [Best Paper Award at ICCKE 2026](https://mrsharifi.me/blog/posts/2026-12-23-best-paper-award.html)
+
+23 December 2026 · 2 min · #best-paper, #deep-rl, #networking
+
+Gateways Are a Set, Not a Vector won First Place Best Paper at ICCKE 2026 - certificates, photos, and LinkedIn records.
+
 ## [Governing LLM Agents: COC-IA](https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html)
 
 11 December 2026 · 7 min · #llm-agents, #governance, #mcp

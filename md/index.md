@@ -13,6 +13,7 @@ Five first-author papers — one Q1 journal, two IEEE conferences. Previously ~3
 
 ## Writing
 
+- [Best Paper Award at ICCKE 2026](https://mrsharifi.me/blog/posts/2026-12-23-best-paper-award.html) — First Place Best Paper at ICCKE 2026 for "Gateways Are a Set, Not a Vector" — certificates and records inside.
 - [Governing LLM Agents: COC-IA](https://mrsharifi.me/blog/posts/2026-12-11-governing-llm-agents.html) — An agent that debugs real servers needs fewer permissions, not more context — a protocol and a risk-aware policy for both.
 - [Learning What You Need: SALN to GSTDS](https://mrsharifi.me/blog/posts/2026-12-04-learning-what-you-need.html) — Two papers, three years, one question: can a model learn exactly what it needs from far less?
 - [Gateways Are a Set, Not a Vector](https://mrsharifi.me/blog/posts/2026-11-27-gateways-are-a-set.html) — Why the gateway-selection policy should ignore gateway order — and what changed when it did.
