@@ -131,4 +131,28 @@
     try { initial = new URL(window.location.href).searchParams.get("tag"); } catch (e) {}
     if (initial) apply(initial); else apply("all");
   }
+
+  /* ---- WebMCP: expose read-only research tools in supporting browsers ---- */
+  if (typeof navigator !== "undefined" && navigator.modelContext && typeof navigator.modelContext.registerTool === "function") {
+    try {
+      navigator.modelContext.registerTool({
+        name: "get_publications",
+        description: "Fetch structured JSON metadata for Mohammadreza Sharifi's publications (title, authors, venue, status, DOI, arXiv, BibTeX).",
+        inputSchema: { type: "object", properties: {} },
+        execute: async function () {
+          var res = await fetch("/publications.json");
+          return await res.json();
+        }
+      });
+      navigator.modelContext.registerTool({
+        name: "get_site_summary",
+        description: "Fetch the curated llms.txt overview of mrsharifi.me (bio, pages, publications, writing, CV, and contact links).",
+        inputSchema: { type: "object", properties: {} },
+        execute: async function () {
+          var res = await fetch("/llms.txt");
+          return await res.text();
+        }
+      });
+    } catch (e) {}
+  }
 })();

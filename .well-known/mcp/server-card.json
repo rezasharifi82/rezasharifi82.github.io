@@ -1,0 +1,29 @@
+{
+  "serverInfo": {
+    "name": "mrsharifi-me",
+    "version": "1.0.0",
+    "description": "Read-only Model Context Protocol server for Mohammadreza Sharifi's academic website (mrsharifi.me): publications metadata, BibTeX, and LLM site summary."
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://mrsharifi.me/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false
+  },
+  "tools": [
+    {
+      "name": "get_publications",
+      "description": "Return structured JSON metadata for all publications by Mohammadreza Sharifi (title, authors, venue, year, status, DOI, arXiv, topics, abstract, BibTeX)."
+    },
+    {
+      "name": "get_site_summary",
+      "description": "Return the curated llms.txt overview of mrsharifi.me including biography, pages, papers, writing, and contact links."
+    }
+  ]
+}
