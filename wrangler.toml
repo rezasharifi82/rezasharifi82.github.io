@@ -1,0 +1,8 @@
+name = "mrsharifi-edge"
+main = "cloudflare/worker.js"
+compatibility_date = "2026-12-01"
+account_id = "7727a40cfda886762378166976aaf242"
+
+routes = [
+  { pattern = "mrsharifi.me/*", zone_id = "8a423456bfe01b3821af189358ba2b14" }
+]

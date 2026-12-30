@@ -1,0 +1,67 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://mrsharifi.me/",
+      "describedby": [
+        {
+          "href": "https://mrsharifi.me/llms.txt",
+          "type": "text/plain",
+          "title": "Curated LLM map of mrsharifi.me"
+        },
+        {
+          "href": "https://mrsharifi.me/llms-full.txt",
+          "type": "text/plain",
+          "title": "Full text summary of mrsharifi.me for LLMs and agents"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://mrsharifi.me/publications.json",
+          "type": "application/json",
+          "title": "Structured JSON record of all publications"
+        },
+        {
+          "href": "https://mrsharifi.me/publications.bib",
+          "type": "application/x-bibtex",
+          "title": "BibTeX citations for all publications"
+        }
+      ],
+      "alternate": [
+        {
+          "href": "https://mrsharifi.me/md/index.md",
+          "type": "text/markdown",
+          "title": "Markdown mirror of the homepage"
+        },
+        {
+          "href": "https://mrsharifi.me/rss.xml",
+          "type": "application/rss+xml",
+          "title": "RSS feed of writing and news"
+        }
+      ],
+      "sitemap": [
+        {
+          "href": "https://mrsharifi.me/sitemap.xml",
+          "type": "application/xml",
+          "title": "XML sitemap"
+        }
+      ]
+    },
+    {
+      "anchor": "https://mrsharifi.me/publications.json",
+      "service-meta": [
+        {
+          "href": "https://mrsharifi.me/publications.bib",
+          "type": "application/x-bibtex",
+          "title": "BibTeX export matching publications.json"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://mrsharifi.me/md/publications.md",
+          "type": "text/markdown",
+          "title": "Markdown mirror of publications page"
+        }
+      ]
+    }
+  ]
+}

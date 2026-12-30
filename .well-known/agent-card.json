@@ -1,0 +1,49 @@
+{
+  "name": "Mohammadreza Sharifi",
+  "description": "Personal academic and engineering website of Mohammadreza Sharifi (Reza Sharifi), Deep Learning Researcher and AI Engineer at the University of Padova. Exposes read-only publications metadata (JSON/BibTeX), markdown mirrors, RSS, and LLM summaries.",
+  "url": "https://mrsharifi.me/",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Mohammadreza Sharifi",
+    "url": "https://mrsharifi.me/"
+  },
+  "documentationUrl": "https://mrsharifi.me/llms.txt",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "text/markdown"
+  ],
+  "defaultOutputModes": [
+    "text/html",
+    "text/markdown",
+    "application/json",
+    "application/x-bibtex"
+  ],
+  "skills": [
+    {
+      "id": "read-publications",
+      "name": "Read Publications Metadata",
+      "description": "Retrieve structured publication records (title, authors, venue, status, DOI, arXiv, topics, abstract, BibTeX) from https://mrsharifi.me/publications.json or https://mrsharifi.me/publications.bib.",
+      "tags": ["publications", "bibtex", "research", "ml-systems"],
+      "examples": [
+        "GET https://mrsharifi.me/publications.json",
+        "GET https://mrsharifi.me/publications.bib"
+      ]
+    },
+    {
+      "id": "read-markdown-mirrors",
+      "name": "Markdown Content Negotiation",
+      "description": "Request any canonical page with Accept: text/markdown (or fetch /md/*.md directly) for clean, low-token Markdown content.",
+      "tags": ["markdown", "llms-txt", "content-negotiation"],
+      "examples": [
+        "GET https://mrsharifi.me/ (Accept: text/markdown)",
+        "GET https://mrsharifi.me/llms.txt",
+        "GET https://mrsharifi.me/llms-full.txt"
+      ]
+    }
+  ]
+}

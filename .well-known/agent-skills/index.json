@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "mrsharifi-publications",
+      "type": "resource",
+      "description": "Structured research publications dataset (JSON and BibTeX) for Mohammadreza Sharifi.",
+      "url": "https://mrsharifi.me/publications.json"
+    },
+    {
+      "name": "mrsharifi-llms-index",
+      "type": "resource",
+      "description": "Curated Markdown index (llms.txt) of Mohammadreza Sharifi's academic site, papers, blog posts, and CV.",
+      "url": "https://mrsharifi.me/llms.txt"
+    },
+    {
+      "name": "mrsharifi-llms-full",
+      "type": "resource",
+      "description": "Complete plain-text / Markdown compendium (llms-full.txt) of all key pages, papers, and BibTeX entries.",
+      "url": "https://mrsharifi.me/llms-full.txt"
+    }
+  ]
+}

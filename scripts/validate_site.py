@@ -71,6 +71,8 @@ def main() -> int:
                 err(f"robots.txt does not explicitly allow {agent}")
         if "Disallow: /assets/papers/" not in robots:
             err("robots.txt should disallow /assets/papers/ (HTML paper pages are the canonical unit)")
+        if "Content-Signal:" not in robots:
+            err("robots.txt missing Content-Signal directive")
 
     # 3. sitemap.xml
     sm_root = check_xml("sitemap.xml")
@@ -142,13 +144,22 @@ def main() -> int:
             err(f"{f} should contain absolute {ORIGIN} links")
         if "http://mrsharifi.me" in read(f):
             err(f"{f} contains an insecure http:// site URL")
-    for f in ["md/index.md", "md/about.md", "md/publications.md", "md/cv.md", "md/writing.md"]:
+    for f in ["md/index.md", "md/about.md", "md/publications.md", "md/cv.md", "md/writing.md", "md/news.md", "md/papers/netbird-rl.md"]:
         if not os.path.exists(f):
             err(f"Missing markdown mirror {f}")
         elif not read(f).lstrip().startswith("#"):
             err(f"Markdown mirror {f} should start with a heading")
         if "http://mrsharifi.me" in read(f):
             err(f"Markdown mirror {f} contains an insecure http:// site URL")
+
+    for f in [".well-known/api-catalog", ".well-known/agent-card.json", ".well-known/agent-skills/index.json"]:
+        if not os.path.exists(f):
+            err(f"Missing agent-readiness metadata file {f}")
+        else:
+            try:
+                json.loads(read(f))
+            except Exception as exc:
+                err(f"Invalid JSON in {f}: {exc}")
 
     for f in ["publications.bib", "publications.json"]:
         if not os.path.exists(f):
@@ -221,6 +232,17 @@ def main() -> int:
                 err(f"{f} missing theme-color meta")
             if 'rel="alternate" type="application/rss+xml"' not in c:
                 err(f"{f} missing RSS autodiscovery link")
+            md_m = re.search(r'<link\s+rel="alternate"\s+type="text/markdown"\s+href="([^"]*)"', c)
+            if not md_m:
+                err(f"{f} missing markdown alternate link")
+            else:
+                md_url = md_m.group(1)
+                if not md_url.startswith(f"{ORIGIN}/"):
+                    err(f"{f} markdown alternate link has non-canonical origin: {md_url}")
+                elif not os.path.exists(md_url[len(ORIGIN) + 1:]):
+                    err(f"{f} markdown alternate link missing locally: {md_url}")
+            if 'rel="describedby"' not in c:
+                err(f"{f} missing describedby link to llms.txt")
             d_m = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', c)
             if not d_m or not d_m.group(1).strip():
                 err(f"Missing meta description in {f}")
